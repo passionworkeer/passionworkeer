@@ -121,8 +121,8 @@
     <tr>
       <td><strong>MCP Rust SDK</strong></td>
       <td>Rust · agent transport</td>
-      <td>Fixed Streamable HTTP media-type and Accept quality matching, and removed setter-order dependence in elicitation enum default validation</td>
-      <td>2</td>
+      <td>Fixed Streamable HTTP media-type and Accept quality matching, removed setter-order dependence in elicitation enum default validation, and prevented stale-cache fallback on authoritative MCP errors</td>
+      <td>3</td>
     </tr>
     <tr>
       <td><strong>Apache OpenDAL</strong></td>
@@ -133,7 +133,7 @@
   </tbody>
 </table>
 
-<p class="meta"><strong>27 merged pull requests across these five projects (30 merged upstream overall), plus 5 contributions carried into maintainers' upstream fixes.</strong> <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Apassionworkeer+-user%3Apassionworkeer">All merged contributions</a></p>
+<p class="meta"><strong>28 merged pull requests across these five projects (31 merged upstream overall), plus 5 contributions carried into maintainers' upstream fixes.</strong> <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Apassionworkeer+-user%3Apassionworkeer">All merged contributions</a></p>
 
 <details>
   <summary>Contribution details</summary>
@@ -162,6 +162,7 @@
     <li>QwenPaw <a href="https://github.com/agentscope-ai/QwenPaw/pull/8913">#8913</a> - guard Feishu <code>extract_json_key</code> against non-object JSON content.</li>
     <li>MCP Rust SDK <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1382">#1382</a> - Streamable HTTP matches explicit media types and <code>Accept</code> quality values.</li>
     <li>MCP Rust SDK <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1455">#1455</a> - validate elicitation enum defaults against min/max items in any setter order.</li>
+    <li>MCP Rust SDK <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1521">#1521</a> - do not serve stale cached responses on authoritative MCP errors.</li>
     <li>Apache OpenDAL <a href="https://github.com/apache/opendal/pull/8429">#8429</a> - aborting a lazy Fs writer no longer truncates or creates the target file.</li>
   </ul>
   <p class="meta"><strong>Carried into upstream fixes</strong> (my PRs were closed unmerged, but the work landed)</p>
@@ -230,7 +231,7 @@
 </ul>
 
 <hr />
-<footer>Last updated: 2026-12-01 · <a href="https://github.com/passionworkeer/passionworkeer">GitHub profile</a> · <a href="https://wangjianjun.xyz">Portfolio</a></footer>
+<footer>Last updated: 2026-12-02 · <a href="https://github.com/passionworkeer/passionworkeer">GitHub profile</a> · <a href="https://wangjianjun.xyz">Portfolio</a></footer>
 
 </body>
 </html>
