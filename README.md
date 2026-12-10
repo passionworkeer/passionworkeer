@@ -13,7 +13,7 @@ I enjoy building AI agents and backend systems, exploring developer tools, and m
 - 💼 **Backend Development Intern** at **Tencent** *(Current)*
 - 🌱 Actively [contributing to open source](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Apassionworkeer+-user%3Apassionworkeer) — **31 merged upstream PRs** ([LightRAG](https://github.com/HKUDS/LightRAG), [Nushell](https://github.com/nushell/nushell), [QwenPaw](https://github.com/agentscope-ai/QwenPaw), [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk), [OpenDAL](https://github.com/apache/opendal))
 - 🌐 Explore my work on [wangjianjun.xyz](https://wangjianjun.xyz) & [Writing](https://passionworkeer.github.io/passionworkeer/)
-- 📫 Reach me at [1782057720@163.com](mailto:1782057720@163.com)
+- 📫 Reach me at [17820577270@163.com](mailto:17820577270@163.com)
 
 <br clear="both" />
 
