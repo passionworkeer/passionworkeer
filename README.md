@@ -9,7 +9,7 @@ Data Science at Shenzhen Technology University · Class of 2028
 ### Selected open-source contributions
 
 <!-- merged:start -->
-[**90 merged PRs across 12 repositories**](https://wangjianjun.xyz/en/open-source) · 100+ stars each · 2026-12-15
+[**91 merged PRs across 12 repositories**](https://wangjianjun.xyz/en/open-source) · 100+ stars each · 2026-12-15
 <!-- merged:end -->
 
 - [**MCP Rust SDK #1586**](https://github.com/modelcontextprotocol/rust-sdk/pull/1586) · Kept the original server configuration intact when retrying a failed OAuth operation.
