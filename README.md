@@ -1,54 +1,37 @@
-### Hi, I'm Jianjun Wang · 王健俊 👋
+## <img src="assets/terminal.svg" width="26" height="26" alt="" align="absmiddle"> Jianjun Wang · 王健俊
 
-<a href="https://github.com/passionworkeer">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/stats-light.svg" />
-    <img align="right" width="400" alt="Jianjun Wang's GitHub Stats" src="assets/generated/stats-light.svg" />
-  </picture>
-</a>
+I’m a **backend development intern at Tencent**, working on monitoring data. At Kuaishou, I built evaluations to check whether AI-generated designs met the brief and stayed editable.
 
-I enjoy building AI agents and backend systems, exploring developer tools, and making software more reliable.
+Data Science at Shenzhen Technology University · Class of 2028
 
-- 💼 **Backend Development Intern** at **Tencent** *(Current)*
-- 🌱 Actively [contributing to open source](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Apassionworkeer+-user%3Apassionworkeer) — **31 merged upstream PRs** ([LightRAG](https://github.com/HKUDS/LightRAG), [Nushell](https://github.com/nushell/nushell), [QwenPaw](https://github.com/agentscope-ai/QwenPaw), [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk), [OpenDAL](https://github.com/apache/opendal))
-- 🌐 Explore my work on [wangjianjun.xyz](https://wangjianjun.xyz) & [Writing](https://passionworkeer.github.io/passionworkeer/)
-- 📫 Reach me at [17820577270@163.com](mailto:17820577270@163.com)
+[Portfolio](https://wangjianjun.xyz/en) · [Experience](https://wangjianjun.xyz/en/experience) · [Writing](https://passionworkeer.github.io/passionworkeer/#writing) · [Email](mailto:17820577270@163.com)
 
-<br clear="both" />
+### Selected open-source contributions
 
-<table>
-  <tr>
-    <td valign="top" width="54%">
-      <h4>Experience</h4>
-      <p>
-        <img src="assets/logos/tencent.svg" alt="Tencent" width="70" align="absmiddle" />
-        &nbsp; <strong>Backend Development Intern</strong> · <em>Current</em><br />
-        <sub>Monitoring &amp; observability data services</sub>
-      </p>
-      <p>
-        <img src="assets/logos/kuaishou.svg" alt="Kuaishou" width="70" align="absmiddle" />
-        &nbsp; <strong>Agent Development Intern</strong><br />
-        <sub>Design agents, MCP &amp; evaluation</sub>
-      </p>
-      <p>
-        <img src="assets/logos/bananain.svg" alt="Bananain" width="70" align="absmiddle" />
-        &nbsp; <strong>AI Application Engineer</strong><br />
-        <sub>AIGC workflows, Photoshop plugins &amp; agents</sub>
-      </p>
-    </td>
-    <td valign="top" width="46%">
-      <h4>Most Used Languages</h4>
-      <a href="https://github.com/passionworkeer?tab=repositories">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/generated/top-langs-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/generated/top-langs-light.svg" />
-          <img alt="Most Used Languages" src="assets/generated/top-langs-light.svg" width="100%" />
-        </picture>
-      </a>
-      <br /><br />
-      <h4>Tech Stack</h4>
-      <img src="https://skillicons.dev/icons?i=python,ts,rust,go,fastapi,nodejs,react,nextjs,redis,mysql,docker,git,githubactions,linux,figma,ps&amp;perline=8" alt="Python, TypeScript, Rust, Go, FastAPI, Node.js, React, Next.js, Redis, MySQL, Docker, Git, GitHub Actions, Linux, Figma, Photoshop" width="100%" />
-    </td>
-  </tr>
-</table>
+<!-- merged:start -->
+[**90 merged PRs across 12 repositories**](https://wangjianjun.xyz/en/open-source) · 100+ stars each · 2026-12-15
+<!-- merged:end -->
+
+- [**MCP Rust SDK #1586**](https://github.com/modelcontextprotocol/rust-sdk/pull/1586) · Kept the original server configuration intact when retrying a failed OAuth operation.
+- [**Apache OpenDAL #9790**](https://github.com/apache/opendal/pull/9790) · Made OpenDAL reject an unsupported version condition when presigning GCS reads or metadata requests.
+- [**Nushell #19854**](https://github.com/nushell/nushell/pull/19854) · Made Nushell report a truncated final MessagePack object in multi-object mode.
+- [**LightRAG #4241**](https://github.com/HKUDS/LightRAG/pull/4241) · Kept Markdown extraction working when an image cache was corrupt.
+
+### Projects & results
+
+- [**Shared Memory Bus**](https://github.com/passionworkeer/obsidian-shared-memory-bus) · I built a local MCP service so coding agents can share project decisions and trace them back to their sources.
+- [**CompliPilot**](https://github.com/passionworkeer/attrax) · I worked on retrieval and citation checks for compliance reports. Our team finished [second nationally in the Xinghan Cup](https://www.ricc.com.cn/news-1936).
+- [**RepoMind**](https://wangjianjun.xyz/en/projects/repomind) · I built tools to replay and inspect 496 coding-agent traces in a university collaboration.
+
+[More repositories](https://github.com/passionworkeer?tab=repositories) · [Competition results](https://wangjianjun.xyz/en/about#awards)
+
+<details>
+<summary>Experience and tools</summary>
+
+- **Tencent** · Backend development intern · Monitoring, queries and usage metering.
+- **Kuaishou** · Agent development intern · Design evaluation, Figma editing and MCP integration.
+- **Bananain** · AI application engineer · Product imagery and editing plugins for designers.
+
+I work with Go, Rust, Python and TypeScript.
+
+</details>

@@ -1,237 +1,299 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jianjun Wang · AI Agent Engineer</title>
-<meta name="description" content="AI Agent Engineer · Evaluation · Backend Systems. Backend Development Intern at Tencent; contributor to Nushell, MCP Rust SDK, LightRAG, QwenPaw, and Apache OpenDAL.">
-<style>
-  :root {
-    --bg: #ffffff;
-    --fg: #18181b;
-    --muted: #6b7280;
-    --line: #e4e4e7;
-    --card: #fafafa;
-    --accent: #1e54e0;
-  }
-  @media (prefers-color-scheme: dark) {
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Jianjun Wang · Open source and writing</title>
+  <meta name="description" content="Jianjun Wang’s merged pull requests, engineering projects and writing on backend systems and AI agents.">
+  <link rel="canonical" href="https://passionworkeer.github.io/passionworkeer/">
+  <link rel="icon" href="assets/terminal.svg" type="image/svg+xml">
+  <style>
     :root {
-      --bg: #0d1117;
-      --fg: #e6edf3;
-      --muted: #8b949e;
-      --line: #30363d;
-      --card: #161b22;
-      --accent: #7aa2f7;
+      --bg: #fafafa; --fg: #18181b; --muted: #535865; --line: #dfe3eb;
+      --accent: #1d4ed8; --merge: #7741c9; --tint: #eff4ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      line-height: 1.6; color: var(--fg); background: var(--bg);
     }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0 auto;
-    max-width: 860px;
-    padding: 56px 22px 72px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.7;
-    color: var(--fg);
-    background: var(--bg);
-  }
-  h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: -0.02em; }
-  h2 { margin: 40px 0 12px; font-size: 1.15rem; letter-spacing: -0.01em; }
-  a { color: var(--accent); }
-  .tagline { margin: 0; font-weight: 600; }
-  .meta { margin: 6px 0 0; color: var(--muted); }
-  .lede { margin: 14px 0 0; }
-  .links { margin: 18px 0 0; }
-  .links a { margin-right: 18px; font-weight: 600; text-decoration: none; }
-  .links a:hover { text-decoration: underline; }
-  .logos { margin: 22px 0 6px; }
-  .logos img { vertical-align: middle; margin-right: 10px; }
-  .caption { display: block; margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
-  ul { margin: 8px 0; padding-left: 20px; }
-  li { margin: 4px 0; }
-  .toolbox { list-style: none; padding-left: 0; }
-  .toolbox li { margin: 6px 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-  .card {
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
-  }
-  .card h3 { margin: 0 0 4px; font-size: 1rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .card a { font-weight: 650; text-decoration: none; }
-  .card a:hover { text-decoration: underline; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .entry { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .entry:last-child { border-bottom: none; }
-  .entry img { flex: 0 0 auto; margin-top: 4px; }
-  .entry .when { color: var(--muted); font-size: 0.85rem; }
-  code { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 0.9em; }
-  hr { margin: 40px 0 16px; border: none; border-top: 1px solid var(--line); }
-  footer { color: var(--muted); font-size: 0.88rem; }
-</style>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113; --fg: #f4f4f5; --muted: #aeb5c3; --line: #343843;
+        --accent: #86b8ff; --merge: #bd9bff; --tint: #17223a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { max-width: 52rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); overflow-wrap: anywhere; }
+    a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+    .skip { position: absolute; top: -5rem; background: var(--bg); padding: .6rem; }
+    .skip:focus { top: .5rem; }
+    header, nav, .brand, footer { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+    header, footer { justify-content: space-between; padding: 1rem 0; }
+    header { border-bottom: 1px solid var(--line); }
+    .brand { color: var(--fg); font-weight: 700; gap: .6rem; }
+    header a, footer a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+    nav, footer { font-size: .9rem; }
+    nav a { color: var(--muted); }
+    nav a:hover, footer a:hover { color: var(--accent); text-decoration: underline; }
+    main { padding: clamp(2rem, 6vw, 4rem) 0; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2.1rem, 7vw, 3.65rem); letter-spacing: -.05em; line-height: 1.13; }
+    h1 span, .pr b { color: var(--accent); }
+    .lede { font-size: 1.04rem; max-width: 40rem; margin: 1rem 0 0; color: var(--muted); }
+    section { margin-top: clamp(2.1rem, 5vw, 3.4rem); scroll-margin-top: 1.5rem; }
+    h2 { font-size: 1.38rem; letter-spacing: -.025em; line-height: 1.4; margin-bottom: .6rem; }
+    .summary, .note, time, footer { color: var(--muted); font-size: .875rem; }
+    .note { margin-top: .85rem; }
+    .pr, .story { display: block; padding: 1rem 0; color: var(--fg); text-decoration: none; }
+    .pr + .pr, .story + .story { border-top: 1px solid var(--line); }
+    .pr { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr) 1rem; gap: .9rem; align-items: baseline; }
+    .pr b { font-size: .94rem; font-weight: 650; }
+    .pr > span:not(.arrow), .story p { font-size: .95rem; color: var(--muted); }
+    .pr:hover b, .story:hover strong, .repo li a:hover { text-decoration: underline; }
+    .arrow { font-size: 1rem; color: var(--accent); }
+    .story strong { display: block; color: var(--accent); margin-bottom: .25rem; }
+    .writing { background: var(--tint); padding: 1.3rem; border-radius: .8rem; }
+    .writing strong { font-size: 1.04rem; }
+    details { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 1rem 0; min-height: 48px; color: var(--fg); }
+    summary:hover strong { color: var(--accent); }
+    .repo summary { display: grid; grid-template-columns: 1rem minmax(0, 1fr) 7.3rem 5.8rem; gap: .3rem .65rem; align-items: baseline; list-style: none; }
+    .repo summary::-webkit-details-marker { display: none; }
+    .repo summary::before { content: "+"; color: var(--accent); font: 600 1.05rem monospace; }
+    .repo[open] summary::before { content: "−"; }
+    .repo summary span, .repo summary b { text-align: right; font-variant-numeric: tabular-nums; font-size: .84rem; }
+    .repo summary span { color: var(--muted); }
+    .repo summary b { color: var(--merge); }
+    ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .repo li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1.2rem; align-items: baseline; }
+    .repo li a { padding: .75rem 0; color: var(--fg); font-size: .9rem; text-decoration: none; }
+    .repo li b { color: var(--accent); margin-right: .25rem; }
+    .repo time { font-variant-numeric: tabular-nums; font-size: .8rem; }
+    footer { border-top: 1px solid var(--line); padding-bottom: 2rem; }
+    @media (max-width: 620px) {
+      header { gap: 0; padding-block: .45rem; }
+      nav { width: 100%; justify-content: space-between; gap: .25rem .6rem; font-size: .84rem; }
+      .pr { grid-template-columns: minmax(0, 1fr) 1rem; gap: .25rem .75rem; }
+      .pr > span:not(.arrow) { grid-column: 1 / -1; }
+      .pr .arrow { grid-area: 1 / 2; }
+      .repo summary { grid-template-columns: .85rem minmax(0, 1fr) auto; }
+      .repo summary strong { grid-column: 2 / -1; font-size: .95rem; }
+      .repo summary span { grid-column: 2; text-align: left; }
+      .repo li { grid-template-columns: minmax(0, 1fr); padding-block: .4rem; }
+      .repo li a { min-height: 44px; padding: .4rem 0; }
+      .writing { padding: 1rem; }
+    }
+  </style>
 </head>
 <body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <a class="brand" href="https://wangjianjun.xyz/en"><img src="assets/terminal.svg" width="27" height="27" alt="">Jianjun Wang</a>
+  <nav aria-label="Main">
+    <a href="#writing">Writing</a><a href="#contributions">Pull requests</a>
+    <a href="https://wangjianjun.xyz/en">Portfolio ↗</a><a href="https://github.com/passionworkeer">GitHub ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Code &amp; notes<span>.</span></h1>
+  <p class="lede">I’m Jianjun, a backend development intern at Tencent and a Data Science student at Shenzhen Technology University. I work on monitoring data, AI agent evaluation and developer tools. <a href="mailto:17820577270@163.com">Email me</a>.</p>
 
-<h1>Jianjun Wang</h1>
-<p class="tagline">AI Agent Engineer · Evaluation · Backend Systems</p>
-<p class="meta">Backend Development Intern @ Tencent · Data Science @ Shenzhen Technology University</p>
-<p class="lede">I build agents that use tools, produce verifiable results, and fit into real workflows.</p>
+  <section aria-labelledby="selected">
+    <h2 id="selected">Selected changes</h2>
+    <a class="pr" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1586">
+      <b>MCP Rust SDK #1586</b><span>Preserved the original server configuration so OAuth retries still reach the right server.</span><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="pr" href="https://github.com/nushell/nushell/pull/19854">
+      <b>Nushell #19854</b><span>Made Nushell report a truncated final MessagePack object in multi-object mode.</span><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="pr" href="https://github.com/apache/opendal/pull/9790">
+      <b>Apache OpenDAL #9790</b><span>Made OpenDAL reject an unsupported version condition when presigning GCS reads or metadata requests.</span><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="pr" href="https://github.com/HKUDS/LightRAG/pull/4241">
+      <b>LightRAG #4241</b><span>Kept Markdown extraction working when the image cache manifest contained invalid UTF-8.</span><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
 
-<p class="links">
-  <a href="https://wangjianjun.xyz">Portfolio</a>
-  <a href="https://github.com/passionworkeer">GitHub</a>
-  <a href="https://github.com/pulls?q=is%3Apr+author%3Apassionworkeer+-user%3Apassionworkeer">Contributions</a>
-  <a href="https://github.com/passionworkeer?tab=repositories">Projects</a>
-</p>
+  <section id="writing" aria-labelledby="notes-title">
+    <h2 id="notes-title">Writing</h2>
+    <a class="story writing" href="2026/05/11/interview-retrospective-7-interviews-4-offers/">
+      <strong>Seven interviews in five days, four offers <span aria-hidden="true">↗</span></strong>
+      <p>Interview retrospective · May 11, 2026 · In Chinese</p>
+    </a>
+  </section>
 
-<p class="logos">
-  <img src="assets/logos/tencent.svg" alt="Tencent" width="115" />
-  <img src="assets/logos/kuaishou.svg" alt="Kuaishou" width="115" />
-  <img src="assets/logos/bananain.svg" alt="Bananain" width="115" />
-  <span class="caption">Current: Tencent · Previously: Kuaishou &amp; Bananain</span>
-</p>
+  <section id="contributions" aria-labelledby="archive-title">
+    <h2 id="archive-title">Merged pull requests</h2>
+<!-- merged:start -->
+  <p class="summary">90 merged PRs across 12 repositories · <time datetime="2026-12-15">2026-12-15</time></p>
+  <details class="repo">
+    <summary><strong>nushell/nushell</strong><span>41,330 stars</span><b>30 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/nushell/nushell/pull/19876"><b>#19876</b> fix(formats): do not add a space to an empty XML processing instruction</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19874"><b>#19874</b> fix(nu-protocol): escape single quotes in to_parsable_string</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19873"><b>#19873</b> fix(filters): do not duplicate columns in move</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19871"><b>#19871</b> fix(filesystem): write an empty list as an empty raw file</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19870"><b>#19870</b> fix(value): keep the sign of negative sub-unit filesizes</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19867"><b>#19867</b> fix(cell-path): read the control escapes written by Display</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19866"><b>#19866</b> fix(network): reject a list stream body in http delete</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19864"><b>#19864</b> fix(formats): keep input metadata in to text for materialized values</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19863"><b>#19863</b> fix(http): reject an odd number of custom headers</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19860"><b>#19860</b> fix(watch): report renames whose new path matches --glob</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19858"><b>#19858</b> fix(str join): use the runtime config when rendering values</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19857"><b>#19857</b> fix(formats): keep table syntax for a single unnamed column in to md</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19856"><b>#19856</b> fix(format duration): honor runtime float_precision</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19854"><b>#19854</b> fix(from msgpack): report truncated objects in --objects mode</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19851"><b>#19851</b> fix(filters): propagate predicate error values in any and all</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19849"><b>#19849</b> fix(url parse): honor the declared cell-path rest argument</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19848"><b>#19848</b> fix(filesystem): use the input file's own span in touch errors</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19847"><b>#19847</b> fix(core): treat negative floats as nonzero in coerce_bool</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19800"><b>#19800</b> fix(nu-protocol): return the topmost active overlay from StateWorkingSet</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19810"><b>#19810</b> fix(formats): preserve pipeline metadata in `to json`</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19801"><b>#19801</b> fix(nu-path): keep tilde expansion absolute when HOME is /</a><time datetime="2026-12-12">2026-12-12</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19791"><b>#19791</b> fix(filters): preserve pipeline metadata on `select` query pushdown</a><time datetime="2026-12-09">2026-12-09</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19789"><b>#19789</b> fix(filters): preserve metadata for an empty list stream in `drop column`</a><time datetime="2026-12-09">2026-12-09</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19766"><b>#19766</b> fix(matrix): report empty content instead of underflowing on empty-matrix row access</a><time datetime="2026-12-08">2026-12-08</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19536"><b>#19536</b> fix(formats): align to md --pretty columns by display width</a><time datetime="2026-11-15">2026-11-15</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19517"><b>#19517</b> docs(input listen): describe the actual --raw fields and key_type variants</a><time datetime="2026-11-14">2026-11-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19434"><b>#19434</b> fix(date): preserve offset seconds and reject malformed offsets</a><time datetime="2026-11-05">2026-11-05</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19345"><b>#19345</b> fix(parser): reject command and alias names that nushell reads as numbers</a><time datetime="2026-10-31">2026-10-31</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19348"><b>#19348</b> fix(dc-glob): traverse explicit relative paths</a><time datetime="2026-10-29">2026-10-29</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19309"><b>#19309</b> fix(dc-glob): honor negated character classes</a><time datetime="2026-10-25">2026-10-25</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>rvben/rumdl</strong><span>1,747 stars</span><b>19 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/rvben/rumdl/pull/1095"><b>#1095</b> fix(config): accept documented flavor aliases in per-file-flavor</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1093"><b>#1093</b> fix(lsp): handle non-ASCII rule names in diagnostics</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1092"><b>#1092</b> fix(output/junit): escape the rule name in the failure type</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1091"><b>#1091</b> fix(output/junit): keep warnings from duplicate paths in the batch report</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1089"><b>#1089</b> fix(md063): preserve CRLF line endings when fixing</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1088"><b>#1088</b> fix(config): honor the all keyword in fixable and unfixable</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1087"><b>#1087</b> fix(config): apply only CLI overrides that were actually set</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1086"><b>#1086</b> fix(lint): detect indented blockquotes in the category prefilter</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1084"><b>#1084</b> fix(md012): preserve code before a blank line in an unclosed fence</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1083"><b>#1083</b> fix(md072): honor inline disable comments in the fix</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1082"><b>#1082</b> fix(md099): honor inline disable comments in the fix</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1079"><b>#1079</b> fix(md022): keep the fix in sync with the front-matter exemption</a><time datetime="2026-12-11">2026-12-11</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1077"><b>#1077</b> fix(md091): normalize reference labels before resolving</a><time datetime="2026-12-11">2026-12-11</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1076"><b>#1076</b> fix(md071): preserve CRLF line endings when fixing</a><time datetime="2026-12-11">2026-12-11</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1073"><b>#1073</b> fix(md060): honor every disable source when inheriting the MD013 line length</a><time datetime="2026-12-10">2026-12-10</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1071"><b>#1071</b> fix(md013): accept the same inline reflow-mode spellings as the config file</a><time datetime="2026-12-10">2026-12-10</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1067"><b>#1067</b> fix(md074): guard one-character quoted YAML values</a><time datetime="2026-12-09">2026-12-09</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1062"><b>#1062</b> fix(anchors): truncate oversized headings at a UTF-8 char boundary</a><time datetime="2026-12-09">2026-12-09</time></li>
+    <li><a href="https://github.com/rvben/rumdl/pull/1060"><b>#1060</b> fix(md053): report unused wrapped link reference definitions</a><time datetime="2026-12-08">2026-12-08</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>HKUDS/LightRAG</strong><span>41,171 stars</span><b>11 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4685"><b>#4685</b> fix(parser/external): treat non-dict critical_file manifests as stale</a><time datetime="2026-11-28">2026-11-28</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4683"><b>#4683</b> fix(addon_params): skip on_change for empty update and |= operations</a><time datetime="2026-11-28">2026-11-28</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4681"><b>#4681</b> fix(utils): sanitize lone surrogates and invalid UTF-8 in safe_unicode_decode</a><time datetime="2026-11-28">2026-11-28</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4679"><b>#4679</b> fix(api): strip bearer token in bearer_token to match FastAPI</a><time datetime="2026-11-28">2026-11-28</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4677"><b>#4677</b> refactor(docx/omml): remove the unreachable linear-format cleaner</a><time datetime="2026-11-28">2026-11-28</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4675"><b>#4675</b> fix(llm_roles): do not inject timeout=None when default_llm_timeout is absent</a><time datetime="2026-11-28">2026-11-28</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4673"><b>#4673</b> fix(ui_customization): keep BCP 47 extension subtags lowercase in normalize_locale</a><time datetime="2026-11-28">2026-11-28</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4671"><b>#4671</b> fix(table_markup): add attribute-boundary guard to _TABLE_FORMAT_RE</a><time datetime="2026-11-27">2026-11-27</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4490"><b>#4490</b> fix(archive): skip occupied timestamp filenames</a><time datetime="2026-11-19">2026-11-19</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4272"><b>#4272</b> fix(webui): preserve query caret when entering multiline mode</a><time datetime="2026-11-13">2026-11-13</time></li>
+    <li><a href="https://github.com/HKUDS/LightRAG/pull/4241"><b>#4241</b> fix(parser): recover from invalid UTF-8 native image cache manifests</a><time datetime="2026-11-13">2026-11-13</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>apache/opendal</strong><span>5,562 stars</span><b>6 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/apache/opendal/pull/9791"><b>#9791</b> fix(services/azfile): support prefix listing without trailing slash in native lister</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/apache/opendal/pull/9790"><b>#9790</b> fix(services/gcs): reject if_version_not_match in XML read and stat</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/apache/opendal/pull/9786"><b>#9786</b> fix(services/http): trim a trailing slash from the endpoint</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/apache/opendal/pull/9781"><b>#9781</b> fix(services/azblob): carry content properties on Put Block List</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/apache/opendal/pull/9719"><b>#9719</b> fix(services/gcs): normalize trailing slash in endpoint</a><time datetime="2026-12-09">2026-12-09</time></li>
+    <li><a href="https://github.com/apache/opendal/pull/8429"><b>#8429</b> fix(services/fs): avoid initializing unused writers on abort</a><time datetime="2026-10-30">2026-10-30</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>o2sh/onefetch</strong><span>12,107 stars</span><b>5 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/o2sh/onefetch/pull/1969"><b>#1969</b> fix(render): size the title underline by display width</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/o2sh/onefetch/pull/1967"><b>#1967</b> fix(render): apply the number separator to pending counts</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/o2sh/onefetch/pull/1961"><b>#1961</b> fix(ascii): parse multi-digit color indicators</a><time datetime="2026-12-11">2026-12-11</time></li>
+    <li><a href="https://github.com/o2sh/onefetch/pull/1959"><b>#1959</b> fix(ascii): trim leading blank rows like trailing ones</a><time datetime="2026-12-10">2026-12-10</time></li>
+    <li><a href="https://github.com/o2sh/onefetch/pull/1957"><b>#1957</b> fix(project): strip only the .git suffix when deriving the repository name</a><time datetime="2026-12-09">2026-12-09</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>modelcontextprotocol/rust-sdk</strong><span>4,227 stars</span><b>5 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1599"><b>#1599</b> fix(model): reject non-object params instead of sending an empty object</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1586"><b>#1586</b> fix(auth): preserve OAuthState on failed and wrong-state transitions</a><time datetime="2026-12-08">2026-12-08</time></li>
+    <li><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1521"><b>#1521</b> fix(client): do not serve stale cache on authoritative MCP errors</a><time datetime="2026-12-01">2026-12-01</time></li>
+    <li><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1455"><b>#1455</b> fix(model): validate elicitation enum defaults against min/max items in any setter order</a><time datetime="2026-11-15">2026-11-15</time></li>
+    <li><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1382"><b>#1382</b> fix(transport): match explicit HTTP media types and Accept quality values</a><time datetime="2026-10-30">2026-10-30</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>agentscope-ai/QwenPaw</strong><span>38,780 stars</span><b>4 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/agentscope-ai/QwenPaw/pull/8982"><b>#8982</b> fix(console): open the plugin publish link through openExternalLink</a><time datetime="2026-12-03">2026-12-03</time></li>
+    <li><a href="https://github.com/agentscope-ai/QwenPaw/pull/8913"><b>#8913</b> fix(feishu): guard extract_json_key against non-object JSON content</a><time datetime="2026-11-26">2026-11-26</time></li>
+    <li><a href="https://github.com/agentscope-ai/QwenPaw/pull/8512"><b>#8512</b> fix(providers): read a gateway-reported status from the error text</a><time datetime="2026-11-20">2026-11-20</time></li>
+    <li><a href="https://github.com/agentscope-ai/QwenPaw/pull/8527"><b>#8527</b> fix(plugins): report an unusable dependency state root at startup</a><time datetime="2026-11-04">2026-11-04</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>nushell/nushell.github.io</strong><span>267 stars</span><b>4 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/nushell/nushell.github.io/pull/2284"><b>#2284</b> docs(zh-CN): refresh standard library and testing examples</a><time datetime="2026-11-06">2026-11-06</time></li>
+    <li><a href="https://github.com/nushell/nushell.github.io/pull/2278"><b>#2278</b> docs(zh-CN): complete book translations and add filter reference</a><time datetime="2026-11-02">2026-11-02</time></li>
+    <li><a href="https://github.com/nushell/nushell.github.io/pull/2276"><b>#2276</b> docs(zh-CN): update book translations, examples, and links</a><time datetime="2026-10-31">2026-10-31</time></li>
+    <li><a href="https://github.com/nushell/nushell.github.io/pull/2274"><b>#2274</b> docs(zh-CN): add missing book chapters (tui, mcp, debugging, coming_from_powershell)</a><time datetime="2026-10-29">2026-10-29</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>traccia-ai/traccia-py</strong><span>574 stars</span><b>3 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/traccia-ai/traccia-py/pull/100"><b>#100</b> fix(prompts): do not warn about variables used in the template</a><time datetime="2026-12-13">2026-12-13</time></li>
+    <li><a href="https://github.com/traccia-ai/traccia-py/pull/84"><b>#84</b> fix: accept flat metrics overrides in load_config_with_priority</a><time datetime="2026-12-09">2026-12-09</time></li>
+    <li><a href="https://github.com/traccia-ai/traccia-py/pull/79"><b>#79</b> fix(governance): move async run status checks off the event loop</a><time datetime="2026-12-09">2026-12-09</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>sharkdp/bat</strong><span>61,861 stars</span><b>1 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/sharkdp/bat/pull/4227"><b>#4227</b> fix(controller): do not count failed inputs as printed</a><time datetime="2026-12-13">2026-12-13</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>traceloop/openllmetry</strong><span>7,576 stars</span><b>1 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/traceloop/openllmetry/pull/4878"><b>#4878</b> fix(sdk): do not mutate the caller's resource_attributes</a><time datetime="2026-12-14">2026-12-14</time></li>
+    </ul>
+  </details>
+  <details class="repo">
+    <summary><strong>hidai25/eval-view</strong><span>145 stars</span><b>1 merged</b></summary>
+    <ul>
+    <li><a href="https://github.com/hidai25/eval-view/pull/78"><b>#78</b> feat: Add better error messages for connection failures (#72)</a><time datetime="2026-03-11">2026-03-11</time></li>
+    </ul>
+  </details>
+<!-- merged:end -->
+    <p class="note">My code and documentation merged into public upstream repositories with at least 100 stars. Counts and stars reflect the date above.</p>
+  </section>
 
-<h2>Contributing to</h2>
-<table>
-  <thead>
-    <tr><th>Project</th><th>Area</th><th>About</th><th>Merged</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>LightRAG</strong></td>
-      <td>Python · RAG framework</td>
-      <td>Hardened document/parser edge cases (UTF-8 surrogate sanitization, table markup boundaries, manifest validation, archive filenames), API bearer token &amp; LLM timeout handling, locale normalization, and WebUI multiline caret regression coverage</td>
-      <td>11</td>
-    </tr>
-    <tr>
-      <td><strong>Nushell</strong></td>
-      <td>Rust · shell</td>
-      <td>Fixed command-name validation, glob traversal/matching, time-zone offsets and Markdown table display-width alignment; updated CLI help text and the Chinese book</td>
-      <td>10</td>
-    </tr>
-    <tr>
-      <td><strong>QwenPaw</strong></td>
-      <td>Python · agent runtime</td>
-      <td>Improved plugin dependency-directory diagnostics in restricted deployments, parsed gateway-reported status from error text, and guarded Feishu JSON extraction against non-object payloads</td>
-      <td>3</td>
-    </tr>
-    <tr>
-      <td><strong>MCP Rust SDK</strong></td>
-      <td>Rust · agent transport</td>
-      <td>Fixed Streamable HTTP media-type and Accept quality matching, removed setter-order dependence in elicitation enum default validation, and prevented stale-cache fallback on authoritative MCP errors</td>
-      <td>3</td>
-    </tr>
-    <tr>
-      <td><strong>Apache OpenDAL</strong></td>
-      <td>Rust · storage</td>
-      <td>Fixed unintended filesystem changes when aborting an unused writer</td>
-      <td>1</td>
-    </tr>
-  </tbody>
-</table>
-
-<p class="meta"><strong>28 merged pull requests across these five projects (31 merged upstream overall), plus 5 contributions carried into maintainers' upstream fixes.</strong> <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Apassionworkeer+-user%3Apassionworkeer">All merged contributions</a></p>
-
-<details>
-  <summary>Contribution details</summary>
-  <p class="meta"><strong>Merged pull requests</strong></p>
-  <ul>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4241">#4241</a> - invalid-UTF-8 native image-cache manifests no longer abort Markdown extraction.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4272">#4272</a> - query composer keeps the caret when switching into multiline mode (initial fix and regression tests; final hook implementation by maintainer).</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4490">#4490</a> - skip occupied timestamp filenames when archiving documents.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4671">#4671</a> - add attribute-boundary guard to <code>_TABLE_FORMAT_RE</code> in table markup parsing.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4673">#4673</a> - keep BCP 47 extension subtags lowercase in <code>normalize_locale</code>.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4675">#4675</a> - avoid injecting <code>timeout=None</code> when <code>default_llm_timeout</code> is absent.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4677">#4677</a> - remove unreachable linear-format cleaner in DOCX/OMML parsing.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4679">#4679</a> - strip bearer token in <code>bearer_token</code> to match FastAPI behavior.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4681">#4681</a> - sanitize lone surrogates and invalid UTF-8 in <code>safe_unicode_decode</code>.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4683">#4683</a> - skip <code>on_change</code> for empty <code>update</code> and <code>|=</code> operations on <code>addon_params</code>.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4685">#4685</a> - treat non-dict <code>critical_file</code> manifests as stale in external parser.</li>
-    <li>Nushell <a href="https://github.com/nushell/nushell/pull/19309">#19309</a> - <code>dc-glob</code> honors negated character classes.</li>
-    <li>Nushell <a href="https://github.com/nushell/nushell/pull/19348">#19348</a> - experimental <code>dc-glob</code> traverses explicit relative paths.</li>
-    <li>Nushell <a href="https://github.com/nushell/nushell/pull/19345">#19345</a> - reject command and alias names that the parser reads as numbers.</li>
-    <li>Nushell <a href="https://github.com/nushell/nushell/pull/19434">#19434</a> - preserve time-zone offset seconds and reject malformed offsets.</li>
-    <li>Nushell <a href="https://github.com/nushell/nushell/pull/19517">#19517</a> - describe the actual <code>input listen --raw</code> fields and <code>key_type</code> variants in help text.</li>
-    <li>Nushell <a href="https://github.com/nushell/nushell/pull/19536">#19536</a> - align <code>to md --pretty</code> columns by display width for CJK and wide characters.</li>
-    <li>Nushell docs <a href="https://github.com/nushell/nushell.github.io/pull/2274">#2274</a>, <a href="https://github.com/nushell/nushell.github.io/pull/2276">#2276</a>, <a href="https://github.com/nushell/nushell.github.io/pull/2278">#2278</a>, <a href="https://github.com/nushell/nushell.github.io/pull/2284">#2284</a> - zh-CN book chapters, translations, examples and links.</li>
-    <li>QwenPaw <a href="https://github.com/agentscope-ai/QwenPaw/pull/8527">#8527</a> - startup diagnostics for unusable plugin dependency directories.</li>
-    <li>QwenPaw <a href="https://github.com/agentscope-ai/QwenPaw/pull/8512">#8512</a> - read a gateway-reported status code from provider error text.</li>
-    <li>QwenPaw <a href="https://github.com/agentscope-ai/QwenPaw/pull/8913">#8913</a> - guard Feishu <code>extract_json_key</code> against non-object JSON content.</li>
-    <li>MCP Rust SDK <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1382">#1382</a> - Streamable HTTP matches explicit media types and <code>Accept</code> quality values.</li>
-    <li>MCP Rust SDK <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1455">#1455</a> - validate elicitation enum defaults against min/max items in any setter order.</li>
-    <li>MCP Rust SDK <a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1521">#1521</a> - do not serve stale cached responses on authoritative MCP errors.</li>
-    <li>Apache OpenDAL <a href="https://github.com/apache/opendal/pull/8429">#8429</a> - aborting a lazy Fs writer no longer truncates or creates the target file.</li>
-  </ul>
-  <p class="meta"><strong>Carried into upstream fixes</strong> (my PRs were closed unmerged, but the work landed)</p>
-  <ul>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4110">#4110</a> and <a href="https://github.com/HKUDS/LightRAG/pull/4111">#4111</a> - graph relation name resolution; six commits carried unchanged into <a href="https://github.com/HKUDS/LightRAG/pull/4395">#4395</a> (merged 2026-11-13), with the maintainer asking that the author keep the credit.</li>
-    <li>LightRAG <a href="https://github.com/HKUDS/LightRAG/pull/4244">#4244</a> - worker-level pipeline tests ported into <a href="https://github.com/HKUDS/LightRAG/pull/4245">#4245</a> (merged 2026-11-13) with <code>Co-authored-by: passionworkeer</code>.</li>
-    <li>Nushell <a href="https://github.com/nushell/nushell/pull/19513">#19513</a> and <a href="https://github.com/nushell/nushell/pull/19518">#19518</a> - <code>input listen</code> output type and empty <code>--types</code> handling; folded into the maintainer's <a href="https://github.com/nushell/nushell/pull/19526">#19526</a> (merged 2026-11-13), which also closes my issue <a href="https://github.com/nushell/nushell/issues/19520">#19520</a>.</li>
-  </ul>
-</details>
-
-<h2>Experience</h2>
-<table>
-  <thead>
-    <tr><th>When</th><th>Role</th><th>Focus</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Oct 2026–present</td>
-      <td><strong>Tencent</strong> · Backend Development Intern</td>
-      <td>Monitoring data services: ingestion, analytical queries, usage metering, and data consistency.</td>
-    </tr>
-    <tr>
-      <td>Aug–Oct 2026</td>
-      <td><strong>Kuaishou</strong> · Agent Development Intern</td>
-      <td>Design-agent evaluation, structured Figma editing, MCP integration, and failure diagnosis.</td>
-    </tr>
-    <tr>
-      <td>Mar–Sep 2026</td>
-      <td><strong>RepoMind</strong> · Tencent × SZTU industry project</td>
-      <td>Coding-agent trace analysis and evaluation, code retrieval, and incremental indexing.</td>
-    </tr>
-    <tr>
-      <td>Mar–Jul 2026</td>
-      <td><strong>Bananain</strong> · AI Application Engineer</td>
-      <td>AIGC visual workflows, design plugins, and enterprise agent integrations.</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2>Selected projects</h2>
-<div class="grid">
-  <div class="card">
-    <h3><a href="https://github.com/passionworkeer/latex-resume-skill">LaTeX Resume Skill</a></h3>
-    <p>Evidence-based resume editing, 20 LaTeX templates, a visual editor with real PDF previews, and content/layout checks.</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://github.com/passionworkeer/obsidian-shared-memory-bus">yt · Shared Memory Bus</a></h3>
-    <p>A local-first MCP runtime that shares structured memory and retrieval across AI tools.</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://github.com/passionworkeer/attrax">Attrax / CompliPilot</a></h3>
-    <p>Product-image-based compliance research with source-linked findings and exportable evidence.</p>
-  </div>
-</div>
-
-<h2>Toolbox</h2>
-<ul class="toolbox">
-  <li><strong>Languages:</strong> Go · Rust · Python · TypeScript · SQL</li>
-  <li><strong>Agent &amp; data:</strong> MCP · RAG (BM25 + FAISS hybrid) · evaluation and regression harnesses · trace analysis · tree-sitter / AST · FastAPI · MySQL · Redis · ClickHouse</li>
-  <li><strong>Delivery:</strong> React · TypeScript · Figma · Adobe UXP · Playwright · pytest · Docker · GitHub Actions</li>
-</ul>
-
-<h2>Writing</h2>
-<ul>
-  <li><a href="2026/05/11/interview-retrospective-7-interviews-4-offers/">Interview retrospective: 7 interviews in 5 days, 4 offers</a> <span class="when">· May 11, 2026 · in Chinese</span></li>
-</ul>
-
-<hr />
-<footer>Last updated: 2026-12-02 · <a href="https://github.com/passionworkeer/passionworkeer">GitHub profile</a> · <a href="https://wangjianjun.xyz">Portfolio</a></footer>
-
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects &amp; results</h2>
+    <a class="story" href="https://github.com/passionworkeer/obsidian-shared-memory-bus"><strong>Shared Memory Bus ↗</strong><p>I built a local MCP service to share decisions across coding agents and record where they came from.</p></a>
+    <a class="story" href="https://wangjianjun.xyz/en/projects/complipilot"><strong>CompliPilot · National runner-up, Xinghan Cup ↗</strong><p>I contributed to retrieval and citation checks for a team project that links compliance claims to their sources.</p></a>
+    <a class="story" href="https://wangjianjun.xyz/en/about#awards"><strong>Huashu Cup · National first prize ↗</strong><p>I led a team modeling how multichannel LEDs can follow the changing spectrum of daylight.</p></a>
+    <a class="story" href="https://github.com/passionworkeer/latex-resume-skill"><strong>LaTeX Resume Skill ↗</strong><p>A toolkit for editing and typesetting resumes with real PDF previews and layout checks.</p></a>
+  </section>
+</main>
+<footer>
+  <span>Jianjun Wang</span>
+  <a href="https://wangjianjun.xyz/en/experience">Experience</a>
+  <a href="https://github.com/passionworkeer">GitHub profile</a>
+  <a href="mailto:17820577270@163.com">Email</a>
+</footer>
 </body>
 </html>
