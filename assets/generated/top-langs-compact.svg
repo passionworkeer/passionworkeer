@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="216" viewBox="0 0 108 216"
+  role="img" aria-label="Most used languages">
+  <title>Most used languages</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #24292f }
+    @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } }
+  </style>
+  <g transform="translate(0 14)">
+    <circle cx="5" cy="-4" r="4" fill="#3178c6" />
+    <text x="15" font-size="14" font-weight="600">TypeScript</text>
+    <text x="15" y="15" font-size="12">41.3%</text>
+  </g>
+  <g transform="translate(0 50)">
+    <circle cx="5" cy="-4" r="4" fill="#3572A5" />
+    <text x="15" font-size="14" font-weight="600">Python</text>
+    <text x="15" y="15" font-size="12">28.3%</text>
+  </g>
+  <g transform="translate(0 86)">
+    <circle cx="5" cy="-4" r="4" fill="#F05138" />
+    <text x="15" font-size="14" font-weight="600">Swift</text>
+    <text x="15" y="15" font-size="12">17.3%</text>
+  </g>
+  <g transform="translate(0 122)">
+    <circle cx="5" cy="-4" r="4" fill="#f1e05a" />
+    <text x="15" font-size="14" font-weight="600">JavaScript</text>
+    <text x="15" y="15" font-size="12">11.0%</text>
+  </g>
+  <g transform="translate(0 158)">
+    <circle cx="5" cy="-4" r="4" fill="#A97BFF" />
+    <text x="15" font-size="14" font-weight="600">Kotlin</text>
+    <text x="15" y="15" font-size="12">1.8%</text>
+  </g>
+  <g transform="translate(0 194)">
+    <circle cx="5" cy="-4" r="4" fill="#89e051" />
+    <text x="15" font-size="14" font-weight="600">Shell</text>
+    <text x="15" y="15" font-size="12">0.4%</text>
+  </g>
+</svg>

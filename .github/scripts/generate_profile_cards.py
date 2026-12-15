@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
 """Generate minimalist light/dark GitHub stats & top-languages SVGs.
 
-Uses GitHub GraphQL + Search API with GITHUB_TOKEN (or `gh auth token` locally)
-so the profile README never depends on third-party Vercel deployments.
+GitHub supplies account stats. Merged PRs use the same reviewed 100+ star
+selection as the README and public archive, even between manual reviews.
 """
 
 from __future__ import annotations
 
 import html
 import json
-import math
 import os
+import re
 import subprocess
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "passionworkeer")
 HIDDEN_LANGS = {"html", "powershell", "css"}
 TOP_LANG_LIMIT = 6
-OUT_DIR = Path(__file__).resolve().parents[2] / "assets" / "generated"
+ROOT = Path(__file__).resolve().parents[2]
+OUT_DIR = ROOT / "assets" / "generated"
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -31,7 +30,6 @@ query($login: String!) {
       totalIssueContributions
     }
     pullRequests(states: [OPEN, CLOSED, MERGED]) { totalCount }
-    mergedPullRequests: pullRequests(states: MERGED) { totalCount }
     issues { totalCount }
     repositoriesContributedTo(contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
       totalCount
@@ -55,41 +53,33 @@ query($login: String!) {
 """
 
 
-def get_token() -> str:
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
-        return token.strip()
-    return subprocess.check_output(["gh", "auth", "token"], text=True).strip()
+def fetch_data() -> dict:
+    # gh uses the workflow token on Actions and the existing local login elsewhere.
+    gql = json.loads(subprocess.check_output([
+        "gh", "api", "graphql", "-f", f"query={GRAPHQL_QUERY}", "-f", f"login={USERNAME}"
+    ], text=True, timeout=30))
+    if gql.get("errors") or not gql.get("data", {}).get("user"):
+        raise RuntimeError("Failed to read GitHub account statistics")
+    return gql["data"]["user"]
 
 
-def api_request(url: str, token: str, data: bytes | None = None) -> dict:
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "passionworkeer-profile-stats",
-    }
-    if data is not None:
-        headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def fetch_data(token: str) -> tuple[dict, int]:
-    payload = json.dumps(
-        {"query": GRAPHQL_QUERY, "variables": {"login": USERNAME}}
-    ).encode("utf-8")
-    gql = api_request("https://api.github.com/graphql", token, payload)
-    if "errors" in gql:
-        raise RuntimeError(f"GraphQL error: {gql['errors']}")
-    user = gql["data"]["user"]
-
-    q = urllib.parse.quote(f"is:pr is:merged author:{USERNAME} -user:{USERNAME}")
-    search = api_request(
-        f"https://api.github.com/search/issues?q={q}&per_page=1", token
-    )
-    upstream_merged = int(search.get("total_count", 0))
-    return user, upstream_merged
+def selected_counts(index: str, readme: str) -> tuple[int, int]:
+    """Refuse to replace the cards if either published copy is incomplete."""
+    blocks = re.findall(r"<!-- merged:start -->(.*?)<!-- merged:end -->", index, re.S)
+    if len(blocks) != 1:
+        raise ValueError("Expected one PR archive")
+    links = re.findall(r'href="https://github\.com/([\w.-]+/[\w.-]+)/pull/(\d+)"', blocks[0])
+    count = len(links)
+    repos = len({repo for repo, _ in links})
+    stars = re.findall(r"<span>([\d,]+) stars</span>", blocks[0])
+    if (not count or len(set(links)) != count or len(stars) != repos
+            or any(int(value.replace(",", "")) < 100 for value in stars)):
+        raise ValueError("Invalid or incomplete upstream archive")
+    if (f"{count} merged PRs across {repos} repositories" not in blocks[0]
+            or f"**{count} merged upstream PRs**" not in readme
+            or f"across {repos} repositories with 100+ stars" not in readme):
+        raise ValueError("Refresh the profile and archive together")
+    return count, repos
 
 
 def format_num(n: int) -> str:
@@ -98,7 +88,7 @@ def format_num(n: int) -> str:
     return f"{n:,}"
 
 
-def render_stats_svg(user: dict, upstream_merged: int, theme: str) -> str:
+def render_stats_svg(user: dict, upstream_merged: int, upstream_repos: int, theme: str) -> str:
     if theme == "dark":
         bg = "#0d1117"
         fg = "#e6edf3"
@@ -117,7 +107,6 @@ def render_stats_svg(user: dict, upstream_merged: int, theme: str) -> str:
     cc = user["contributionsCollection"]
     commits = int(cc["totalCommitContributions"])
     total_prs = int(user["pullRequests"]["totalCount"])
-    merged_prs = int(user["mergedPullRequests"]["totalCount"])
     total_issues = int(user["issues"]["totalCount"])
     contributed_to = int(user["repositoriesContributedTo"]["totalCount"])
 
@@ -133,7 +122,7 @@ def render_stats_svg(user: dict, upstream_merged: int, theme: str) -> str:
     rows = [
         ("commits", "Total Commits (1y)", format_num(commits)),
         ("prs", "Total PRs", format_num(total_prs)),
-        ("merged", "Merged PRs", format_num(merged_prs)),
+        ("merged", "Upstream repos", format_num(upstream_repos)),
         ("issues", "Total Issues", format_num(total_issues)),
         ("repos", "Contributed to", format_num(contributed_to)),
     ]
@@ -153,10 +142,6 @@ def render_stats_svg(user: dict, upstream_merged: int, theme: str) -> str:
     # Circular ring on the right showing upstream merged PRs
     r = 42
     cx, cy = 332, 72
-    circ = 2 * math.pi * r
-    progress = min(0.92, max(0.25, upstream_merged / 40.0))
-    dash = circ * progress
-
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="400" height="145" viewBox="0 0 400 145" role="img" aria-label="GitHub Stats for {html.escape(USERNAME)}">
   <title>GitHub Stats for {html.escape(USERNAME)}</title>
   <style>
@@ -168,10 +153,8 @@ def render_stats_svg(user: dict, upstream_merged: int, theme: str) -> str:
   <rect width="400" height="145" rx="6" fill="{bg}" />
 {chr(10).join(row_svg)}
   <g>
-    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ring_track}" stroke-width="5.5" />
-    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-width="5.5"
-      stroke-dasharray="{dash:.1f} {circ:.1f}" stroke-linecap="round"
-      transform="rotate(-90 {cx} {cy})" />
+    <circle cx="{cx}" cy="{cy}" r="{r + 4}" fill="none" stroke="{ring_track}" stroke-width="1.5" />
+    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{accent}" stroke-width="4" />
     <text x="{cx}" y="{cy + 1}" text-anchor="middle" class="ring-num">{upstream_merged}</text>
     <text x="{cx}" y="{cy + 16}" text-anchor="middle" class="ring-sub">Upstream PRs</text>
   </g>
@@ -248,20 +231,65 @@ def render_langs_svg(langs: list[tuple[str, str, float]], theme: str) -> str:
 '''
 
 
+def render_compact_stats(merged: int) -> str:
+    """Use the badge alone when a floated card is narrower than its labels."""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="138" height="108" viewBox="0 0 138 108"
+  role="img" aria-label="{merged} merged upstream pull requests">
+  <title>{merged} merged upstream pull requests</title>
+  <style>
+    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #24292f }}
+    @media (prefers-color-scheme: dark) {{ text {{ fill: #e6edf3 }} }}
+  </style>
+  <circle cx="77" cy="54" r="50" fill="none" stroke="#3986db" stroke-opacity=".28" />
+  <circle cx="77" cy="54" r="46" fill="none" stroke="#2677d9" stroke-width="4" />
+  <text x="77" y="54" text-anchor="middle" font-weight="700" font-size="29">{merged}</text>
+  <text x="77" y="71" text-anchor="middle" font-weight="600" font-size="11">Upstream PRs</text>
+</svg>
+'''
+
+
+def render_compact_languages(langs: list[tuple[str, str, float]]) -> str:
+    height = 36 * len(langs)
+    items = []
+    for row, (name, color, pct) in enumerate(langs):
+        items.append(
+            f'  <g transform="translate(0 {row * 36 + 14})">\n'
+            f'    <circle cx="5" cy="-4" r="4" fill="{color}" />\n'
+            f'    <text x="15" font-size="14" font-weight="600">{html.escape(name)}</text>\n'
+            f'    <text x="15" y="15" font-size="12">{pct:.1f}%</text>\n'
+            f'  </g>'
+        )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="108" height="{height}" viewBox="0 0 108 {height}"
+  role="img" aria-label="Most used languages">
+  <title>Most used languages</title>
+  <style>
+    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #24292f }}
+    @media (prefers-color-scheme: dark) {{ text {{ fill: #e6edf3 }} }}
+  </style>
+{chr(10).join(items)}
+</svg>
+'''
+
+
 def main() -> None:
-    token = get_token()
-    user, upstream_merged = fetch_data(token)
+    upstream_merged, upstream_repos = selected_counts(
+        (ROOT / "index.html").read_text(encoding="utf-8"),
+        (ROOT / "README.md").read_text(encoding="utf-8"),
+    )
+    user = fetch_data()
     langs = aggregate_languages(user)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for theme in ("light", "dark"):
         (OUT_DIR / f"stats-{theme}.svg").write_text(
-            render_stats_svg(user, upstream_merged, theme), encoding="utf-8"
+            render_stats_svg(user, upstream_merged, upstream_repos, theme), encoding="utf-8"
         )
         (OUT_DIR / f"top-langs-{theme}.svg").write_text(
             render_langs_svg(langs, theme), encoding="utf-8"
         )
-    print(f"Generated 4 SVGs in {OUT_DIR} (upstream_merged={upstream_merged})")
+    (OUT_DIR / "stats-compact.svg").write_text(render_compact_stats(upstream_merged), encoding="utf-8")
+    (OUT_DIR / "top-langs-compact.svg").write_text(render_compact_languages(langs), encoding="utf-8")
+    print(f"Generated 6 SVGs in {OUT_DIR} (upstream_merged={upstream_merged})")
 
 
 if __name__ == "__main__":

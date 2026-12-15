@@ -7,7 +7,7 @@
   <title>Jianjun Wang · Open source and writing</title>
   <meta name="description" content="Jianjun Wang’s merged pull requests, engineering projects and writing on backend systems and AI agents.">
   <link rel="canonical" href="https://passionworkeer.github.io/passionworkeer/">
-  <link rel="icon" href="assets/terminal.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <style>
     :root {
       --bg: #fafafa; --fg: #18181b; --muted: #535865; --line: #dfe3eb;
@@ -52,7 +52,7 @@
     .pr > span:not(.arrow), .story p { font-size: .95rem; color: var(--muted); }
     .pr:hover b, .story:hover strong, .repo li a:hover { text-decoration: underline; }
     .arrow { font-size: 1rem; color: var(--accent); }
-    .story strong { display: block; color: var(--accent); margin-bottom: .25rem; }
+    .story strong { display: block; color: var(--accent); margin-bottom: .25rem; text-wrap: balance; }
     .writing { background: var(--tint); padding: 1.3rem; border-radius: .8rem; }
     .writing strong { font-size: 1.04rem; }
     details { border-bottom: 1px solid var(--line); }
@@ -89,7 +89,7 @@
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header>
-  <a class="brand" href="https://wangjianjun.xyz/en"><img src="assets/terminal.svg" width="27" height="27" alt="">Jianjun Wang</a>
+  <a class="brand" href="https://wangjianjun.xyz/en">Jianjun Wang</a>
   <nav aria-label="Main">
     <a href="#writing">Writing</a><a href="#contributions">Pull requests</a>
     <a href="https://wangjianjun.xyz/en">Portfolio ↗</a><a href="https://github.com/passionworkeer">GitHub ↗</a>
@@ -104,11 +104,11 @@
     <a class="pr" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1586">
       <b>MCP Rust SDK #1586</b><span>Preserved the original server configuration so OAuth retries still reach the right server.</span><span class="arrow" aria-hidden="true">↗</span>
     </a>
-    <a class="pr" href="https://github.com/nushell/nushell/pull/19854">
-      <b>Nushell #19854</b><span>Made Nushell report a truncated final MessagePack object in multi-object mode.</span><span class="arrow" aria-hidden="true">↗</span>
+    <a class="pr" href="https://github.com/nushell/nushell/pull/19853">
+      <b>Nushell #19853</b><span>Fixed pooled HTTP requests ignoring no_proxy, so local traffic can bypass the proxy as configured.</span><span class="arrow" aria-hidden="true">↗</span>
     </a>
-    <a class="pr" href="https://github.com/apache/opendal/pull/9790">
-      <b>Apache OpenDAL #9790</b><span>Made OpenDAL reject an unsupported version condition when presigning GCS reads or metadata requests.</span><span class="arrow" aria-hidden="true">↗</span>
+    <a class="pr" href="https://github.com/apache/opendal/pull/9796">
+      <b>Apache OpenDAL #9796</b><span>Made the last setting win when the same key appears with different capitalization.</span><span class="arrow" aria-hidden="true">↗</span>
     </a>
     <a class="pr" href="https://github.com/HKUDS/LightRAG/pull/4241">
       <b>LightRAG #4241</b><span>Kept Markdown extraction working when the image cache manifest contained invalid UTF-8.</span><span class="arrow" aria-hidden="true">↗</span>
@@ -118,7 +118,7 @@
   <section id="writing" aria-labelledby="notes-title">
     <h2 id="notes-title">Writing</h2>
     <a class="story writing" href="2026/05/11/interview-retrospective-7-interviews-4-offers/">
-      <strong>Seven interviews in five days, four offers <span aria-hidden="true">↗</span></strong>
+      <strong>Seven interviews in five days, four offers&nbsp;<span aria-hidden="true">↗</span></strong>
       <p>Interview retrospective · May 11, 2026 · In Chinese</p>
     </a>
   </section>
@@ -126,10 +126,17 @@
   <section id="contributions" aria-labelledby="archive-title">
     <h2 id="archive-title">Merged pull requests</h2>
 <!-- merged:start -->
-  <p class="summary">91 merged PRs across 12 repositories · <time datetime="2026-12-15">2026-12-15</time></p>
+  <p class="summary">100 merged PRs across 12 repositories · <time datetime="2026-12-15">2026-12-15</time></p>
   <details class="repo">
-    <summary><strong>nushell/nushell</strong><span>41,334 stars</span><b>31 merged</b></summary>
+    <summary><strong>nushell/nushell</strong><span>41,260 stars</span><b>39 merged</b></summary>
     <ul>
+    <li><a href="https://github.com/nushell/nushell/pull/19886"><b>#19886</b> fix(dotenv): skip CR-only comment lines correctly</a><time datetime="2026-12-15">2026-12-15</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19884"><b>#19884</b> fix(explore): respect a hidden header in cursor indexes and count partial binary lines</a><time datetime="2026-12-15">2026-12-15</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19883"><b>#19883</b> fix(format pattern): avoid underflow on variable patterns</a><time datetime="2026-12-15">2026-12-15</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19882"><b>#19882</b> fix(filesystem): lowercase extensions before content type detection</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19881"><b>#19881</b> fix(nu-protocol): accept a UTF-8 character split by the text probe</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19879"><b>#19879</b> fix(http): ignore scheme delimiters inside a URL query</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19878"><b>#19878</b> fix(formats): honor escape-html for non-record rows in to md</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/nushell/nushell/pull/19876"><b>#19876</b> fix(formats): do not add a space to an empty XML processing instruction</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/nushell/nushell/pull/19874"><b>#19874</b> fix(nu-protocol): escape single quotes in to_parsable_string</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/nushell/nushell/pull/19873"><b>#19873</b> fix(filters): do not duplicate columns in move</a><time datetime="2026-12-14">2026-12-14</time></li>
@@ -145,6 +152,7 @@
     <li><a href="https://github.com/nushell/nushell/pull/19857"><b>#19857</b> fix(formats): keep table syntax for a single unnamed column in to md</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/nushell/nushell/pull/19856"><b>#19856</b> fix(format duration): honor runtime float_precision</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/nushell/nushell/pull/19854"><b>#19854</b> fix(from msgpack): report truncated objects in --objects mode</a><time datetime="2026-12-14">2026-12-14</time></li>
+    <li><a href="https://github.com/nushell/nushell/pull/19853"><b>#19853</b> fix(http): honor no_proxy in the pooled client</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/nushell/nushell/pull/19851"><b>#19851</b> fix(filters): propagate predicate error values in any and all</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/nushell/nushell/pull/19849"><b>#19849</b> fix(url parse): honor the declared cell-path rest argument</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/nushell/nushell/pull/19848"><b>#19848</b> fix(filesystem): use the input file's own span in touch errors</a><time datetime="2026-12-14">2026-12-14</time></li>
@@ -188,7 +196,7 @@
     </ul>
   </details>
   <details class="repo">
-    <summary><strong>HKUDS/LightRAG</strong><span>41,171 stars</span><b>11 merged</b></summary>
+    <summary><strong>HKUDS/LightRAG</strong><span>41,179 stars</span><b>11 merged</b></summary>
     <ul>
     <li><a href="https://github.com/HKUDS/LightRAG/pull/4685"><b>#4685</b> fix(parser/external): treat non-dict critical_file manifests as stale</a><time datetime="2026-11-28">2026-11-28</time></li>
     <li><a href="https://github.com/HKUDS/LightRAG/pull/4683"><b>#4683</b> fix(addon_params): skip on_change for empty update and |= operations</a><time datetime="2026-11-28">2026-11-28</time></li>
@@ -204,8 +212,9 @@
     </ul>
   </details>
   <details class="repo">
-    <summary><strong>apache/opendal</strong><span>5,562 stars</span><b>6 merged</b></summary>
+    <summary><strong>apache/opendal</strong><span>5,562 stars</span><b>7 merged</b></summary>
     <ul>
+    <li><a href="https://github.com/apache/opendal/pull/9796"><b>#9796</b> fix(types): normalize config keys before deduplicating in from_iter</a><time datetime="2026-12-15">2026-12-15</time></li>
     <li><a href="https://github.com/apache/opendal/pull/9791"><b>#9791</b> fix(services/azfile): support prefix listing without trailing slash in native lister</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/apache/opendal/pull/9790"><b>#9790</b> fix(services/gcs): reject if_version_not_match in XML read and stat</a><time datetime="2026-12-14">2026-12-14</time></li>
     <li><a href="https://github.com/apache/opendal/pull/9786"><b>#9786</b> fix(services/http): trim a trailing slash from the endpoint</a><time datetime="2026-12-14">2026-12-14</time></li>
@@ -215,7 +224,7 @@
     </ul>
   </details>
   <details class="repo">
-    <summary><strong>o2sh/onefetch</strong><span>12,108 stars</span><b>5 merged</b></summary>
+    <summary><strong>o2sh/onefetch</strong><span>12,109 stars</span><b>5 merged</b></summary>
     <ul>
     <li><a href="https://github.com/o2sh/onefetch/pull/1969"><b>#1969</b> fix(render): size the title underline by display width</a><time datetime="2026-12-13">2026-12-13</time></li>
     <li><a href="https://github.com/o2sh/onefetch/pull/1967"><b>#1967</b> fix(render): apply the number separator to pending counts</a><time datetime="2026-12-13">2026-12-13</time></li>
@@ -225,7 +234,7 @@
     </ul>
   </details>
   <details class="repo">
-    <summary><strong>modelcontextprotocol/rust-sdk</strong><span>4,229 stars</span><b>5 merged</b></summary>
+    <summary><strong>modelcontextprotocol/rust-sdk</strong><span>4,230 stars</span><b>5 merged</b></summary>
     <ul>
     <li><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1599"><b>#1599</b> fix(model): reject non-object params instead of sending an empty object</a><time datetime="2026-12-13">2026-12-13</time></li>
     <li><a href="https://github.com/modelcontextprotocol/rust-sdk/pull/1586"><b>#1586</b> fix(auth): preserve OAuthState on failed and wrong-state transitions</a><time datetime="2026-12-08">2026-12-08</time></li>
@@ -235,7 +244,7 @@
     </ul>
   </details>
   <details class="repo">
-    <summary><strong>agentscope-ai/QwenPaw</strong><span>38,781 stars</span><b>4 merged</b></summary>
+    <summary><strong>agentscope-ai/QwenPaw</strong><span>38,731 stars</span><b>4 merged</b></summary>
     <ul>
     <li><a href="https://github.com/agentscope-ai/QwenPaw/pull/8982"><b>#8982</b> fix(console): open the plugin publish link through openExternalLink</a><time datetime="2026-12-03">2026-12-03</time></li>
     <li><a href="https://github.com/agentscope-ai/QwenPaw/pull/8913"><b>#8913</b> fix(feishu): guard extract_json_key against non-object JSON content</a><time datetime="2026-11-26">2026-11-26</time></li>
@@ -253,7 +262,7 @@
     </ul>
   </details>
   <details class="repo">
-    <summary><strong>traccia-ai/traccia-py</strong><span>574 stars</span><b>3 merged</b></summary>
+    <summary><strong>traccia-ai/traccia-py</strong><span>567 stars</span><b>3 merged</b></summary>
     <ul>
     <li><a href="https://github.com/traccia-ai/traccia-py/pull/100"><b>#100</b> fix(prompts): do not warn about variables used in the template</a><time datetime="2026-12-13">2026-12-13</time></li>
     <li><a href="https://github.com/traccia-ai/traccia-py/pull/84"><b>#84</b> fix: accept flat metrics overrides in load_config_with_priority</a><time datetime="2026-12-09">2026-12-09</time></li>
@@ -261,13 +270,13 @@
     </ul>
   </details>
   <details class="repo">
-    <summary><strong>sharkdp/bat</strong><span>61,863 stars</span><b>1 merged</b></summary>
+    <summary><strong>sharkdp/bat</strong><span>61,792 stars</span><b>1 merged</b></summary>
     <ul>
     <li><a href="https://github.com/sharkdp/bat/pull/4227"><b>#4227</b> fix(controller): do not count failed inputs as printed</a><time datetime="2026-12-13">2026-12-13</time></li>
     </ul>
   </details>
   <details class="repo">
-    <summary><strong>traceloop/openllmetry</strong><span>7,576 stars</span><b>1 merged</b></summary>
+    <summary><strong>traceloop/openllmetry</strong><span>7,577 stars</span><b>1 merged</b></summary>
     <ul>
     <li><a href="https://github.com/traceloop/openllmetry/pull/4878"><b>#4878</b> fix(sdk): do not mutate the caller's resource_attributes</a><time datetime="2026-12-14">2026-12-14</time></li>
     </ul>
@@ -284,10 +293,10 @@
 
   <section id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">Projects &amp; results</h2>
-    <a class="story" href="https://github.com/passionworkeer/obsidian-shared-memory-bus"><strong>Shared Memory Bus ↗</strong><p>I built a local MCP service to share decisions across coding agents and record where they came from.</p></a>
-    <a class="story" href="https://wangjianjun.xyz/en/projects/complipilot"><strong>CompliPilot · National runner-up, Xinghan Cup ↗</strong><p>I contributed to retrieval and citation checks for a team project that links compliance claims to their sources.</p></a>
-    <a class="story" href="https://wangjianjun.xyz/en/about#awards"><strong>Huashu Cup · National first prize ↗</strong><p>I led a team modeling how multichannel LEDs can follow the changing spectrum of daylight.</p></a>
-    <a class="story" href="https://github.com/passionworkeer/latex-resume-skill"><strong>LaTeX Resume Skill ↗</strong><p>A toolkit for editing and typesetting resumes with real PDF previews and layout checks.</p></a>
+    <a class="story" href="https://github.com/passionworkeer/obsidian-shared-memory-bus"><strong>Shared Memory Bus&nbsp;↗</strong><p>I built a local MCP service to share decisions across coding agents and record where they came from.</p></a>
+    <a class="story" href="https://wangjianjun.xyz/en/projects/complipilot"><strong>CompliPilot · National runner-up, Xinghan Cup&nbsp;↗</strong><p>I contributed to retrieval and citation checks for a team project that links compliance claims to their sources.</p></a>
+    <a class="story" href="https://wangjianjun.xyz/en/about#awards"><strong>Huashu Cup · National first prize&nbsp;↗</strong><p>I led a team modeling how multichannel LEDs can follow the changing spectrum of daylight.</p></a>
+    <a class="story" href="https://github.com/passionworkeer/latex-resume-skill"><strong>LaTeX Resume Skill&nbsp;↗</strong><p>A toolkit for editing and typesetting resumes with real PDF previews and layout checks.</p></a>
   </section>
 </main>
 <footer>
