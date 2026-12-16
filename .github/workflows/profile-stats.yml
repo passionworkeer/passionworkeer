@@ -4,6 +4,11 @@ on:
   schedule:
     # 每天北京时间 08:23（UTC 00:23）更新
     - cron: "23 0 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-stats.yml"
+      - ".github/scripts/**"
   workflow_dispatch:
 
 permissions: {}
