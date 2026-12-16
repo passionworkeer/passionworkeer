@@ -457,6 +457,42 @@
       ]
     },
     {
+      "repo": "o2sh/onefetch",
+      "stars": 12108,
+      "pulls": [
+        {
+          "number": 1975,
+          "merged": "2026-12-16",
+          "title": "fix(render): do not load --image for text output or --no-art"
+        },
+        {
+          "number": 1969,
+          "merged": "2026-12-13",
+          "title": "fix(render): size the title underline by display width"
+        },
+        {
+          "number": 1967,
+          "merged": "2026-12-13",
+          "title": "fix(render): apply the number separator to pending counts"
+        },
+        {
+          "number": 1961,
+          "merged": "2026-12-11",
+          "title": "fix(ascii): parse multi-digit color indicators"
+        },
+        {
+          "number": 1959,
+          "merged": "2026-12-10",
+          "title": "fix(ascii): trim leading blank rows like trailing ones"
+        },
+        {
+          "number": 1957,
+          "merged": "2026-12-09",
+          "title": "fix(project): strip only the .git suffix when deriving the repository name"
+        }
+      ]
+    },
+    {
       "repo": "nushell/nushell.github.io",
       "stars": 268,
       "pulls": [
@@ -489,37 +525,6 @@
           "number": 2274,
           "merged": "2026-10-29",
           "title": "docs(zh-CN): add missing book chapters (tui, mcp, debugging, coming_from_powershell)"
-        }
-      ]
-    },
-    {
-      "repo": "o2sh/onefetch",
-      "stars": 12108,
-      "pulls": [
-        {
-          "number": 1969,
-          "merged": "2026-12-13",
-          "title": "fix(render): size the title underline by display width"
-        },
-        {
-          "number": 1967,
-          "merged": "2026-12-13",
-          "title": "fix(render): apply the number separator to pending counts"
-        },
-        {
-          "number": 1961,
-          "merged": "2026-12-11",
-          "title": "fix(ascii): parse multi-digit color indicators"
-        },
-        {
-          "number": 1959,
-          "merged": "2026-12-10",
-          "title": "fix(ascii): trim leading blank rows like trailing ones"
-        },
-        {
-          "number": 1957,
-          "merged": "2026-12-09",
-          "title": "fix(project): strip only the .git suffix when deriving the repository name"
         }
       ]
     },
@@ -584,6 +589,11 @@
       "repo": "pydantic/logfire",
       "stars": 4600,
       "pulls": [
+        {
+          "number": 3035,
+          "merged": "2026-12-16",
+          "title": "fix(datasets): reject dataset names with a trailing newline"
+        },
         {
           "number": 3048,
           "merged": "2026-12-15",
