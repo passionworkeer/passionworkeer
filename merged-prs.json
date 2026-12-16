@@ -1,0 +1,664 @@
+{
+  "checkedAt": "2026-12-16",
+  "minStars": 100,
+  "repositories": [
+    {
+      "repo": "nushell/nushell",
+      "stars": 41276,
+      "pulls": [
+        {
+          "number": 19890,
+          "merged": "2026-12-16",
+          "title": "fix(parser): point the extra-characters error span after the closing angle bracket"
+        },
+        {
+          "number": 19903,
+          "merged": "2026-12-15",
+          "title": "fix(http): keep repeated custom header keys"
+        },
+        {
+          "number": 19900,
+          "merged": "2026-12-15",
+          "title": "fix(cell-path): make `not-in` and `not-has` negate `in` for string and int members"
+        },
+        {
+          "number": 19889,
+          "merged": "2026-12-15",
+          "title": "fix(strings): reject an empty --char in str trim"
+        },
+        {
+          "number": 19886,
+          "merged": "2026-12-15",
+          "title": "fix(dotenv): skip CR-only comment lines correctly"
+        },
+        {
+          "number": 19885,
+          "merged": "2026-12-15",
+          "title": "fix(url join): keep a password when the username is missing"
+        },
+        {
+          "number": 19884,
+          "merged": "2026-12-15",
+          "title": "fix(explore): respect a hidden header in cursor indexes and count partial binary lines"
+        },
+        {
+          "number": 19883,
+          "merged": "2026-12-15",
+          "title": "fix(format pattern): avoid underflow on variable patterns"
+        },
+        {
+          "number": 19771,
+          "merged": "2026-12-15",
+          "title": "fix(strings): avoid panic on unknown numeric decode pages and honor --collapse-empty in split column --number --right"
+        },
+        {
+          "number": 19769,
+          "merged": "2026-12-15",
+          "title": "fix(drop): clamp drop column --left to record width and preserve metadata in drop nth"
+        },
+        {
+          "number": 19882,
+          "merged": "2026-12-14",
+          "title": "fix(filesystem): lowercase extensions before content type detection"
+        },
+        {
+          "number": 19881,
+          "merged": "2026-12-14",
+          "title": "fix(nu-protocol): accept a UTF-8 character split by the text probe"
+        },
+        {
+          "number": 19879,
+          "merged": "2026-12-14",
+          "title": "fix(http): ignore scheme delimiters inside a URL query"
+        },
+        {
+          "number": 19878,
+          "merged": "2026-12-14",
+          "title": "fix(formats): honor escape-html for non-record rows in to md"
+        },
+        {
+          "number": 19876,
+          "merged": "2026-12-14",
+          "title": "fix(formats): do not add a space to an empty XML processing instruction"
+        },
+        {
+          "number": 19874,
+          "merged": "2026-12-14",
+          "title": "fix(nu-protocol): escape single quotes in to_parsable_string"
+        },
+        {
+          "number": 19873,
+          "merged": "2026-12-14",
+          "title": "fix(filters): do not duplicate columns in move"
+        },
+        {
+          "number": 19871,
+          "merged": "2026-12-14",
+          "title": "fix(filesystem): write an empty list as an empty raw file"
+        },
+        {
+          "number": 19870,
+          "merged": "2026-12-14",
+          "title": "fix(value): keep the sign of negative sub-unit filesizes"
+        },
+        {
+          "number": 19867,
+          "merged": "2026-12-14",
+          "title": "fix(cell-path): read the control escapes written by Display"
+        },
+        {
+          "number": 19866,
+          "merged": "2026-12-14",
+          "title": "fix(network): reject a list stream body in http delete"
+        },
+        {
+          "number": 19864,
+          "merged": "2026-12-14",
+          "title": "fix(formats): keep input metadata in to text for materialized values"
+        },
+        {
+          "number": 19863,
+          "merged": "2026-12-14",
+          "title": "fix(http): reject an odd number of custom headers"
+        },
+        {
+          "number": 19861,
+          "merged": "2026-12-14",
+          "title": "fix(formats): reject non-ASCII delimiter flags in from csv and from tsv"
+        },
+        {
+          "number": 19860,
+          "merged": "2026-12-14",
+          "title": "fix(watch): report renames whose new path matches --glob"
+        },
+        {
+          "number": 19858,
+          "merged": "2026-12-14",
+          "title": "fix(str join): use the runtime config when rendering values"
+        },
+        {
+          "number": 19857,
+          "merged": "2026-12-14",
+          "title": "fix(formats): keep table syntax for a single unnamed column in to md"
+        },
+        {
+          "number": 19856,
+          "merged": "2026-12-14",
+          "title": "fix(format duration): honor runtime float_precision"
+        },
+        {
+          "number": 19854,
+          "merged": "2026-12-14",
+          "title": "fix(from msgpack): report truncated objects in --objects mode"
+        },
+        {
+          "number": 19853,
+          "merged": "2026-12-14",
+          "title": "fix(http): honor no_proxy in the pooled client"
+        },
+        {
+          "number": 19851,
+          "merged": "2026-12-14",
+          "title": "fix(filters): propagate predicate error values in any and all"
+        },
+        {
+          "number": 19849,
+          "merged": "2026-12-14",
+          "title": "fix(url parse): honor the declared cell-path rest argument"
+        },
+        {
+          "number": 19848,
+          "merged": "2026-12-14",
+          "title": "fix(filesystem): use the input file's own span in touch errors"
+        },
+        {
+          "number": 19847,
+          "merged": "2026-12-14",
+          "title": "fix(core): treat negative floats as nonzero in coerce_bool"
+        },
+        {
+          "number": 19800,
+          "merged": "2026-12-14",
+          "title": "fix(nu-protocol): return the topmost active overlay from StateWorkingSet"
+        },
+        {
+          "number": 19810,
+          "merged": "2026-12-13",
+          "title": "fix(formats): preserve pipeline metadata in `to json`"
+        },
+        {
+          "number": 19801,
+          "merged": "2026-12-12",
+          "title": "fix(nu-path): keep tilde expansion absolute when HOME is /"
+        },
+        {
+          "number": 19791,
+          "merged": "2026-12-09",
+          "title": "fix(filters): preserve pipeline metadata on `select` query pushdown"
+        },
+        {
+          "number": 19789,
+          "merged": "2026-12-09",
+          "title": "fix(filters): preserve metadata for an empty list stream in `drop column`"
+        },
+        {
+          "number": 19766,
+          "merged": "2026-12-08",
+          "title": "fix(matrix): report empty content instead of underflowing on empty-matrix row access"
+        },
+        {
+          "number": 19536,
+          "merged": "2026-11-15",
+          "title": "fix(formats): align to md --pretty columns by display width"
+        },
+        {
+          "number": 19517,
+          "merged": "2026-11-14",
+          "title": "docs(input listen): describe the actual --raw fields and key_type variants"
+        },
+        {
+          "number": 19434,
+          "merged": "2026-11-05",
+          "title": "fix(date): preserve offset seconds and reject malformed offsets"
+        },
+        {
+          "number": 19345,
+          "merged": "2026-10-31",
+          "title": "fix(parser): reject command and alias names that nushell reads as numbers"
+        },
+        {
+          "number": 19348,
+          "merged": "2026-10-29",
+          "title": "fix(dc-glob): traverse explicit relative paths"
+        },
+        {
+          "number": 19309,
+          "merged": "2026-10-25",
+          "title": "fix(dc-glob): honor negated character classes"
+        }
+      ]
+    },
+    {
+      "repo": "rvben/rumdl",
+      "stars": 1753,
+      "pulls": [
+        {
+          "number": 1095,
+          "merged": "2026-12-14",
+          "title": "fix(config): accept documented flavor aliases in per-file-flavor"
+        },
+        {
+          "number": 1093,
+          "merged": "2026-12-14",
+          "title": "fix(lsp): handle non-ASCII rule names in diagnostics"
+        },
+        {
+          "number": 1092,
+          "merged": "2026-12-14",
+          "title": "fix(output/junit): escape the rule name in the failure type"
+        },
+        {
+          "number": 1091,
+          "merged": "2026-12-14",
+          "title": "fix(output/junit): keep warnings from duplicate paths in the batch report"
+        },
+        {
+          "number": 1089,
+          "merged": "2026-12-13",
+          "title": "fix(md063): preserve CRLF line endings when fixing"
+        },
+        {
+          "number": 1088,
+          "merged": "2026-12-13",
+          "title": "fix(config): honor the all keyword in fixable and unfixable"
+        },
+        {
+          "number": 1087,
+          "merged": "2026-12-13",
+          "title": "fix(config): apply only CLI overrides that were actually set"
+        },
+        {
+          "number": 1086,
+          "merged": "2026-12-13",
+          "title": "fix(lint): detect indented blockquotes in the category prefilter"
+        },
+        {
+          "number": 1084,
+          "merged": "2026-12-13",
+          "title": "fix(md012): preserve code before a blank line in an unclosed fence"
+        },
+        {
+          "number": 1083,
+          "merged": "2026-12-13",
+          "title": "fix(md072): honor inline disable comments in the fix"
+        },
+        {
+          "number": 1082,
+          "merged": "2026-12-13",
+          "title": "fix(md099): honor inline disable comments in the fix"
+        },
+        {
+          "number": 1079,
+          "merged": "2026-12-11",
+          "title": "fix(md022): keep the fix in sync with the front-matter exemption"
+        },
+        {
+          "number": 1077,
+          "merged": "2026-12-11",
+          "title": "fix(md091): normalize reference labels before resolving"
+        },
+        {
+          "number": 1076,
+          "merged": "2026-12-11",
+          "title": "fix(md071): preserve CRLF line endings when fixing"
+        },
+        {
+          "number": 1073,
+          "merged": "2026-12-10",
+          "title": "fix(md060): honor every disable source when inheriting the MD013 line length"
+        },
+        {
+          "number": 1071,
+          "merged": "2026-12-10",
+          "title": "fix(md013): accept the same inline reflow-mode spellings as the config file"
+        },
+        {
+          "number": 1067,
+          "merged": "2026-12-09",
+          "title": "fix(md074): guard one-character quoted YAML values"
+        },
+        {
+          "number": 1062,
+          "merged": "2026-12-09",
+          "title": "fix(anchors): truncate oversized headings at a UTF-8 char boundary"
+        },
+        {
+          "number": 1060,
+          "merged": "2026-12-08",
+          "title": "fix(md053): report unused wrapped link reference definitions"
+        }
+      ]
+    },
+    {
+      "repo": "HKUDS/LightRAG",
+      "stars": 41201,
+      "pulls": [
+        {
+          "number": 4685,
+          "merged": "2026-11-28",
+          "title": "fix(parser/external): treat non-dict critical_file manifests as stale"
+        },
+        {
+          "number": 4683,
+          "merged": "2026-11-28",
+          "title": "fix(addon_params): skip on_change for empty update and |= operations"
+        },
+        {
+          "number": 4681,
+          "merged": "2026-11-28",
+          "title": "fix(utils): sanitize lone surrogates and invalid UTF-8 in safe_unicode_decode"
+        },
+        {
+          "number": 4679,
+          "merged": "2026-11-28",
+          "title": "fix(api): strip bearer token in bearer_token to match FastAPI"
+        },
+        {
+          "number": 4677,
+          "merged": "2026-11-28",
+          "title": "refactor(docx/omml): remove the unreachable linear-format cleaner"
+        },
+        {
+          "number": 4675,
+          "merged": "2026-11-28",
+          "title": "fix(llm_roles): do not inject timeout=None when default_llm_timeout is absent"
+        },
+        {
+          "number": 4673,
+          "merged": "2026-11-28",
+          "title": "fix(ui_customization): keep BCP 47 extension subtags lowercase in normalize_locale"
+        },
+        {
+          "number": 4671,
+          "merged": "2026-11-27",
+          "title": "fix(table_markup): add attribute-boundary guard to _TABLE_FORMAT_RE"
+        },
+        {
+          "number": 4490,
+          "merged": "2026-11-19",
+          "title": "fix(archive): skip occupied timestamp filenames"
+        },
+        {
+          "number": 4272,
+          "merged": "2026-11-13",
+          "title": "fix(webui): preserve query caret when entering multiline mode"
+        },
+        {
+          "number": 4241,
+          "merged": "2026-11-13",
+          "title": "fix(parser): recover from invalid UTF-8 native image cache manifests"
+        }
+      ]
+    },
+    {
+      "repo": "apache/opendal",
+      "stars": 5566,
+      "pulls": [
+        {
+          "number": 9813,
+          "merged": "2026-12-16",
+          "title": "fix(services): percent-encode COS versionId and GDrive pageToken query values"
+        },
+        {
+          "number": 9806,
+          "merged": "2026-12-15",
+          "title": "fix(services/gcs): carry content_disposition in JSON insert metadata"
+        },
+        {
+          "number": 9800,
+          "merged": "2026-12-15",
+          "title": "fix(services): let the URI host win over legacy bucket/container aliases"
+        },
+        {
+          "number": 9796,
+          "merged": "2026-12-15",
+          "title": "fix(types): normalize config keys before deduplicating in from_iter"
+        },
+        {
+          "number": 9791,
+          "merged": "2026-12-14",
+          "title": "fix(services/azfile): support prefix listing without trailing slash in native lister"
+        },
+        {
+          "number": 9790,
+          "merged": "2026-12-14",
+          "title": "fix(services/gcs): reject if_version_not_match in XML read and stat"
+        },
+        {
+          "number": 9786,
+          "merged": "2026-12-14",
+          "title": "fix(services/http): trim a trailing slash from the endpoint"
+        },
+        {
+          "number": 9781,
+          "merged": "2026-12-13",
+          "title": "fix(services/azblob): carry content properties on Put Block List"
+        },
+        {
+          "number": 9719,
+          "merged": "2026-12-09",
+          "title": "fix(services/gcs): normalize trailing slash in endpoint"
+        },
+        {
+          "number": 8429,
+          "merged": "2026-10-30",
+          "title": "fix(services/fs): avoid initializing unused writers on abort"
+        }
+      ]
+    },
+    {
+      "repo": "nushell/nushell.github.io",
+      "stars": 268,
+      "pulls": [
+        {
+          "number": 2305,
+          "merged": "2026-12-15",
+          "title": "docs(zh-CN): add remaining top-level 0.117.0 book chapters and sync shell/HTTP guides"
+        },
+        {
+          "number": 2304,
+          "merged": "2026-12-15",
+          "title": "docs(zh-CN): add missing fundamentals chapters and sync 0.117.0 book updates"
+        },
+        {
+          "number": 2284,
+          "merged": "2026-11-06",
+          "title": "docs(zh-CN): refresh standard library and testing examples"
+        },
+        {
+          "number": 2278,
+          "merged": "2026-11-02",
+          "title": "docs(zh-CN): complete book translations and add filter reference"
+        },
+        {
+          "number": 2276,
+          "merged": "2026-10-31",
+          "title": "docs(zh-CN): update book translations, examples, and links"
+        },
+        {
+          "number": 2274,
+          "merged": "2026-10-29",
+          "title": "docs(zh-CN): add missing book chapters (tui, mcp, debugging, coming_from_powershell)"
+        }
+      ]
+    },
+    {
+      "repo": "o2sh/onefetch",
+      "stars": 12108,
+      "pulls": [
+        {
+          "number": 1969,
+          "merged": "2026-12-13",
+          "title": "fix(render): size the title underline by display width"
+        },
+        {
+          "number": 1967,
+          "merged": "2026-12-13",
+          "title": "fix(render): apply the number separator to pending counts"
+        },
+        {
+          "number": 1961,
+          "merged": "2026-12-11",
+          "title": "fix(ascii): parse multi-digit color indicators"
+        },
+        {
+          "number": 1959,
+          "merged": "2026-12-10",
+          "title": "fix(ascii): trim leading blank rows like trailing ones"
+        },
+        {
+          "number": 1957,
+          "merged": "2026-12-09",
+          "title": "fix(project): strip only the .git suffix when deriving the repository name"
+        }
+      ]
+    },
+    {
+      "repo": "modelcontextprotocol/rust-sdk",
+      "stars": 4239,
+      "pulls": [
+        {
+          "number": 1599,
+          "merged": "2026-12-13",
+          "title": "fix(model): reject non-object params instead of sending an empty object"
+        },
+        {
+          "number": 1586,
+          "merged": "2026-12-08",
+          "title": "fix(auth): preserve OAuthState on failed and wrong-state transitions"
+        },
+        {
+          "number": 1521,
+          "merged": "2026-12-01",
+          "title": "fix(client): do not serve stale cache on authoritative MCP errors"
+        },
+        {
+          "number": 1455,
+          "merged": "2026-11-15",
+          "title": "fix(model): validate elicitation enum defaults against min/max items in any setter order"
+        },
+        {
+          "number": 1382,
+          "merged": "2026-10-30",
+          "title": "fix(transport): match explicit HTTP media types and Accept quality values"
+        }
+      ]
+    },
+    {
+      "repo": "agentscope-ai/QwenPaw",
+      "stars": 38419,
+      "pulls": [
+        {
+          "number": 8982,
+          "merged": "2026-12-03",
+          "title": "fix(console): open the plugin publish link through openExternalLink"
+        },
+        {
+          "number": 8913,
+          "merged": "2026-11-26",
+          "title": "fix(feishu): guard extract_json_key against non-object JSON content"
+        },
+        {
+          "number": 8512,
+          "merged": "2026-11-20",
+          "title": "fix(providers): read a gateway-reported status from the error text"
+        },
+        {
+          "number": 8527,
+          "merged": "2026-11-04",
+          "title": "fix(plugins): report an unusable dependency state root at startup"
+        }
+      ]
+    },
+    {
+      "repo": "pydantic/logfire",
+      "stars": 4600,
+      "pulls": [
+        {
+          "number": 3048,
+          "merged": "2026-12-15",
+          "title": "fix(cli): trim whitespace in comma-separated CLI arguments"
+        },
+        {
+          "number": 3046,
+          "merged": "2026-12-15",
+          "title": "fix(exporters): keep blank query params in HTTP span messages"
+        },
+        {
+          "number": 3045,
+          "merged": "2026-12-15",
+          "title": "fix(utils): keep truncation within max_length for small limits"
+        }
+      ]
+    },
+    {
+      "repo": "traccia-ai/traccia-py",
+      "stars": 567,
+      "pulls": [
+        {
+          "number": 100,
+          "merged": "2026-12-13",
+          "title": "fix(prompts): do not warn about variables used in the template"
+        },
+        {
+          "number": 84,
+          "merged": "2026-12-09",
+          "title": "fix: accept flat metrics overrides in load_config_with_priority"
+        },
+        {
+          "number": 79,
+          "merged": "2026-12-09",
+          "title": "fix(governance): move async run status checks off the event loop"
+        }
+      ]
+    },
+    {
+      "repo": "sharkdp/bat",
+      "stars": 61809,
+      "pulls": [
+        {
+          "number": 4237,
+          "merged": "2026-12-15",
+          "title": "fix(syntax_mapping): strip the longest matching ignored suffix"
+        },
+        {
+          "number": 4227,
+          "merged": "2026-12-13",
+          "title": "fix(controller): do not count failed inputs as printed"
+        }
+      ]
+    },
+    {
+      "repo": "traceloop/openllmetry",
+      "stars": 7583,
+      "pulls": [
+        {
+          "number": 4878,
+          "merged": "2026-12-14",
+          "title": "fix(sdk): do not mutate the caller's resource_attributes"
+        }
+      ]
+    },
+    {
+      "repo": "hidai25/eval-view",
+      "stars": 145,
+      "pulls": [
+        {
+          "number": 78,
+          "merged": "2026-03-11",
+          "title": "feat: Add better error messages for connection failures (#72)"
+        }
+      ]
+    }
+  ]
+}

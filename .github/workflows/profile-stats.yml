@@ -6,38 +6,79 @@ on:
     - cron: "23 0 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: profile-stats
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      pages_changed: ${{ steps.sync.outputs.pages_changed }}
+      commit_sha: ${{ steps.sync.outputs.commit_sha }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+      - name: Refresh upstream pull requests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -B .github/scripts/refresh_upstream_prs.py --write
       - name: Generate stats and top-languages SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
-        run: python3 .github/scripts/generate_profile_cards.py
-
-      - name: Commit and push if changed
+        run: python3 -B .github/scripts/generate_profile_cards.py
+      - run: python3 -B -m unittest discover -s .github/scripts
+      - name: Publish verified changes
+        id: sync
+        shell: bash
         run: |
-          if [ -n "$(git status --porcelain assets/generated)" ]; then
+          changes=$(git status --porcelain -- README.md index.html merged-prs.json assets/generated)
+          pages_changed=false
+          if grep -Eq '^.. (index\.html|merged-prs\.json)$' <<< "$changes"; then
+            pages_changed=true
+          fi
+          if [[ -n "$changes" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/generated
-            git commit -m "chore(stats): refresh profile stats SVGs"
+            git add -- README.md index.html merged-prs.json assets/generated
+            git commit -m "chore(stats): sync upstream PRs and profile stats"
             git push
           fi
+          echo "pages_changed=$pages_changed" >> "$GITHUB_OUTPUT"
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Pushes made with GITHUB_TOKEN do not start the separate Pages workflow.
+  deploy_pages:
+    needs: update
+    if: needs.update.outputs.pages_changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.update.outputs.commit_sha }}
+          persist-credentials: false
+      - uses: actions/configure-pages@v4
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: './_site'
+      - uses: actions/deploy-pages@v4
