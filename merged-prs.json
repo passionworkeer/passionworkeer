@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-16",
+  "checkedAt": "2026-12-17",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41276,
+      "stars": 41282,
       "pulls": [
         {
           "number": 19890,
@@ -240,7 +240,7 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1753,
+      "stars": 1754,
       "pulls": [
         {
           "number": 1095,
@@ -341,7 +341,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41201,
+      "stars": 41211,
       "pulls": [
         {
           "number": 4685,
@@ -402,7 +402,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5566,
+      "stars": 5568,
       "pulls": [
         {
           "number": 9813,
@@ -458,7 +458,7 @@
     },
     {
       "repo": "o2sh/onefetch",
-      "stars": 12108,
+      "stars": 12106,
       "pulls": [
         {
           "number": 1975,
@@ -530,7 +530,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4239,
+      "stars": 4242,
       "pulls": [
         {
           "number": 1599,
@@ -561,7 +561,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38419,
+      "stars": 38440,
       "pulls": [
         {
           "number": 8982,
@@ -587,7 +587,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4600,
+      "stars": 4601,
       "pulls": [
         {
           "number": 3035,
@@ -613,7 +613,7 @@
     },
     {
       "repo": "traccia-ai/traccia-py",
-      "stars": 567,
+      "stars": 568,
       "pulls": [
         {
           "number": 100,
@@ -634,7 +634,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61809,
+      "stars": 61815,
       "pulls": [
         {
           "number": 4237,
@@ -650,7 +650,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7583,
+      "stars": 7582,
       "pulls": [
         {
           "number": 4878,
