@@ -1,11 +1,21 @@
 {
-  "checkedAt": "2026-12-17",
+  "checkedAt": "2026-12-18",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41282,
+      "stars": 41299,
       "pulls": [
+        {
+          "number": 19917,
+          "merged": "2026-12-17",
+          "title": "feat(toml): preserve inline value and array comments on save"
+        },
+        {
+          "number": 19915,
+          "merged": "2026-12-17",
+          "title": "feat(format duration): add --iso8601 flag"
+        },
         {
           "number": 19890,
           "merged": "2026-12-16",
@@ -240,8 +250,28 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1754,
+      "stars": 1757,
       "pulls": [
+        {
+          "number": 1097,
+          "merged": "2026-12-17",
+          "title": "fix(utils): compare trimmed length in parse_single_char"
+        },
+        {
+          "number": 1094,
+          "merged": "2026-12-17",
+          "title": "fix(output/sarif): keep relative paths with a colon relative"
+        },
+        {
+          "number": 1090,
+          "merged": "2026-12-17",
+          "title": "fix(lsp): strip link titles after any whitespace"
+        },
+        {
+          "number": 1085,
+          "merged": "2026-12-17",
+          "title": "fix(utils): handle a tab after the final blockquote marker"
+        },
         {
           "number": 1095,
           "merged": "2026-12-14",
@@ -341,7 +371,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41211,
+      "stars": 41223,
       "pulls": [
         {
           "number": 4685,
@@ -402,8 +432,13 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5568,
+      "stars": 5571,
       "pulls": [
+        {
+          "number": 9821,
+          "merged": "2026-12-17",
+          "title": "feat(services/azfile): support rename with if-not-exists"
+        },
         {
           "number": 9813,
           "merged": "2026-12-16",
@@ -458,7 +493,7 @@
     },
     {
       "repo": "o2sh/onefetch",
-      "stars": 12106,
+      "stars": 12108,
       "pulls": [
         {
           "number": 1975,
@@ -489,6 +524,42 @@
           "number": 1957,
           "merged": "2026-12-09",
           "title": "fix(project): strip only the .git suffix when deriving the repository name"
+        }
+      ]
+    },
+    {
+      "repo": "pydantic/logfire",
+      "stars": 4603,
+      "pulls": [
+        {
+          "number": 3031,
+          "merged": "2026-12-17",
+          "title": "fix(query_client): do not mutate the caller's headers dict"
+        },
+        {
+          "number": 3024,
+          "merged": "2026-12-17",
+          "title": "fix(main): preserve console_log and otel_scope in with_trace_sample_rate"
+        },
+        {
+          "number": 3035,
+          "merged": "2026-12-16",
+          "title": "fix(datasets): reject dataset names with a trailing newline"
+        },
+        {
+          "number": 3048,
+          "merged": "2026-12-15",
+          "title": "fix(cli): trim whitespace in comma-separated CLI arguments"
+        },
+        {
+          "number": 3046,
+          "merged": "2026-12-15",
+          "title": "fix(exporters): keep blank query params in HTTP span messages"
+        },
+        {
+          "number": 3045,
+          "merged": "2026-12-15",
+          "title": "fix(utils): keep truncation within max_length for small limits"
         }
       ]
     },
@@ -530,7 +601,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4242,
+      "stars": 4247,
       "pulls": [
         {
           "number": 1599,
@@ -561,7 +632,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38440,
+      "stars": 38489,
       "pulls": [
         {
           "number": 8982,
@@ -586,35 +657,14 @@
       ]
     },
     {
-      "repo": "pydantic/logfire",
-      "stars": 4601,
-      "pulls": [
-        {
-          "number": 3035,
-          "merged": "2026-12-16",
-          "title": "fix(datasets): reject dataset names with a trailing newline"
-        },
-        {
-          "number": 3048,
-          "merged": "2026-12-15",
-          "title": "fix(cli): trim whitespace in comma-separated CLI arguments"
-        },
-        {
-          "number": 3046,
-          "merged": "2026-12-15",
-          "title": "fix(exporters): keep blank query params in HTTP span messages"
-        },
-        {
-          "number": 3045,
-          "merged": "2026-12-15",
-          "title": "fix(utils): keep truncation within max_length for small limits"
-        }
-      ]
-    },
-    {
       "repo": "traccia-ai/traccia-py",
       "stars": 568,
       "pulls": [
+        {
+          "number": 107,
+          "merged": "2026-12-17",
+          "title": "fix(prompts): check template vars even when declared variables are supplied"
+        },
         {
           "number": 100,
           "merged": "2026-12-13",
@@ -634,7 +684,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61815,
+      "stars": 61832,
       "pulls": [
         {
           "number": 4237,
@@ -650,7 +700,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7582,
+      "stars": 7583,
       "pulls": [
         {
           "number": 4878,
