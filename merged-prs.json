@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-18",
+  "checkedAt": "2026-12-19",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41299,
+      "stars": 41311,
       "pulls": [
         {
           "number": 19917,
@@ -250,7 +250,7 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1757,
+      "stars": 1762,
       "pulls": [
         {
           "number": 1097,
@@ -371,7 +371,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41223,
+      "stars": 41224,
       "pulls": [
         {
           "number": 4685,
@@ -432,7 +432,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5571,
+      "stars": 5572,
       "pulls": [
         {
           "number": 9821,
@@ -529,7 +529,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4603,
+      "stars": 4604,
       "pulls": [
         {
           "number": 3031,
@@ -601,7 +601,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4247,
+      "stars": 4251,
       "pulls": [
         {
           "number": 1599,
@@ -632,7 +632,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38489,
+      "stars": 38530,
       "pulls": [
         {
           "number": 8982,
@@ -684,8 +684,13 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61832,
+      "stars": 61856,
       "pulls": [
+        {
+          "number": 4229,
+          "merged": "2026-12-18",
+          "title": "fix(line_range): reject relative bounds in context syntax"
+        },
         {
           "number": 4237,
           "merged": "2026-12-15",
@@ -700,12 +705,23 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7583,
+      "stars": 7588,
       "pulls": [
         {
           "number": 4878,
           "merged": "2026-12-14",
           "title": "fix(sdk): do not mutate the caller's resource_attributes"
+        }
+      ]
+    },
+    {
+      "repo": "tokio-rs/tracing",
+      "stars": 7103,
+      "pulls": [
+        {
+          "number": 3691,
+          "merged": "2026-12-18",
+          "title": "subscriber: don't drop JSON events when the timer fails or timestamps are disabled"
         }
       ]
     },
