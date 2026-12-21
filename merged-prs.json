@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-20",
+  "checkedAt": "2026-12-21",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41329,
+      "stars": 41345,
       "pulls": [
         {
           "number": 19917,
@@ -250,8 +250,13 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1765,
+      "stars": 1766,
       "pulls": [
+        {
+          "number": 1114,
+          "merged": "2026-12-20",
+          "title": "feat(md051): add forgejo heading anchor style"
+        },
         {
           "number": 1097,
           "merged": "2026-12-17",
@@ -370,8 +375,74 @@
       ]
     },
     {
+      "repo": "apache/opendal",
+      "stars": 5576,
+      "pulls": [
+        {
+          "number": 9893,
+          "merged": "2026-12-21",
+          "title": "fix(s3): send the default ACL on single-shot copy and related s3 fixes"
+        },
+        {
+          "number": 9821,
+          "merged": "2026-12-17",
+          "title": "feat(services/azfile): support rename with if-not-exists"
+        },
+        {
+          "number": 9813,
+          "merged": "2026-12-16",
+          "title": "fix(services): percent-encode COS versionId and GDrive pageToken query values"
+        },
+        {
+          "number": 9806,
+          "merged": "2026-12-15",
+          "title": "fix(services/gcs): carry content_disposition in JSON insert metadata"
+        },
+        {
+          "number": 9800,
+          "merged": "2026-12-15",
+          "title": "fix(services): let the URI host win over legacy bucket/container aliases"
+        },
+        {
+          "number": 9796,
+          "merged": "2026-12-15",
+          "title": "fix(types): normalize config keys before deduplicating in from_iter"
+        },
+        {
+          "number": 9791,
+          "merged": "2026-12-14",
+          "title": "fix(services/azfile): support prefix listing without trailing slash in native lister"
+        },
+        {
+          "number": 9790,
+          "merged": "2026-12-14",
+          "title": "fix(services/gcs): reject if_version_not_match in XML read and stat"
+        },
+        {
+          "number": 9786,
+          "merged": "2026-12-14",
+          "title": "fix(services/http): trim a trailing slash from the endpoint"
+        },
+        {
+          "number": 9781,
+          "merged": "2026-12-13",
+          "title": "fix(services/azblob): carry content properties on Put Block List"
+        },
+        {
+          "number": 9719,
+          "merged": "2026-12-09",
+          "title": "fix(services/gcs): normalize trailing slash in endpoint"
+        },
+        {
+          "number": 8429,
+          "merged": "2026-10-30",
+          "title": "fix(services/fs): avoid initializing unused writers on abort"
+        }
+      ]
+    },
+    {
       "repo": "HKUDS/LightRAG",
-      "stars": 41237,
+      "stars": 41248,
       "pulls": [
         {
           "number": 4685,
@@ -431,69 +502,8 @@
       ]
     },
     {
-      "repo": "apache/opendal",
-      "stars": 5574,
-      "pulls": [
-        {
-          "number": 9821,
-          "merged": "2026-12-17",
-          "title": "feat(services/azfile): support rename with if-not-exists"
-        },
-        {
-          "number": 9813,
-          "merged": "2026-12-16",
-          "title": "fix(services): percent-encode COS versionId and GDrive pageToken query values"
-        },
-        {
-          "number": 9806,
-          "merged": "2026-12-15",
-          "title": "fix(services/gcs): carry content_disposition in JSON insert metadata"
-        },
-        {
-          "number": 9800,
-          "merged": "2026-12-15",
-          "title": "fix(services): let the URI host win over legacy bucket/container aliases"
-        },
-        {
-          "number": 9796,
-          "merged": "2026-12-15",
-          "title": "fix(types): normalize config keys before deduplicating in from_iter"
-        },
-        {
-          "number": 9791,
-          "merged": "2026-12-14",
-          "title": "fix(services/azfile): support prefix listing without trailing slash in native lister"
-        },
-        {
-          "number": 9790,
-          "merged": "2026-12-14",
-          "title": "fix(services/gcs): reject if_version_not_match in XML read and stat"
-        },
-        {
-          "number": 9786,
-          "merged": "2026-12-14",
-          "title": "fix(services/http): trim a trailing slash from the endpoint"
-        },
-        {
-          "number": 9781,
-          "merged": "2026-12-13",
-          "title": "fix(services/azblob): carry content properties on Put Block List"
-        },
-        {
-          "number": 9719,
-          "merged": "2026-12-09",
-          "title": "fix(services/gcs): normalize trailing slash in endpoint"
-        },
-        {
-          "number": 8429,
-          "merged": "2026-10-30",
-          "title": "fix(services/fs): avoid initializing unused writers on abort"
-        }
-      ]
-    },
-    {
       "repo": "o2sh/onefetch",
-      "stars": 12111,
+      "stars": 12115,
       "pulls": [
         {
           "number": 1975,
@@ -601,7 +611,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4257,
+      "stars": 4262,
       "pulls": [
         {
           "number": 1599,
@@ -631,8 +641,39 @@
       ]
     },
     {
+      "repo": "traccia-ai/traccia-py",
+      "stars": 568,
+      "pulls": [
+        {
+          "number": 104,
+          "merged": "2026-12-20",
+          "title": "fix(cli): recognize --output=PATH in the failure summary"
+        },
+        {
+          "number": 107,
+          "merged": "2026-12-17",
+          "title": "fix(prompts): check template vars even when declared variables are supplied"
+        },
+        {
+          "number": 100,
+          "merged": "2026-12-13",
+          "title": "fix(prompts): do not warn about variables used in the template"
+        },
+        {
+          "number": 84,
+          "merged": "2026-12-09",
+          "title": "fix: accept flat metrics overrides in load_config_with_priority"
+        },
+        {
+          "number": 79,
+          "merged": "2026-12-09",
+          "title": "fix(governance): move async run status checks off the event loop"
+        }
+      ]
+    },
+    {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38553,
+      "stars": 38591,
       "pulls": [
         {
           "number": 8982,
@@ -657,34 +698,8 @@
       ]
     },
     {
-      "repo": "traccia-ai/traccia-py",
-      "stars": 568,
-      "pulls": [
-        {
-          "number": 107,
-          "merged": "2026-12-17",
-          "title": "fix(prompts): check template vars even when declared variables are supplied"
-        },
-        {
-          "number": 100,
-          "merged": "2026-12-13",
-          "title": "fix(prompts): do not warn about variables used in the template"
-        },
-        {
-          "number": 84,
-          "merged": "2026-12-09",
-          "title": "fix: accept flat metrics overrides in load_config_with_priority"
-        },
-        {
-          "number": 79,
-          "merged": "2026-12-09",
-          "title": "fix(governance): move async run status checks off the event loop"
-        }
-      ]
-    },
-    {
       "repo": "sharkdp/bat",
-      "stars": 61885,
+      "stars": 61909,
       "pulls": [
         {
           "number": 4229,
@@ -705,7 +720,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7587,
+      "stars": 7588,
       "pulls": [
         {
           "number": 4878,
@@ -716,7 +731,7 @@
     },
     {
       "repo": "tokio-rs/tracing",
-      "stars": 7103,
+      "stars": 7104,
       "pulls": [
         {
           "number": 3691,
