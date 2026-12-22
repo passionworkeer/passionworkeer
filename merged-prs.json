@@ -4,7 +4,7 @@
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41362,
+      "stars": 41363,
       "pulls": [
         {
           "number": 19989,
@@ -472,7 +472,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41257,
+      "stars": 41260,
       "pulls": [
         {
           "number": 4685,
@@ -708,7 +708,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38638,
+      "stars": 38642,
       "pulls": [
         {
           "number": 8982,
@@ -734,7 +734,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61914,
+      "stars": 61921,
       "pulls": [
         {
           "number": 4229,
