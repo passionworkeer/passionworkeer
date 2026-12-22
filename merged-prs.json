@@ -1,11 +1,41 @@
 {
-  "checkedAt": "2026-12-21",
+  "checkedAt": "2026-12-22",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41345,
+      "stars": 41362,
       "pulls": [
+        {
+          "number": 19989,
+          "merged": "2026-12-21",
+          "title": "feat(bytes): stream ByteStream input in bytes index-of"
+        },
+        {
+          "number": 19957,
+          "merged": "2026-12-21",
+          "title": "refactor(protocol): require a Span on ShellError::CantFindColumn"
+        },
+        {
+          "number": 19807,
+          "merged": "2026-12-21",
+          "title": "fix(strings): make const grapheme flag checks match the runtime ones"
+        },
+        {
+          "number": 19795,
+          "merged": "2026-12-21",
+          "title": "fix(formats): preserve metadata for empty input in `from json`"
+        },
+        {
+          "number": 19773,
+          "merged": "2026-12-21",
+          "title": "fix(url join): reject out-of-range ports"
+        },
+        {
+          "number": 19767,
+          "merged": "2026-12-21",
+          "title": "fix(formats): split `from ssv --aligned-columns` by display width"
+        },
         {
           "number": 19917,
           "merged": "2026-12-17",
@@ -250,7 +280,7 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1766,
+      "stars": 1770,
       "pulls": [
         {
           "number": 1114,
@@ -376,7 +406,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5576,
+      "stars": 5577,
       "pulls": [
         {
           "number": 9893,
@@ -442,7 +472,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41248,
+      "stars": 41257,
       "pulls": [
         {
           "number": 4685,
@@ -503,7 +533,7 @@
     },
     {
       "repo": "o2sh/onefetch",
-      "stars": 12115,
+      "stars": 12118,
       "pulls": [
         {
           "number": 1975,
@@ -539,7 +569,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4605,
+      "stars": 4606,
       "pulls": [
         {
           "number": 3031,
@@ -570,6 +600,42 @@
           "number": 3045,
           "merged": "2026-12-15",
           "title": "fix(utils): keep truncation within max_length for small limits"
+        }
+      ]
+    },
+    {
+      "repo": "traccia-ai/traccia-py",
+      "stars": 567,
+      "pulls": [
+        {
+          "number": 121,
+          "merged": "2026-12-21",
+          "title": "fix(cli): escape literal braces so config init writes the template"
+        },
+        {
+          "number": 104,
+          "merged": "2026-12-20",
+          "title": "fix(cli): recognize --output=PATH in the failure summary"
+        },
+        {
+          "number": 107,
+          "merged": "2026-12-17",
+          "title": "fix(prompts): check template vars even when declared variables are supplied"
+        },
+        {
+          "number": 100,
+          "merged": "2026-12-13",
+          "title": "fix(prompts): do not warn about variables used in the template"
+        },
+        {
+          "number": 84,
+          "merged": "2026-12-09",
+          "title": "fix: accept flat metrics overrides in load_config_with_priority"
+        },
+        {
+          "number": 79,
+          "merged": "2026-12-09",
+          "title": "fix(governance): move async run status checks off the event loop"
         }
       ]
     },
@@ -611,7 +677,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4262,
+      "stars": 4268,
       "pulls": [
         {
           "number": 1599,
@@ -641,39 +707,8 @@
       ]
     },
     {
-      "repo": "traccia-ai/traccia-py",
-      "stars": 568,
-      "pulls": [
-        {
-          "number": 104,
-          "merged": "2026-12-20",
-          "title": "fix(cli): recognize --output=PATH in the failure summary"
-        },
-        {
-          "number": 107,
-          "merged": "2026-12-17",
-          "title": "fix(prompts): check template vars even when declared variables are supplied"
-        },
-        {
-          "number": 100,
-          "merged": "2026-12-13",
-          "title": "fix(prompts): do not warn about variables used in the template"
-        },
-        {
-          "number": 84,
-          "merged": "2026-12-09",
-          "title": "fix: accept flat metrics overrides in load_config_with_priority"
-        },
-        {
-          "number": 79,
-          "merged": "2026-12-09",
-          "title": "fix(governance): move async run status checks off the event loop"
-        }
-      ]
-    },
-    {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38591,
+      "stars": 38638,
       "pulls": [
         {
           "number": 8982,
@@ -699,7 +734,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61909,
+      "stars": 61914,
       "pulls": [
         {
           "number": 4229,
@@ -720,7 +755,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7588,
+      "stars": 7589,
       "pulls": [
         {
           "number": 4878,
@@ -731,7 +766,7 @@
     },
     {
       "repo": "tokio-rs/tracing",
-      "stars": 7104,
+      "stars": 7103,
       "pulls": [
         {
           "number": 3691,

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="138" height="108" viewBox="0 0 138 108"
-  role="img" aria-label="133 merged upstream pull requests">
-  <title>133 merged upstream pull requests</title>
+  role="img" aria-label="140 merged upstream pull requests">
+  <title>140 merged upstream pull requests</title>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #24292f }
     @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } }
   </style>
   <circle cx="77" cy="54" r="50" fill="none" stroke="#3986db" stroke-opacity=".28" />
   <circle cx="77" cy="54" r="46" fill="none" stroke="#2677d9" stroke-width="4" />
-  <text x="77" y="54" text-anchor="middle" font-weight="700" font-size="29">133</text>
+  <text x="77" y="54" text-anchor="middle" font-weight="700" font-size="29">140</text>
   <text x="77" y="71" text-anchor="middle" font-weight="600" font-size="11">Upstream PRs</text>
 </svg>
