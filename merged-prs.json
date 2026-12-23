@@ -1,11 +1,51 @@
 {
-  "checkedAt": "2026-12-22",
+  "checkedAt": "2026-12-23",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41363,
+      "stars": 41380,
       "pulls": [
+        {
+          "number": 20102,
+          "merged": "2026-12-23",
+          "title": "fix(derive): recognize qualified Option field types in FromValue"
+        },
+        {
+          "number": 20099,
+          "merged": "2026-12-23",
+          "title": "fix(nu-lsp): report imported-file parse errors on the import span with related info"
+        },
+        {
+          "number": 20100,
+          "merged": "2026-12-22",
+          "title": "fix(nu-tui): close dropdowns on border clicks without activating an entry"
+        },
+        {
+          "number": 20097,
+          "merged": "2026-12-22",
+          "title": "fix(help): stop alias cycles when looking up subcommands"
+        },
+        {
+          "number": 20091,
+          "merged": "2026-12-22",
+          "title": "fix(semver): support not-in on semver ranges and ==/!= on semver-range values"
+        },
+        {
+          "number": 20082,
+          "merged": "2026-12-22",
+          "title": "fix(polars append): generate unique column names when appending duplicate columns"
+        },
+        {
+          "number": 20073,
+          "merged": "2026-12-22",
+          "title": "fix(polars save): compare normalized paths before rejecting lazy writes to the source file"
+        },
+        {
+          "number": 20072,
+          "merged": "2026-12-22",
+          "title": "fix(bytes): accept binary lists in six element-wise commands"
+        },
         {
           "number": 19989,
           "merged": "2026-12-21",
@@ -280,7 +320,7 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1770,
+      "stars": 1774,
       "pulls": [
         {
           "number": 1114,
@@ -406,7 +446,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5577,
+      "stars": 5580,
       "pulls": [
         {
           "number": 9893,
@@ -472,7 +512,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41260,
+      "stars": 41288,
       "pulls": [
         {
           "number": 4685,
@@ -532,8 +572,54 @@
       ]
     },
     {
+      "repo": "traccia-ai/traccia-py",
+      "stars": 568,
+      "pulls": [
+        {
+          "number": 125,
+          "merged": "2026-12-22",
+          "title": "fix(guardrails): honor GuardrailCategory enum members in suppress_missing"
+        },
+        {
+          "number": 124,
+          "merged": "2026-12-22",
+          "title": "fix(requests): copy caller headers before injecting trace context"
+        },
+        {
+          "number": 121,
+          "merged": "2026-12-21",
+          "title": "fix(cli): escape literal braces so config init writes the template"
+        },
+        {
+          "number": 104,
+          "merged": "2026-12-20",
+          "title": "fix(cli): recognize --output=PATH in the failure summary"
+        },
+        {
+          "number": 107,
+          "merged": "2026-12-17",
+          "title": "fix(prompts): check template vars even when declared variables are supplied"
+        },
+        {
+          "number": 100,
+          "merged": "2026-12-13",
+          "title": "fix(prompts): do not warn about variables used in the template"
+        },
+        {
+          "number": 84,
+          "merged": "2026-12-09",
+          "title": "fix: accept flat metrics overrides in load_config_with_priority"
+        },
+        {
+          "number": 79,
+          "merged": "2026-12-09",
+          "title": "fix(governance): move async run status checks off the event loop"
+        }
+      ]
+    },
+    {
       "repo": "o2sh/onefetch",
-      "stars": 12118,
+      "stars": 12121,
       "pulls": [
         {
           "number": 1975,
@@ -569,7 +655,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4606,
+      "stars": 4609,
       "pulls": [
         {
           "number": 3031,
@@ -600,42 +686,6 @@
           "number": 3045,
           "merged": "2026-12-15",
           "title": "fix(utils): keep truncation within max_length for small limits"
-        }
-      ]
-    },
-    {
-      "repo": "traccia-ai/traccia-py",
-      "stars": 567,
-      "pulls": [
-        {
-          "number": 121,
-          "merged": "2026-12-21",
-          "title": "fix(cli): escape literal braces so config init writes the template"
-        },
-        {
-          "number": 104,
-          "merged": "2026-12-20",
-          "title": "fix(cli): recognize --output=PATH in the failure summary"
-        },
-        {
-          "number": 107,
-          "merged": "2026-12-17",
-          "title": "fix(prompts): check template vars even when declared variables are supplied"
-        },
-        {
-          "number": 100,
-          "merged": "2026-12-13",
-          "title": "fix(prompts): do not warn about variables used in the template"
-        },
-        {
-          "number": 84,
-          "merged": "2026-12-09",
-          "title": "fix: accept flat metrics overrides in load_config_with_priority"
-        },
-        {
-          "number": 79,
-          "merged": "2026-12-09",
-          "title": "fix(governance): move async run status checks off the event loop"
         }
       ]
     },
@@ -677,7 +727,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4268,
+      "stars": 4270,
       "pulls": [
         {
           "number": 1599,
@@ -708,7 +758,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38642,
+      "stars": 38676,
       "pulls": [
         {
           "number": 8982,
@@ -734,7 +784,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61921,
+      "stars": 61950,
       "pulls": [
         {
           "number": 4229,
@@ -755,7 +805,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7589,
+      "stars": 7591,
       "pulls": [
         {
           "number": 4878,
