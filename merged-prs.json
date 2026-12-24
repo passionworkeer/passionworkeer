@@ -1,11 +1,26 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41380,
+      "stars": 41396,
       "pulls": [
+        {
+          "number": 20084,
+          "merged": "2026-12-24",
+          "title": "fix(nu-config): read XDG vars via var_os and restore Linux migration warning"
+        },
+        {
+          "number": 20117,
+          "merged": "2026-12-23",
+          "title": "fix(to kdl): fall back to jik when metadata requests nodes for reshaped input"
+        },
+        {
+          "number": 20106,
+          "merged": "2026-12-23",
+          "title": "fix(ps): restore Linux names split inside a UTF-8 character"
+        },
         {
           "number": 20102,
           "merged": "2026-12-23",
@@ -320,7 +335,7 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1774,
+      "stars": 1780,
       "pulls": [
         {
           "number": 1114,
@@ -446,7 +461,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5580,
+      "stars": 5581,
       "pulls": [
         {
           "number": 9893,
@@ -511,8 +526,74 @@
       ]
     },
     {
+      "repo": "traccia-ai/traccia-py",
+      "stars": 570,
+      "pulls": [
+        {
+          "number": 129,
+          "merged": "2026-12-23",
+          "title": "fix(exporter): keep reset_on_start and JSONL output valid on edge cases"
+        },
+        {
+          "number": 126,
+          "merged": "2026-12-23",
+          "title": "fix(agent_enricher): don't overwrite an explicit span agent.id with the single catalog agent"
+        },
+        {
+          "number": 123,
+          "merged": "2026-12-23",
+          "title": "fix(eval): preserve zero inline ids and run async scorers in worker threads"
+        },
+        {
+          "number": 122,
+          "merged": "2026-12-23",
+          "title": "fix(instrumentation): settle Gemini cost and price reshaped Gemini and Anthropic models"
+        },
+        {
+          "number": 125,
+          "merged": "2026-12-22",
+          "title": "fix(guardrails): honor GuardrailCategory enum members in suppress_missing"
+        },
+        {
+          "number": 124,
+          "merged": "2026-12-22",
+          "title": "fix(requests): copy caller headers before injecting trace context"
+        },
+        {
+          "number": 121,
+          "merged": "2026-12-21",
+          "title": "fix(cli): escape literal braces so config init writes the template"
+        },
+        {
+          "number": 104,
+          "merged": "2026-12-20",
+          "title": "fix(cli): recognize --output=PATH in the failure summary"
+        },
+        {
+          "number": 107,
+          "merged": "2026-12-17",
+          "title": "fix(prompts): check template vars even when declared variables are supplied"
+        },
+        {
+          "number": 100,
+          "merged": "2026-12-13",
+          "title": "fix(prompts): do not warn about variables used in the template"
+        },
+        {
+          "number": 84,
+          "merged": "2026-12-09",
+          "title": "fix: accept flat metrics overrides in load_config_with_priority"
+        },
+        {
+          "number": 79,
+          "merged": "2026-12-09",
+          "title": "fix(governance): move async run status checks off the event loop"
+        }
+      ]
+    },
+    {
       "repo": "HKUDS/LightRAG",
-      "stars": 41288,
+      "stars": 41305,
       "pulls": [
         {
           "number": 4685,
@@ -572,52 +653,6 @@
       ]
     },
     {
-      "repo": "traccia-ai/traccia-py",
-      "stars": 568,
-      "pulls": [
-        {
-          "number": 125,
-          "merged": "2026-12-22",
-          "title": "fix(guardrails): honor GuardrailCategory enum members in suppress_missing"
-        },
-        {
-          "number": 124,
-          "merged": "2026-12-22",
-          "title": "fix(requests): copy caller headers before injecting trace context"
-        },
-        {
-          "number": 121,
-          "merged": "2026-12-21",
-          "title": "fix(cli): escape literal braces so config init writes the template"
-        },
-        {
-          "number": 104,
-          "merged": "2026-12-20",
-          "title": "fix(cli): recognize --output=PATH in the failure summary"
-        },
-        {
-          "number": 107,
-          "merged": "2026-12-17",
-          "title": "fix(prompts): check template vars even when declared variables are supplied"
-        },
-        {
-          "number": 100,
-          "merged": "2026-12-13",
-          "title": "fix(prompts): do not warn about variables used in the template"
-        },
-        {
-          "number": 84,
-          "merged": "2026-12-09",
-          "title": "fix: accept flat metrics overrides in load_config_with_priority"
-        },
-        {
-          "number": 79,
-          "merged": "2026-12-09",
-          "title": "fix(governance): move async run status checks off the event loop"
-        }
-      ]
-    },
-    {
       "repo": "o2sh/onefetch",
       "stars": 12121,
       "pulls": [
@@ -655,7 +690,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4609,
+      "stars": 4617,
       "pulls": [
         {
           "number": 3031,
@@ -691,7 +726,7 @@
     },
     {
       "repo": "nushell/nushell.github.io",
-      "stars": 268,
+      "stars": 269,
       "pulls": [
         {
           "number": 2305,
@@ -727,7 +762,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4270,
+      "stars": 4274,
       "pulls": [
         {
           "number": 1599,
@@ -758,7 +793,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38676,
+      "stars": 38700,
       "pulls": [
         {
           "number": 8982,
@@ -784,7 +819,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61950,
+      "stars": 61855,
       "pulls": [
         {
           "number": 4229,
@@ -805,7 +840,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7591,
+      "stars": 7593,
       "pulls": [
         {
           "number": 4878,
@@ -816,7 +851,7 @@
     },
     {
       "repo": "tokio-rs/tracing",
-      "stars": 7103,
+      "stars": 7104,
       "pulls": [
         {
           "number": 3691,
@@ -827,7 +862,7 @@
     },
     {
       "repo": "hidai25/eval-view",
-      "stars": 145,
+      "stars": 146,
       "pulls": [
         {
           "number": 78,
