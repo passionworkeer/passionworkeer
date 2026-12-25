@@ -48,7 +48,7 @@ jobs:
         run: |
           changes=$(git status --porcelain -- README.md index.html merged-prs.json assets/generated)
           pages_changed=false
-          if grep -Eq '^.. (index\.html|merged-prs\.json)$' <<< "$changes"; then
+          if grep -Eq '^.. (index\.html|merged-prs\.json|assets/generated/)' <<< "$changes"; then
             pages_changed=true
           fi
           if [[ -n "$changes" ]]; then

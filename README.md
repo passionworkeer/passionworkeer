@@ -2,10 +2,10 @@
 
 <a href="https://github.com/passionworkeer">
   <picture>
-    <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="assets/generated/stats-compact.svg" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/stats-light.svg" />
-    <img align="right" width="42%" alt="Jianjun Wang's GitHub Stats" src="assets/generated/stats-light.svg" />
+    <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-compact.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-light.svg" />
+    <img align="right" width="42%" alt="Jianjun Wang's GitHub Stats" src="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-light.svg" />
   </picture>
 </a>
 
@@ -23,17 +23,17 @@ I enjoy building AI agents and backend systems, exploring developer tools, and m
     <td valign="top" width="54%">
       <h4>Experience</h4>
       <p>
-        <img src="assets/logos/tencent.svg" alt="Tencent" width="70" align="absmiddle" />
+        <img src="https://passionworkeer.github.io/passionworkeer/assets/logos/tencent.svg" alt="Tencent" width="70" align="absmiddle" />
         &nbsp; <strong>Backend Development Intern</strong> · <em>Current</em><br />
         <sub>Monitoring &amp; observability data services</sub>
       </p>
       <p>
-        <img src="assets/logos/kuaishou.svg" alt="Kuaishou" width="70" align="absmiddle" />
+        <img src="https://passionworkeer.github.io/passionworkeer/assets/logos/kuaishou.svg" alt="Kuaishou" width="70" align="absmiddle" />
         &nbsp; <strong>Agent Development Intern</strong><br />
         <sub>Jul 2026 – Oct 2026 · Design agents, MCP &amp; evaluation</sub>
       </p>
       <p>
-        <img src="assets/logos/bananain.svg" alt="Bananain" width="70" align="absmiddle" />
+        <img src="https://passionworkeer.github.io/passionworkeer/assets/logos/bananain.svg" alt="Bananain" width="70" align="absmiddle" />
         &nbsp; <strong>AI Application Engineer</strong><br />
         <sub>Feb 2026 – Jun 2026 · AIGC workflows, Photoshop plugins &amp; agents</sub>
       </p>
@@ -42,10 +42,10 @@ I enjoy building AI agents and backend systems, exploring developer tools, and m
       <h4>Most Used Languages</h4>
       <a href="https://github.com/passionworkeer?tab=repositories">
         <picture>
-          <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="assets/generated/top-langs-compact.svg" />
-          <source media="(prefers-color-scheme: dark)" srcset="assets/generated/top-langs-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/generated/top-langs-light.svg" />
-          <img alt="Most Used Languages" src="assets/generated/top-langs-light.svg" width="100%" />
+          <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-compact.svg" />
+          <source media="(prefers-color-scheme: dark)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-light.svg" />
+          <img alt="Most Used Languages" src="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-light.svg" width="100%" />
         </picture>
       </a>
       <h4>Tech Stack</h4>
