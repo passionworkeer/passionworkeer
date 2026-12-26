@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-25",
+  "checkedAt": "2026-12-26",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41413,
+      "stars": 41418,
       "pulls": [
         {
           "number": 20084,
@@ -340,8 +340,13 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1783,
+      "stars": 1784,
       "pulls": [
+        {
+          "number": 1122,
+          "merged": "2026-12-25",
+          "title": "fix(md021): check closed ATX headings with a custom id"
+        },
         {
           "number": 1114,
           "merged": "2026-12-20",
@@ -466,7 +471,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5583,
+      "stars": 5585,
       "pulls": [
         {
           "number": 9893,
@@ -598,7 +603,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41323,
+      "stars": 41328,
       "pulls": [
         {
           "number": 4685,
@@ -659,7 +664,7 @@
     },
     {
       "repo": "o2sh/onefetch",
-      "stars": 12123,
+      "stars": 12126,
       "pulls": [
         {
           "number": 1975,
@@ -695,7 +700,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4618,
+      "stars": 4619,
       "pulls": [
         {
           "number": 3031,
@@ -767,7 +772,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4277,
+      "stars": 4278,
       "pulls": [
         {
           "number": 1599,
@@ -798,7 +803,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38731,
+      "stars": 38751,
       "pulls": [
         {
           "number": 8982,
@@ -824,7 +829,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61872,
+      "stars": 61892,
       "pulls": [
         {
           "number": 4229,
@@ -845,8 +850,13 @@
     },
     {
       "repo": "hatoo/oha",
-      "stars": 10831,
+      "stars": 10834,
       "pulls": [
+        {
+          "number": 933,
+          "merged": "2026-12-25",
+          "title": "fix(client): strip URL userinfo from absolute-form proxy request targets"
+        },
         {
           "number": 932,
           "merged": "2026-12-24",
@@ -856,7 +866,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7597,
+      "stars": 7602,
       "pulls": [
         {
           "number": 4878,
@@ -867,7 +877,7 @@
     },
     {
       "repo": "tokio-rs/tracing",
-      "stars": 7106,
+      "stars": 7107,
       "pulls": [
         {
           "number": 3691,
