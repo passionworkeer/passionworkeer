@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-26",
+  "checkedAt": "2026-12-27",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41418,
+      "stars": 41434,
       "pulls": [
         {
           "number": 20084,
@@ -340,8 +340,18 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1784,
+      "stars": 1786,
       "pulls": [
+        {
+          "number": 1145,
+          "merged": "2026-12-26",
+          "title": "fix(lint_context): end Type-1 HTML blocks at case-insensitive end tags"
+        },
+        {
+          "number": 1140,
+          "merged": "2026-12-26",
+          "title": "fix(config): apply CLI fixable flags to subdirectory config groups"
+        },
         {
           "number": 1122,
           "merged": "2026-12-25",
@@ -471,7 +481,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5585,
+      "stars": 5588,
       "pulls": [
         {
           "number": 9893,
@@ -603,7 +613,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41328,
+      "stars": 41334,
       "pulls": [
         {
           "number": 4685,
@@ -667,6 +677,11 @@
       "stars": 12126,
       "pulls": [
         {
+          "number": 1974,
+          "merged": "2026-12-26",
+          "title": "fix(manifest): tolerate legacy object-form npm license"
+        },
+        {
           "number": 1975,
           "merged": "2026-12-16",
           "title": "fix(render): do not load --image for text output or --no-art"
@@ -700,7 +715,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4619,
+      "stars": 4624,
       "pulls": [
         {
           "number": 3031,
@@ -772,7 +787,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4278,
+      "stars": 4281,
       "pulls": [
         {
           "number": 1599,
@@ -803,7 +818,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38751,
+      "stars": 38765,
       "pulls": [
         {
           "number": 8982,
@@ -829,7 +844,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61892,
+      "stars": 61913,
       "pulls": [
         {
           "number": 4229,
@@ -850,7 +865,7 @@
     },
     {
       "repo": "hatoo/oha",
-      "stars": 10834,
+      "stars": 10836,
       "pulls": [
         {
           "number": 933,
