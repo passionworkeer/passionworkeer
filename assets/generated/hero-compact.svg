@@ -37,7 +37,7 @@
   <line class="rule" x1="210" y1="140" x2="210" y2="184" />
   <g transform="translate(226, 148)">
     <text x="0" y="0" class="idx">02</text>
-    <text x="0" y="17" class="metric">170 Merged PRs</text>
+    <text x="0" y="17" class="metric">174 Merged PRs</text>
     <text x="0" y="32" class="sub-accent">wangjianjun.xyz ↗</text>
   </g>
 </svg>

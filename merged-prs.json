@@ -4,7 +4,7 @@
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41458,
+      "stars": 41464,
       "pulls": [
         {
           "number": 20304,
@@ -353,6 +353,21 @@
       "stars": 1786,
       "pulls": [
         {
+          "number": 1156,
+          "merged": "2026-12-28",
+          "title": "fix(md010): count characters instead of bytes when locating an indented code block's content column"
+        },
+        {
+          "number": 1153,
+          "merged": "2026-12-28",
+          "title": "fix(md057): don't classify path-shaped destinations containing '@' as external"
+        },
+        {
+          "number": 1152,
+          "merged": "2026-12-28",
+          "title": "fix(rules): keep TOML table headers in place when sorting frontmatter keys and related rules fixes"
+        },
+        {
           "number": 1145,
           "merged": "2026-12-26",
           "title": "fix(lint_context): end Type-1 HTML blocks at case-insensitive end tags"
@@ -491,8 +506,13 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5590,
+      "stars": 5591,
       "pulls": [
+        {
+          "number": 10410,
+          "merged": "2026-12-28",
+          "title": "fix(services/azure-common): trim connection-string keys/values and Azurite proxy trailing slashes"
+        },
         {
           "number": 10379,
           "merged": "2026-12-27",
@@ -633,7 +653,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41345,
+      "stars": 41348,
       "pulls": [
         {
           "number": 4685,
@@ -838,7 +858,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38786,
+      "stars": 38792,
       "pulls": [
         {
           "number": 8982,
@@ -864,7 +884,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61936,
+      "stars": 61945,
       "pulls": [
         {
           "number": 4229,
@@ -885,7 +905,7 @@
     },
     {
       "repo": "yamadashy/repomix",
-      "stars": 30185,
+      "stars": 30191,
       "pulls": [
         {
           "number": 2220,

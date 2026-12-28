@@ -14,7 +14,7 @@
   <line x1="22" y1="35" x2="398" y2="35" stroke="#e5e1d5" />
   <circle cx="26" cy="56" r="2.1" fill="#d97757" />
   <text x="38" y="60" class="label">Commits (1y)</text>
-  <text x="256" y="60" text-anchor="end" class="value">5,496</text>
+  <text x="256" y="60" text-anchor="end" class="value">5,497</text>
   <line x1="22" y1="69" x2="258" y2="69" stroke="#e5e1d5" stroke-opacity="0.65" />
   <circle cx="26" cy="82" r="2.1" fill="#d97757" />
   <text x="38" y="86" class="label">Pull Requests</text>
@@ -31,7 +31,7 @@
   <g>
     <circle cx="338" cy="99" r="45" fill="none" stroke="#cdc7b6" stroke-dasharray="2 4" stroke-width="1" />
     <circle cx="338" cy="99" r="38" fill="none" stroke="#d97757" stroke-width="2.4" />
-    <text x="338" y="100" text-anchor="middle" class="ring-num">170</text>
+    <text x="338" y="100" text-anchor="middle" class="ring-num">174</text>
     <text x="338" y="114" text-anchor="middle" class="ring-sub">MERGED PRS</text>
   </g>
 </svg>

@@ -31,7 +31,7 @@
   <sub>Backend intern at <strong>Tencent</strong> &middot; previously <strong>Kuaishou</strong> &amp; <strong>Bananain</strong> &middot; <a href="https://wangjianjun.xyz/en/experience?from=github-profile">Full timeline &nearr;</a></sub>
 </p>
 
-> Building monitoring data services and agent evaluation tooling — <!-- merged:start -->[**170 merged upstream PRs**](https://wangjianjun.xyz/en/open-source?from=github-profile)<!-- merged:end --> in [Nushell](https://github.com/nushell/nushell/pull/19853), [rumdl](https://github.com/rvben/rumdl/pull/1094), [Apache OpenDAL](https://github.com/apache/opendal/pull/9796), [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk/pull/1586), and [LightRAG](https://github.com/HKUDS/LightRAG/pull/4241). For interactive agent-eval demos, architecture write-ups, and full internship stories, visit [**wangjianjun.xyz &nearr;**](https://wangjianjun.xyz/?from=github-profile).
+> Building monitoring data services and agent evaluation tooling — <!-- merged:start -->[**174 merged upstream PRs**](https://wangjianjun.xyz/en/open-source?from=github-profile)<!-- merged:end --> in [Nushell](https://github.com/nushell/nushell/pull/19853), [rumdl](https://github.com/rvben/rumdl/pull/1094), [Apache OpenDAL](https://github.com/apache/opendal/pull/9796), [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk/pull/1586), and [LightRAG](https://github.com/HKUDS/LightRAG/pull/4241). For interactive agent-eval demos, architecture write-ups, and full internship stories, visit [**wangjianjun.xyz &nearr;**](https://wangjianjun.xyz/?from=github-profile).
 
 <table>
   <tr>
