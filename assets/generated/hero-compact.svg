@@ -34,7 +34,7 @@
   <line class="rule" x1="208" y1="126" x2="208" y2="171" />
   <g transform="translate(226, 134)">
     <text x="0" y="0" class="idx">02</text>
-    <text x="0" y="18" class="metric">174 Merged PRs</text>
+    <text x="0" y="18" class="metric">180 Merged PRs</text>
     <text x="0" y="34" class="sub-accent">wangjianjun.xyz ↗</text>
   </g>
   <line class="rule" x1="0" y1="185" x2="420" y2="185" />

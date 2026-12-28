@@ -713,6 +713,52 @@
       ]
     },
     {
+      "repo": "pydantic/logfire",
+      "stars": 4630,
+      "pulls": [
+        {
+          "number": 3102,
+          "merged": "2026-12-28",
+          "title": "fix(experimental): serialize datetime/UUID values inside dict cases and dict case fields"
+        },
+        {
+          "number": 3101,
+          "merged": "2026-12-28",
+          "title": "fix(httpx): recognize urlencoded form Content-Type with parameters"
+        },
+        {
+          "number": 3031,
+          "merged": "2026-12-17",
+          "title": "fix(query_client): do not mutate the caller's headers dict"
+        },
+        {
+          "number": 3024,
+          "merged": "2026-12-17",
+          "title": "fix(main): preserve console_log and otel_scope in with_trace_sample_rate"
+        },
+        {
+          "number": 3035,
+          "merged": "2026-12-16",
+          "title": "fix(datasets): reject dataset names with a trailing newline"
+        },
+        {
+          "number": 3048,
+          "merged": "2026-12-15",
+          "title": "fix(cli): trim whitespace in comma-separated CLI arguments"
+        },
+        {
+          "number": 3046,
+          "merged": "2026-12-15",
+          "title": "fix(exporters): keep blank query params in HTTP span messages"
+        },
+        {
+          "number": 3045,
+          "merged": "2026-12-15",
+          "title": "fix(utils): keep truncation within max_length for small limits"
+        }
+      ]
+    },
+    {
       "repo": "o2sh/onefetch",
       "stars": 12128,
       "pulls": [
@@ -754,42 +800,6 @@
       ]
     },
     {
-      "repo": "pydantic/logfire",
-      "stars": 4630,
-      "pulls": [
-        {
-          "number": 3031,
-          "merged": "2026-12-17",
-          "title": "fix(query_client): do not mutate the caller's headers dict"
-        },
-        {
-          "number": 3024,
-          "merged": "2026-12-17",
-          "title": "fix(main): preserve console_log and otel_scope in with_trace_sample_rate"
-        },
-        {
-          "number": 3035,
-          "merged": "2026-12-16",
-          "title": "fix(datasets): reject dataset names with a trailing newline"
-        },
-        {
-          "number": 3048,
-          "merged": "2026-12-15",
-          "title": "fix(cli): trim whitespace in comma-separated CLI arguments"
-        },
-        {
-          "number": 3046,
-          "merged": "2026-12-15",
-          "title": "fix(exporters): keep blank query params in HTTP span messages"
-        },
-        {
-          "number": 3045,
-          "merged": "2026-12-15",
-          "title": "fix(utils): keep truncation within max_length for small limits"
-        }
-      ]
-    },
-    {
       "repo": "nushell/nushell.github.io",
       "stars": 269,
       "pulls": [
@@ -827,7 +837,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4287,
+      "stars": 4288,
       "pulls": [
         {
           "number": 1599,
@@ -858,7 +868,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38792,
+      "stars": 38796,
       "pulls": [
         {
           "number": 8982,
@@ -884,7 +894,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61945,
+      "stars": 61948,
       "pulls": [
         {
           "number": 4229,
@@ -905,8 +915,13 @@
     },
     {
       "repo": "yamadashy/repomix",
-      "stars": 30191,
+      "stars": 30193,
       "pulls": [
+        {
+          "number": 2231,
+          "merged": "2026-12-28",
+          "title": "fix(cli): Report watch budget overruns, respect init cancel and honor string token thresholds"
+        },
         {
           "number": 2220,
           "merged": "2026-12-28",
@@ -916,6 +931,27 @@
           "number": 2219,
           "merged": "2026-12-28",
           "title": "fix(core): Ignore contents of wildcard folders with a trailing slash"
+        }
+      ]
+    },
+    {
+      "repo": "nushell/reedline",
+      "stars": 843,
+      "pulls": [
+        {
+          "number": 1408,
+          "merged": "2026-12-28",
+          "title": "fix(vi): clamp the count product so an oversized multiplier cannot freeze the REPL"
+        },
+        {
+          "number": 1405,
+          "merged": "2026-12-28",
+          "title": "fix(painting): snap the insertion point to a char boundary before splitting a styled run"
+        },
+        {
+          "number": 1403,
+          "merged": "2026-12-28",
+          "title": "fix(history): make sqlite count() honor the query limit"
         }
       ]
     },

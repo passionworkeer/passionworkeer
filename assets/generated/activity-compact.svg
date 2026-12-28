@@ -36,7 +36,7 @@
   <text x="418" y="23" text-anchor="end" class="meta">@passionworkeer</text>
   <circle class="dot" cx="6" cy="48" r="2" />
   <text x="17" y="52" class="label">Commits (1y)</text>
-  <text x="256" y="52" text-anchor="end" class="value">5,503</text>
+  <text x="256" y="52" text-anchor="end" class="value">5,504</text>
   <line class="rule-soft" x1="2" y1="60" x2="256" y2="60" />
   <circle class="dot" cx="6" cy="71" r="2" />
   <text x="17" y="75" class="label">Pull Requests</text>
@@ -52,7 +52,7 @@
   <g>
     <circle class="orbit" cx="348" cy="84" r="41" fill="none" stroke-dasharray="2 4" stroke-width="1" />
     <circle class="ring" cx="348" cy="84" r="34" fill="none" stroke-width="2.2" />
-    <text x="348" y="85" text-anchor="middle" class="ring-num">174</text>
+    <text x="348" y="85" text-anchor="middle" class="ring-num">180</text>
     <text x="348" y="98" text-anchor="middle" class="ring-sub">MERGED PRS</text>
   </g>
 
