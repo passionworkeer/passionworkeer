@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="150" viewBox="0 0 860 150" fill="none" role="img" aria-label="GitHub Activity and Most Used Languages for passionworkeer">
+  <title>GitHub Activity &amp; Languages for passionworkeer</title>
+  <style>
+    .eyebrow { font: 500 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.09em; fill: #e28765; }
+    .meta { font: 400 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7d8590; }
+    .label { font: 500 12px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #8b949e; }
+    .value { font: 600 12px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; font-variant-numeric: tabular-nums; }
+    .ring-num { font: 600 24px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; fill: #e6edf3; font-variant-numeric: tabular-nums; }
+    .ring-sub { font: 500 7.6px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; fill: #e28765; }
+    .lang { font: 600 12px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #e6edf3; }
+    .pct { font: 500 11.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <clipPath id="lang-bar-clip">
+      <rect x="460" y="42" width="398" height="6" rx="3" />
+    </clipPath>
+  </defs>
+  <line x1="0" y1="0.5" x2="860" y2="0.5" stroke="#30363d" />
+  <text x="2" y="24" class="eyebrow">01 / GITHUB ACTIVITY</text>
+  <text x="414" y="24" text-anchor="end" class="meta">@passionworkeer</text>
+  <circle cx="6" cy="50" r="2" fill="#e0805e" />
+  <text x="18" y="54" class="label">Commits (1y)</text>
+  <text x="256" y="54" text-anchor="end" class="value">5,503</text>
+  <line x1="2" y1="63" x2="256" y2="63" stroke="#21262d" />
+  <circle cx="6" cy="75" r="2" fill="#e0805e" />
+  <text x="18" y="79" class="label">Pull Requests</text>
+  <text x="256" y="79" text-anchor="end" class="value">397</text>
+  <line x1="2" y1="88" x2="256" y2="88" stroke="#21262d" />
+  <circle cx="6" cy="100" r="2" fill="#e0805e" />
+  <text x="18" y="104" class="label">Issues</text>
+  <text x="256" y="104" text-anchor="end" class="value">103</text>
+  <line x1="2" y1="113" x2="256" y2="113" stroke="#21262d" />
+  <circle cx="6" cy="125" r="2" fill="#e0805e" />
+  <text x="18" y="129" class="label">Contributed Repos</text>
+  <text x="256" y="129" text-anchor="end" class="value">38</text>
+  <g>
+    <circle cx="342" cy="88" r="43" fill="none" stroke="#30363d" stroke-dasharray="2 4" stroke-width="1" />
+    <circle cx="342" cy="88" r="36" fill="none" stroke="#e0805e" stroke-width="2.2" />
+    <text x="342" y="89" text-anchor="middle" class="ring-num">174</text>
+    <text x="342" y="102" text-anchor="middle" class="ring-sub">MERGED PRS</text>
+  </g>
+
+  <line x1="438" y1="14" x2="438" y2="136" stroke="#30363d" />
+
+  <text x="460" y="24" class="eyebrow">02 / LANGUAGES</text>
+  <text x="858" y="24" text-anchor="end" class="meta">PUBLIC REPOS</text>
+  <g clip-path="url(#lang-bar-clip)">
+    <rect x="460.00" y="42" width="165.37" height="6" fill="#3178c6" />
+    <rect x="625.37" y="42" width="106.86" height="6" fill="#3572A5" />
+    <rect x="732.23" y="42" width="66.70" height="6" fill="#F05138" />
+    <rect x="798.93" y="42" width="44.04" height="6" fill="#f1e05a" />
+    <rect x="842.97" y="42" width="7.91" height="6" fill="#dea584" />
+    <rect x="850.88" y="42" width="7.12" height="6" fill="#A97BFF" />
+  </g>
+  <circle cx="464" cy="70" r="3.6" fill="#3178c6" />
+  <text x="475" y="74" class="lang">TypeScript</text>
+  <text x="648" y="74" text-anchor="end" class="pct">41.5%</text>
+  <circle cx="674" cy="70" r="3.6" fill="#3572A5" />
+  <text x="685" y="74" class="lang">Python</text>
+  <text x="858" y="74" text-anchor="end" class="pct">26.8%</text>
+  <line x1="460" y1="83" x2="858" y2="83" stroke="#21262d" />
+  <circle cx="464" cy="96" r="3.6" fill="#F05138" />
+  <text x="475" y="100" class="lang">Swift</text>
+  <text x="648" y="100" text-anchor="end" class="pct">16.8%</text>
+  <circle cx="674" cy="96" r="3.6" fill="#f1e05a" />
+  <text x="685" y="100" class="lang">JavaScript</text>
+  <text x="858" y="100" text-anchor="end" class="pct">11.1%</text>
+  <line x1="460" y1="109" x2="858" y2="109" stroke="#21262d" />
+  <circle cx="464" cy="122" r="3.6" fill="#dea584" />
+  <text x="475" y="126" class="lang">Rust</text>
+  <text x="648" y="126" text-anchor="end" class="pct">2.0%</text>
+  <circle cx="674" cy="122" r="3.6" fill="#A97BFF" />
+  <text x="685" y="126" class="lang">Kotlin</text>
+  <text x="858" y="126" text-anchor="end" class="pct">1.8%</text>
+  <line x1="0" y1="149.5" x2="860" y2="149.5" stroke="#30363d" />
+</svg>

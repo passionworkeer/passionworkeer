@@ -1,102 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="226" viewBox="0 0 860 226" role="img" aria-label="Jianjun Wang · 王健俊 — Backend systems and AI agent evaluation">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="202" viewBox="0 0 860 202" fill="none" role="img" aria-label="Jianjun Wang · 王健俊 — Backend systems and AI agent evaluation">
   <title>Jianjun Wang · 王健俊 — Backend systems &amp; AI agent evaluation</title>
   <style>
     .eyebrow { font: 500 10.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; fill: #b24d2e; }
-    .name { font: 600 36px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; letter-spacing: -0.025em; fill: #141413; }
-    .name-dot { font: 600 36px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #d97757; }
-    .name-zh { font: 400 15.5px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; fill: #6e6b62; }
-    .role { font: 500 16.5px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; letter-spacing: -0.01em; fill: #141413; }
-    .bio { font: 400 12px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #57554e; }
+    .name { font: 600 37px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; letter-spacing: -0.025em; fill: #1f2328; }
+    .name-dot { font: 600 37px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #d97757; }
+    .name-zh { font: 400 16px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; fill: #6e7781; }
+    .role { font: 500 17px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; letter-spacing: -0.01em; fill: #1f2328; }
+    .bio { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #59636e; }
     .idx { font: 500 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.1em; fill: #b24d2e; }
-    .metric { font: 600 13px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #141413; font-variant-numeric: tabular-nums; }
-    .sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #57554e; }
+    .metric { font: 600 13px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #1f2328; font-variant-numeric: tabular-nums; }
+    .sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #59636e; }
     .sub-accent { font: 500 10.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #b24d2e; }
-    .caption { font: 500 8.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.1em; fill: #6e6b62; }
+    .caption { font: 500 8.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.1em; fill: #6e7781; }
   </style>
-  <rect x="0.5" y="0.5" width="859" height="225" rx="12" fill="#faf9f5" stroke="#e5e1d5" />
-  <text x="36" y="38" class="eyebrow">SZTU ’28 · BACKEND INTERN AT TENCENT</text>
-  <text x="36" y="81" class="name">Jianjun Wang<tspan class="name-dot">.</tspan><tspan dx="12" class="name-zh">王健俊</tspan></text>
-  <text x="36" y="109" class="role">Backend systems &amp; AI agent evaluation</text>
-  <text x="36" y="131" class="bio">Code &amp; upstream work live here · interactive demos &amp; write-ups on wangjianjun.xyz</text>
+  <text x="2" y="18" class="eyebrow">SZTU ’28 · BACKEND INTERN AT TENCENT</text>
+  <text x="2" y="61" class="name">Jianjun Wang<tspan class="name-dot">.</tspan><tspan dx="12" class="name-zh">王健俊</tspan></text>
+  <text x="2" y="89" class="role">Backend systems &amp; AI agent evaluation</text>
+  <text x="2" y="112" class="bio">Code &amp; upstream work live here · interactive demos &amp; write-ups on wangjianjun.xyz</text>
 
-  <line x1="36" y1="152" x2="554" y2="152" stroke="#e5e1d5" />
-  <g transform="translate(36, 170)">
+  <line x1="2" y1="132" x2="554" y2="132" stroke="#d8dee4" />
+  <g transform="translate(2, 150)">
     <text x="0" y="0" class="idx">01</text>
     <text x="0" y="18" class="metric">3 Internships</text>
     <text x="0" y="34" class="sub">Tencent · Kuaishou · Bananain</text>
   </g>
-  <line x1="208" y1="162" x2="208" y2="207" stroke="#e5e1d5" />
-  <g transform="translate(224, 170)">
+  <line x1="184" y1="142" x2="184" y2="187" stroke="#d8dee4" />
+  <g transform="translate(202, 150)">
     <text x="0" y="0" class="idx">02</text>
     <text x="0" y="18" class="metric">174 Merged PRs</text>
     <text x="0" y="34" class="sub">Upstream infrastructure</text>
   </g>
-  <line x1="396" y1="162" x2="396" y2="207" stroke="#e5e1d5" />
-  <g transform="translate(412, 170)">
+  <line x1="380" y1="142" x2="380" y2="187" stroke="#d8dee4" />
+  <g transform="translate(398, 150)">
     <text x="0" y="0" class="idx">03</text>
     <text x="0" y="18" class="metric">Eval &amp; Notes</text>
     <text x="0" y="34" class="sub-accent">wangjianjun.xyz ↗</text>
   </g>
 
   <g aria-hidden="true">
-    <ellipse cx="712.0" cy="104.0" rx="84.5" ry="28.2" fill="none" stroke="#141413" stroke-opacity="0.14" stroke-dasharray="2 5" />
-    <line x1="679.0" y1="84.3" x2="680.6" y2="136.0" stroke="#141413" stroke-opacity="0.10" stroke-width="0.87" />
-    <line x1="679.0" y1="84.3" x2="758.4" y2="93.9" stroke="#141413" stroke-opacity="0.10" stroke-width="0.87" />
-    <line x1="677.3" y1="41.3" x2="679.0" y2="84.3" stroke="#141413" stroke-opacity="0.11" stroke-width="0.89" />
-    <line x1="744.1" y1="38.4" x2="758.4" y2="93.9" stroke="#141413" stroke-opacity="0.11" stroke-width="0.90" />
-    <line x1="680.6" y1="136.0" x2="766.4" y2="149.0" stroke="#141413" stroke-opacity="0.11" stroke-width="0.90" />
-    <line x1="758.4" y1="93.9" x2="766.4" y2="149.0" stroke="#141413" stroke-opacity="0.11" stroke-width="0.90" />
-    <line x1="677.3" y1="41.3" x2="744.1" y2="38.4" stroke="#141413" stroke-opacity="0.12" stroke-width="0.91" />
-    <line x1="712.0" y1="104.0" x2="679.0" y2="84.3" stroke="#141413" stroke-opacity="0.12" stroke-width="0.92" />
-    <line x1="637.6" y1="110.8" x2="679.0" y2="84.3" stroke="#141413" stroke-opacity="0.12" stroke-width="0.92" />
-    <line x1="712.0" y1="104.0" x2="680.6" y2="136.0" stroke="#141413" stroke-opacity="0.12" stroke-width="0.92" />
-    <line x1="712.0" y1="104.0" x2="744.1" y2="38.4" stroke="#141413" stroke-opacity="0.13" stroke-width="0.94" />
-    <line x1="684.0" y1="179.7" x2="680.6" y2="136.0" stroke="#141413" stroke-opacity="0.13" stroke-width="0.94" />
-    <line x1="712.0" y1="104.0" x2="766.4" y2="149.0" stroke="#141413" stroke-opacity="0.13" stroke-width="0.95" />
-    <line x1="758.4" y1="93.9" x2="786.3" y2="118.3" stroke="#141413" stroke-opacity="0.13" stroke-width="0.95" />
-    <line x1="744.1" y1="38.4" x2="779.8" y2="57.8" stroke="#141413" stroke-opacity="0.14" stroke-width="0.97" />
-    <line x1="766.4" y1="149.0" x2="684.0" y2="179.7" stroke="#141413" stroke-opacity="0.14" stroke-width="0.97" />
-    <line x1="786.3" y1="118.3" x2="766.4" y2="149.0" stroke="#141413" stroke-opacity="0.14" stroke-width="0.97" />
-    <line x1="645.9" y1="58.1" x2="677.3" y2="41.3" stroke="#141413" stroke-opacity="0.14" stroke-width="0.97" />
-    <line x1="712.0" y1="104.0" x2="684.0" y2="179.7" stroke="#141413" stroke-opacity="0.15" stroke-width="0.99" />
-    <line x1="712.0" y1="104.0" x2="786.3" y2="118.3" stroke="#141413" stroke-opacity="0.15" stroke-width="0.99" />
-    <line x1="637.6" y1="110.8" x2="684.0" y2="179.7" stroke="#141413" stroke-opacity="0.15" stroke-width="1.00" />
-    <line x1="645.9" y1="58.1" x2="637.6" y2="110.8" stroke="#141413" stroke-opacity="0.15" stroke-width="1.01" />
-    <line x1="779.8" y1="57.8" x2="786.3" y2="118.3" stroke="#141413" stroke-opacity="0.16" stroke-width="1.02" />
-    <line x1="697.2" y1="128.4" x2="637.6" y2="110.8" stroke="#141413" stroke-opacity="0.16" stroke-width="1.03" />
-    <line x1="712.0" y1="104.0" x2="716.0" y2="68.1" stroke="#141413" stroke-opacity="0.16" stroke-width="1.03" />
-    <line x1="697.2" y1="128.4" x2="684.0" y2="179.7" stroke="#141413" stroke-opacity="0.17" stroke-width="1.05" />
-    <line x1="786.3" y1="118.3" x2="697.2" y2="128.4" stroke="#141413" stroke-opacity="0.17" stroke-width="1.05" />
-    <line x1="779.8" y1="57.8" x2="716.0" y2="68.1" stroke="#141413" stroke-opacity="0.17" stroke-width="1.06" />
-    <line x1="716.0" y1="68.1" x2="645.9" y2="58.1" stroke="#141413" stroke-opacity="0.18" stroke-width="1.07" />
-    <line x1="716.0" y1="68.1" x2="697.2" y2="128.4" stroke="#141413" stroke-opacity="0.19" stroke-width="1.09" />
-    <line x1="712.0" y1="104.0" x2="645.9" y2="58.1" stroke="#d97757" stroke-opacity="0.45" stroke-dasharray="3 4" stroke-width="1.15" />
-    <line x1="712.0" y1="104.0" x2="684.0" y2="179.7" stroke="#d97757" stroke-opacity="0.45" stroke-dasharray="3 4" stroke-width="1.15" />
-    <line x1="677.3" y1="41.3" x2="679.0" y2="84.3" stroke="#d97757" stroke-opacity="0.68" stroke-width="1.64" stroke-linecap="round" />
-    <line x1="679.0" y1="84.3" x2="712.0" y2="104.0" stroke="#d97757" stroke-opacity="0.71" stroke-width="1.68" stroke-linecap="round" />
-    <line x1="712.0" y1="104.0" x2="779.8" y2="57.8" stroke="#d97757" stroke-opacity="0.81" stroke-width="1.83" stroke-linecap="round" />
-    <line x1="779.8" y1="57.8" x2="786.3" y2="118.3" stroke="#d97757" stroke-opacity="0.85" stroke-width="1.88" stroke-linecap="round" />
-    <line x1="786.3" y1="118.3" x2="766.4" y2="149.0" stroke="#d97757" stroke-opacity="0.78" stroke-width="1.79" stroke-linecap="round" />
-    <circle cx="679.0" cy="84.3" r="5.1" fill="#faf9f5" />
-    <circle cx="679.0" cy="84.3" r="2.9" fill="#d97757" />
-    <circle cx="680.6" cy="136.0" r="1.7" fill="#141413" fill-opacity="0.32" />
-    <circle cx="758.4" cy="93.9" r="1.7" fill="#141413" fill-opacity="0.33" />
-    <circle cx="744.1" cy="38.4" r="1.8" fill="#141413" fill-opacity="0.36" />
-    <circle cx="677.3" cy="41.3" r="5.2" fill="#faf9f5" />
-    <circle cx="677.3" cy="41.3" r="3.0" fill="#d97757" />
-    <circle cx="766.4" cy="149.0" r="5.3" fill="#faf9f5" />
-    <circle cx="766.4" cy="149.0" r="3.1" fill="#d97757" />
-    <circle cx="712.0" cy="104.0" r="5.4" fill="#faf9f5" />
-    <circle cx="712.0" cy="104.0" r="3.2" fill="#d97757" />
-    <circle cx="637.6" cy="110.8" r="2.0" fill="#141413" fill-opacity="0.42" />
-    <circle cx="684.0" cy="179.7" r="3.6" fill="#faf9f5" stroke="#d97757" stroke-width="1.25" />
-    <circle cx="779.8" cy="57.8" r="5.6" fill="#faf9f5" />
-    <circle cx="779.8" cy="57.8" r="3.4" fill="#d97757" />
-    <circle cx="786.3" cy="118.3" r="5.6" fill="#faf9f5" />
-    <circle cx="786.3" cy="118.3" r="3.4" fill="#d97757" />
-    <circle cx="645.9" cy="58.1" r="3.7" fill="#faf9f5" stroke="#d97757" stroke-width="1.25" />
-    <circle cx="697.2" cy="128.4" r="2.3" fill="#141413" fill-opacity="0.53" />
-    <circle cx="716.0" cy="68.1" r="2.3" fill="#141413" fill-opacity="0.54" />
-    <text x="712" y="206" text-anchor="middle" class="caption">AGENT TRACE · 3D STATE MANIFOLD</text>
+    <ellipse cx="728.0" cy="92.0" rx="82.6" ry="27.5" fill="none" stroke="#1f2328" stroke-opacity="0.14" stroke-dasharray="2 5" />
+    <line x1="695.7" y1="72.8" x2="697.3" y2="123.3" stroke="#1f2328" stroke-opacity="0.11" stroke-width="0.87" />
+    <line x1="695.7" y1="72.8" x2="773.3" y2="82.1" stroke="#1f2328" stroke-opacity="0.11" stroke-width="0.87" />
+    <line x1="694.0" y1="30.7" x2="695.7" y2="72.8" stroke="#1f2328" stroke-opacity="0.12" stroke-width="0.89" />
+    <line x1="759.4" y1="27.9" x2="773.3" y2="82.1" stroke="#1f2328" stroke-opacity="0.12" stroke-width="0.90" />
+    <line x1="697.3" y1="123.3" x2="781.2" y2="135.9" stroke="#1f2328" stroke-opacity="0.12" stroke-width="0.90" />
+    <line x1="773.3" y1="82.1" x2="781.2" y2="135.9" stroke="#1f2328" stroke-opacity="0.12" stroke-width="0.90" />
+    <line x1="694.0" y1="30.7" x2="759.4" y2="27.9" stroke="#1f2328" stroke-opacity="0.13" stroke-width="0.91" />
+    <line x1="728.0" y1="92.0" x2="695.7" y2="72.8" stroke="#1f2328" stroke-opacity="0.13" stroke-width="0.92" />
+    <line x1="655.3" y1="98.6" x2="695.7" y2="72.8" stroke="#1f2328" stroke-opacity="0.13" stroke-width="0.92" />
+    <line x1="728.0" y1="92.0" x2="697.3" y2="123.3" stroke="#1f2328" stroke-opacity="0.13" stroke-width="0.92" />
+    <line x1="728.0" y1="92.0" x2="759.4" y2="27.9" stroke="#1f2328" stroke-opacity="0.14" stroke-width="0.94" />
+    <line x1="700.7" y1="166.0" x2="697.3" y2="123.3" stroke="#1f2328" stroke-opacity="0.14" stroke-width="0.94" />
+    <line x1="728.0" y1="92.0" x2="781.2" y2="135.9" stroke="#1f2328" stroke-opacity="0.14" stroke-width="0.95" />
+    <line x1="773.3" y1="82.1" x2="800.6" y2="105.9" stroke="#1f2328" stroke-opacity="0.15" stroke-width="0.95" />
+    <line x1="759.4" y1="27.9" x2="794.3" y2="46.9" stroke="#1f2328" stroke-opacity="0.15" stroke-width="0.97" />
+    <line x1="781.2" y1="135.9" x2="700.7" y2="166.0" stroke="#1f2328" stroke-opacity="0.15" stroke-width="0.97" />
+    <line x1="800.6" y1="105.9" x2="781.2" y2="135.9" stroke="#1f2328" stroke-opacity="0.15" stroke-width="0.97" />
+    <line x1="663.4" y1="47.1" x2="694.0" y2="30.7" stroke="#1f2328" stroke-opacity="0.16" stroke-width="0.97" />
+    <line x1="728.0" y1="92.0" x2="700.7" y2="166.0" stroke="#1f2328" stroke-opacity="0.16" stroke-width="0.99" />
+    <line x1="728.0" y1="92.0" x2="800.6" y2="105.9" stroke="#1f2328" stroke-opacity="0.16" stroke-width="0.99" />
+    <line x1="655.3" y1="98.6" x2="700.7" y2="166.0" stroke="#1f2328" stroke-opacity="0.16" stroke-width="1.00" />
+    <line x1="663.4" y1="47.1" x2="655.3" y2="98.6" stroke="#1f2328" stroke-opacity="0.17" stroke-width="1.01" />
+    <line x1="794.3" y1="46.9" x2="800.6" y2="105.9" stroke="#1f2328" stroke-opacity="0.17" stroke-width="1.02" />
+    <line x1="713.5" y1="115.9" x2="655.3" y2="98.6" stroke="#1f2328" stroke-opacity="0.18" stroke-width="1.03" />
+    <line x1="728.0" y1="92.0" x2="731.9" y2="56.9" stroke="#1f2328" stroke-opacity="0.18" stroke-width="1.03" />
+    <line x1="713.5" y1="115.9" x2="700.7" y2="166.0" stroke="#1f2328" stroke-opacity="0.19" stroke-width="1.05" />
+    <line x1="800.6" y1="105.9" x2="713.5" y2="115.9" stroke="#1f2328" stroke-opacity="0.19" stroke-width="1.05" />
+    <line x1="794.3" y1="46.9" x2="731.9" y2="56.9" stroke="#1f2328" stroke-opacity="0.19" stroke-width="1.06" />
+    <line x1="731.9" y1="56.9" x2="663.4" y2="47.1" stroke="#1f2328" stroke-opacity="0.20" stroke-width="1.07" />
+    <line x1="731.9" y1="56.9" x2="713.5" y2="115.9" stroke="#1f2328" stroke-opacity="0.21" stroke-width="1.09" />
+    <line x1="728.0" y1="92.0" x2="663.4" y2="47.1" stroke="#d97757" stroke-opacity="0.48" stroke-dasharray="3 4" stroke-width="1.15" />
+    <line x1="728.0" y1="92.0" x2="700.7" y2="166.0" stroke="#d97757" stroke-opacity="0.48" stroke-dasharray="3 4" stroke-width="1.15" />
+    <line x1="694.0" y1="30.7" x2="695.7" y2="72.8" stroke="#d97757" stroke-opacity="0.72" stroke-width="1.64" stroke-linecap="round" />
+    <line x1="695.7" y1="72.8" x2="728.0" y2="92.0" stroke="#d97757" stroke-opacity="0.75" stroke-width="1.68" stroke-linecap="round" />
+    <line x1="728.0" y1="92.0" x2="794.3" y2="46.9" stroke="#d97757" stroke-opacity="0.84" stroke-width="1.83" stroke-linecap="round" />
+    <line x1="794.3" y1="46.9" x2="800.6" y2="105.9" stroke="#d97757" stroke-opacity="0.87" stroke-width="1.88" stroke-linecap="round" />
+    <line x1="800.6" y1="105.9" x2="781.2" y2="135.9" stroke="#d97757" stroke-opacity="0.81" stroke-width="1.79" stroke-linecap="round" />
+    <circle cx="695.7" cy="72.8" r="5.7" fill="#d97757" fill-opacity="0.18" />
+    <circle cx="695.7" cy="72.8" r="2.9" fill="#d97757" />
+    <circle cx="697.3" cy="123.3" r="1.7" fill="#1f2328" fill-opacity="0.32" />
+    <circle cx="773.3" cy="82.1" r="1.7" fill="#1f2328" fill-opacity="0.33" />
+    <circle cx="759.4" cy="27.9" r="1.8" fill="#1f2328" fill-opacity="0.36" />
+    <circle cx="694.0" cy="30.7" r="5.8" fill="#d97757" fill-opacity="0.18" />
+    <circle cx="694.0" cy="30.7" r="3.0" fill="#d97757" />
+    <circle cx="781.2" cy="135.9" r="5.8" fill="#d97757" fill-opacity="0.18" />
+    <circle cx="781.2" cy="135.9" r="3.0" fill="#d97757" />
+    <circle cx="728.0" cy="92.0" r="6.0" fill="#d97757" fill-opacity="0.18" />
+    <circle cx="728.0" cy="92.0" r="3.2" fill="#d97757" />
+    <circle cx="655.3" cy="98.6" r="2.0" fill="#1f2328" fill-opacity="0.42" />
+    <circle cx="700.7" cy="166.0" r="3.6" fill="none" stroke="#d97757" stroke-width="1.35" />
+    <circle cx="794.3" cy="46.9" r="6.1" fill="#d97757" fill-opacity="0.18" />
+    <circle cx="794.3" cy="46.9" r="3.3" fill="#d97757" />
+    <circle cx="800.6" cy="105.9" r="6.1" fill="#d97757" fill-opacity="0.18" />
+    <circle cx="800.6" cy="105.9" r="3.3" fill="#d97757" />
+    <circle cx="663.4" cy="47.1" r="3.6" fill="none" stroke="#d97757" stroke-width="1.35" />
+    <circle cx="713.5" cy="115.9" r="2.2" fill="#1f2328" fill-opacity="0.53" />
+    <circle cx="731.9" cy="56.9" r="2.2" fill="#1f2328" fill-opacity="0.54" />
+    <text x="728" y="189" text-anchor="middle" class="caption">AGENT TRACE · 3D STATE MANIFOLD</text>
   </g>
+  <line x1="0" y1="201" x2="860" y2="201" stroke="#d8dee4" />
 </svg>

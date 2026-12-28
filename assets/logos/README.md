@@ -13,6 +13,7 @@ Company and competition assets were refreshed on 2026-09-21. Nushell was added o
 | [opendal.svg](opendal.svg) | [OpenDAL's own repository, `website/static/img/logo.svg` on `main`](https://github.com/apache/opendal/blob/main/website/static/img/logo.svg) | Upstream white wordmark and symbol paths placed on the project's brand blue card (`#1e54e0`, from `website/src/css/variables.css` `--odl-blue-600`), so the mark stays legible in GitHub's light and dark themes. |
 | [nushell.png](nushell.png) | [Nushell's own repository, pinned to merge commit 23392cdc47de844519d1207c5698987929a65dd4](https://github.com/nushell/nushell/blob/23392cdc47de844519d1207c5698987929a65dd4/assets/icons/nushell-original.png) | Unmodified upstream PNG identifying the project receiving PRs #19309 and #19348. |
 | [douyin.svg](douyin.svg) | [Douyin AI Hackathon](https://aiia.douyin.com/) | Existing card retained without artwork changes; identifies the competition organizer. |
+| `stack-{light,dark,compact-light,compact-dark}.svg` | [tandpfun/skill-icons](https://github.com/tandpfun/skill-icons) (MIT license) | Self-hosted transparent tech-stack logo ribbons (16 logos, light & dark tile themes, desktop single-row and mobile two-row layouts) paired with the profile's editorial header so display does not depend on third-party icon endpoints. |
 
 Tencent, Kuaishou, and Bananain appear with career history. Feishu and Douyin appear only in the recognition section; they do not imply employment. OpenDAL and Nushell identify upstream contributions, not maintainer roles.
 

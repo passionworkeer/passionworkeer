@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate editorial warm-paper GitHub profile SVGs (light, dark, compact).
+"""Generate transparent editorial GitHub profile SVGs (light, dark, compact).
 
-Palette, typography, and the 3D Trace Manifold projection mirror wangjianjun.xyz.
-GitHub supplies live account metrics; merged PR totals read the reviewed archive
-so the profile, Pages archive, and portfolio website stay in lockstep.
+Designed to sit directly on GitHub's native Light (#ffffff) and Dark (#0d1117 /
+#22272e) canvases without opaque card boxes or double borders, carrying the
+editorial serif typography, terracotta accent, and 3D Trace Manifold from
+wangjianjun.xyz.
 """
 
 from __future__ import annotations
@@ -26,30 +27,29 @@ FONT_SERIF = "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, '
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif"
 FONT_MONO = "'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
+# Native GitHub canvas foreground/hairlines paired with wangjianjun.xyz terracotta accent.
 PALETTES = {
     "light": {
-        "bg": "#faf9f5",
-        "surface": "#f0eee6",
-        "border": "#e5e1d5",
-        "border_strong": "#cdc7b6",
-        "fg": "#141413",
-        "muted": "#57554e",
-        "faint": "#6e6b62",
+        "fg": "#1f2328",
+        "muted": "#59636e",
+        "faint": "#6e7781",
+        "border": "#d8dee4",
+        "border_soft": "#e5e9ee",
         "accent": "#b24d2e",
         "clay": "#d97757",
-        "ink": "#141413",
+        "ink": "#1f2328",
+        "glow_opacity": "0.18",
     },
     "dark": {
-        "bg": "#1c1b19",
-        "surface": "#242320",
-        "border": "#2b2925",
-        "border_strong": "#413e37",
-        "fg": "#f4f2ec",
-        "muted": "#b5b1a6",
-        "faint": "#938f84",
+        "fg": "#e6edf3",
+        "muted": "#8b949e",
+        "faint": "#7d8590",
+        "border": "#30363d",
+        "border_soft": "#21262d",
         "accent": "#e28765",
         "clay": "#e0805e",
-        "ink": "#f4f2ec",
+        "ink": "#e6edf3",
+        "glow_opacity": "0.24",
     },
 }
 
@@ -83,12 +83,6 @@ MANIFOLD_LATTICE = (
 MANIFOLD_TRACE = (4, 9, 5, 1, 6, 11)
 MANIFOLD_INTERCEPTED = {3, 12}
 MANIFOLD_INTERCEPTED_EDGES = ((5, 3), (5, 12))
-
-STACK_GROUPS = (
-    ("01 · LANGUAGES", ("Rust", "Go", "Python", "TypeScript", "SQL", "Shell")),
-    ("02 · BACKEND & INFRA", ("FastAPI", "Node.js", "Redis", "MySQL", "Docker", "Linux")),
-    ("03 · AI & WORKFLOWS", ("MCP", "Agent Eval", "React", "Next.js", "GitHub Actions", "Figma")),
-)
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -124,7 +118,6 @@ query($login: String!) {
 
 
 def fetch_data() -> dict:
-    # gh uses the workflow token on Actions and the existing local login elsewhere.
     gql = json.loads(subprocess.check_output([
         "gh", "api", "graphql", "-f", f"query={GRAPHQL_QUERY}", "-f", f"login={USERNAME}"
     ], text=True, timeout=30))
@@ -184,7 +177,7 @@ def render_manifold_svg(cx: float, cy: float, radius: float, palette: dict[str, 
     ordered_edges = sorted(MANIFOLD_LATTICE, key=lambda pair: (pts[pair[0]][2] + pts[pair[1]][2]) * 0.5, reverse=True)
     for a, b in ordered_edges:
         depth = max(0.18, min(1.0, (1.4 - (pts[a][2] + pts[b][2]) * 0.5) / 2.5))
-        opacity = 0.07 + depth * 0.12
+        opacity = 0.08 + depth * 0.13
         width = 0.8 + depth * 0.3
         parts.append(
             f'    <line x1="{pts[a][0]:.1f}" y1="{pts[a][1]:.1f}" x2="{pts[b][0]:.1f}" y2="{pts[b][1]:.1f}" '
@@ -193,30 +186,34 @@ def render_manifold_svg(cx: float, cy: float, radius: float, palette: dict[str, 
     for a, b in MANIFOLD_INTERCEPTED_EDGES:
         parts.append(
             f'    <line x1="{pts[a][0]:.1f}" y1="{pts[a][1]:.1f}" x2="{pts[b][0]:.1f}" y2="{pts[b][1]:.1f}" '
-            f'stroke="{palette["clay"]}" stroke-opacity="0.45" stroke-dasharray="3 4" stroke-width="1.15" />'
+            f'stroke="{palette["clay"]}" stroke-opacity="0.48" stroke-dasharray="3 4" stroke-width="1.15" />'
         )
     for a, b in zip(MANIFOLD_TRACE, MANIFOLD_TRACE[1:]):
         depth = max(0.35, min(1.0, (1.45 - (pts[a][2] + pts[b][2]) * 0.5) / 2.4))
-        opacity = 0.55 + depth * 0.38
+        opacity = 0.60 + depth * 0.35
         width = 1.45 + depth * 0.55
         parts.append(
             f'    <line x1="{pts[a][0]:.1f}" y1="{pts[a][1]:.1f}" x2="{pts[b][0]:.1f}" y2="{pts[b][1]:.1f}" '
             f'stroke="{palette["clay"]}" stroke-opacity="{opacity:.2f}" stroke-width="{width:.2f}" stroke-linecap="round" />'
         )
+    # Translucent halos instead of opaque fills so the artwork blends cleanly on any canvas.
     for idx, (px, py, pz) in sorted(enumerate(pts), key=lambda item: item[1][2], reverse=True):
         depth = max(0.25, min(1.0, (1.5 - pz) / 2.6))
         if idx in trace_set:
-            r = 2.6 + depth * 1.1
-            parts.append(f'    <circle cx="{px:.1f}" cy="{py:.1f}" r="{r + 2.2:.1f}" fill="{palette["bg"]}" />')
+            r = 2.6 + depth * 1.0
+            parts.append(
+                f'    <circle cx="{px:.1f}" cy="{py:.1f}" r="{r + 2.8:.1f}" '
+                f'fill="{palette["clay"]}" fill-opacity="{palette["glow_opacity"]}" />'
+            )
             parts.append(f'    <circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{palette["clay"]}" />')
         elif idx in MANIFOLD_INTERCEPTED:
-            r = 3.2 + depth * 0.6
+            r = 3.2 + depth * 0.5
             parts.append(
-                f'    <circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{palette["bg"]}" '
-                f'stroke="{palette["clay"]}" stroke-width="1.25" />'
+                f'    <circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="none" '
+                f'stroke="{palette["clay"]}" stroke-width="1.35" />'
             )
         else:
-            r = 1.5 + depth * 0.8
+            r = 1.5 + depth * 0.75
             opacity = 0.24 + depth * 0.30
             parts.append(
                 f'    <circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" '
@@ -227,42 +224,41 @@ def render_manifold_svg(cx: float, cy: float, radius: float, palette: dict[str, 
 
 def render_hero_svg(upstream_merged: int, theme: str) -> str:
     p = PALETTES[theme]
-    manifold = render_manifold_svg(712.0, 104.0, 88.0, p)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="226" viewBox="0 0 860 226" role="img" aria-label="Jianjun Wang · 王健俊 — Backend systems and AI agent evaluation">
+    manifold = render_manifold_svg(728.0, 92.0, 86.0, p)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="202" viewBox="0 0 860 202" fill="none" role="img" aria-label="Jianjun Wang · 王健俊 — Backend systems and AI agent evaluation">
   <title>Jianjun Wang · 王健俊 — Backend systems &amp; AI agent evaluation</title>
   <style>
     .eyebrow {{ font: 500 10.5px {FONT_MONO}; letter-spacing: 0.08em; fill: {p["accent"]}; }}
-    .name {{ font: 600 36px {FONT_SERIF}; letter-spacing: -0.025em; fill: {p["fg"]}; }}
-    .name-dot {{ font: 600 36px {FONT_SANS}; fill: {p["clay"]}; }}
-    .name-zh {{ font: 400 15.5px {FONT_SERIF}; fill: {p["faint"]}; }}
-    .role {{ font: 500 16.5px {FONT_SERIF}; letter-spacing: -0.01em; fill: {p["fg"]}; }}
-    .bio {{ font: 400 12px {FONT_SANS}; fill: {p["muted"]}; }}
+    .name {{ font: 600 37px {FONT_SERIF}; letter-spacing: -0.025em; fill: {p["fg"]}; }}
+    .name-dot {{ font: 600 37px {FONT_SANS}; fill: {p["clay"]}; }}
+    .name-zh {{ font: 400 16px {FONT_SERIF}; fill: {p["faint"]}; }}
+    .role {{ font: 500 17px {FONT_SERIF}; letter-spacing: -0.01em; fill: {p["fg"]}; }}
+    .bio {{ font: 400 12.5px {FONT_SANS}; fill: {p["muted"]}; }}
     .idx {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.1em; fill: {p["accent"]}; }}
     .metric {{ font: 600 13px {FONT_SANS}; fill: {p["fg"]}; font-variant-numeric: tabular-nums; }}
     .sub {{ font: 400 10.5px {FONT_SANS}; fill: {p["muted"]}; }}
     .sub-accent {{ font: 500 10.5px {FONT_MONO}; fill: {p["accent"]}; }}
     .caption {{ font: 500 8.5px {FONT_MONO}; letter-spacing: 0.1em; fill: {p["faint"]}; }}
   </style>
-  <rect x="0.5" y="0.5" width="859" height="225" rx="12" fill="{p["bg"]}" stroke="{p["border"]}" />
-  <text x="36" y="38" class="eyebrow">SZTU ’28 · BACKEND INTERN AT TENCENT</text>
-  <text x="36" y="81" class="name">Jianjun Wang<tspan class="name-dot">.</tspan><tspan dx="12" class="name-zh">王健俊</tspan></text>
-  <text x="36" y="109" class="role">Backend systems &amp; AI agent evaluation</text>
-  <text x="36" y="131" class="bio">Code &amp; upstream work live here · interactive demos &amp; write-ups on wangjianjun.xyz</text>
+  <text x="2" y="18" class="eyebrow">SZTU ’28 · BACKEND INTERN AT TENCENT</text>
+  <text x="2" y="61" class="name">Jianjun Wang<tspan class="name-dot">.</tspan><tspan dx="12" class="name-zh">王健俊</tspan></text>
+  <text x="2" y="89" class="role">Backend systems &amp; AI agent evaluation</text>
+  <text x="2" y="112" class="bio">Code &amp; upstream work live here · interactive demos &amp; write-ups on wangjianjun.xyz</text>
 
-  <line x1="36" y1="152" x2="554" y2="152" stroke="{p["border"]}" />
-  <g transform="translate(36, 170)">
+  <line x1="2" y1="132" x2="554" y2="132" stroke="{p["border"]}" />
+  <g transform="translate(2, 150)">
     <text x="0" y="0" class="idx">01</text>
     <text x="0" y="18" class="metric">3 Internships</text>
     <text x="0" y="34" class="sub">Tencent · Kuaishou · Bananain</text>
   </g>
-  <line x1="208" y1="162" x2="208" y2="207" stroke="{p["border"]}" />
-  <g transform="translate(224, 170)">
+  <line x1="184" y1="142" x2="184" y2="187" stroke="{p["border"]}" />
+  <g transform="translate(202, 150)">
     <text x="0" y="0" class="idx">02</text>
     <text x="0" y="18" class="metric">{upstream_merged} Merged PRs</text>
     <text x="0" y="34" class="sub">Upstream infrastructure</text>
   </g>
-  <line x1="396" y1="162" x2="396" y2="207" stroke="{p["border"]}" />
-  <g transform="translate(412, 170)">
+  <line x1="380" y1="142" x2="380" y2="187" stroke="{p["border"]}" />
+  <g transform="translate(398, 150)">
     <text x="0" y="0" class="idx">03</text>
     <text x="0" y="18" class="metric">Eval &amp; Notes</text>
     <text x="0" y="34" class="sub-accent">wangjianjun.xyz ↗</text>
@@ -270,31 +266,30 @@ def render_hero_svg(upstream_merged: int, theme: str) -> str:
 
   <g aria-hidden="true">
 {manifold}
-    <text x="712" y="206" text-anchor="middle" class="caption">AGENT TRACE · 3D STATE MANIFOLD</text>
+    <text x="728" y="189" text-anchor="middle" class="caption">AGENT TRACE · 3D STATE MANIFOLD</text>
   </g>
+  <line x1="0" y1="201" x2="860" y2="201" stroke="{p["border"]}" />
 </svg>
 '''
 
 
 def render_compact_hero(upstream_merged: int) -> str:
     lp, dp = PALETTES["light"], PALETTES["dark"]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="202" viewBox="0 0 420 202" role="img" aria-label="Jianjun Wang · 王健俊 — Backend systems and AI agent evaluation">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="186" viewBox="0 0 420 186" fill="none" role="img" aria-label="Jianjun Wang · 王健俊 — Backend systems and AI agent evaluation">
   <title>Jianjun Wang · 王健俊 — Backend systems &amp; AI agent evaluation</title>
   <style>
-    .card {{ fill: {lp["bg"]}; stroke: {lp["border"]}; }}
     .rule {{ stroke: {lp["border"]}; }}
-    .eyebrow {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.08em; fill: {lp["accent"]}; }}
-    .name {{ font: 600 28px {FONT_SERIF}; letter-spacing: -0.025em; fill: {lp["fg"]}; }}
-    .name-dot {{ font: 600 28px {FONT_SANS}; fill: {lp["clay"]}; }}
-    .name-zh {{ font: 400 13.5px {FONT_SERIF}; fill: {lp["faint"]}; }}
-    .role {{ font: 500 14.5px {FONT_SERIF}; fill: {lp["fg"]}; }}
-    .bio {{ font: 400 11px {FONT_SANS}; fill: {lp["muted"]}; }}
+    .eyebrow {{ font: 500 10px {FONT_MONO}; letter-spacing: 0.08em; fill: {lp["accent"]}; }}
+    .name {{ font: 600 30px {FONT_SERIF}; letter-spacing: -0.025em; fill: {lp["fg"]}; }}
+    .name-dot {{ font: 600 30px {FONT_SANS}; fill: {lp["clay"]}; }}
+    .name-zh {{ font: 400 14px {FONT_SERIF}; fill: {lp["faint"]}; }}
+    .role {{ font: 500 15px {FONT_SERIF}; fill: {lp["fg"]}; }}
+    .bio {{ font: 400 11.5px {FONT_SANS}; fill: {lp["muted"]}; }}
     .idx {{ font: 500 9px {FONT_MONO}; letter-spacing: 0.1em; fill: {lp["accent"]}; }}
-    .metric {{ font: 600 12.5px {FONT_SANS}; fill: {lp["fg"]}; font-variant-numeric: tabular-nums; }}
-    .sub {{ font: 400 10px {FONT_SANS}; fill: {lp["muted"]}; }}
-    .sub-accent {{ font: 500 10px {FONT_MONO}; fill: {lp["accent"]}; }}
+    .metric {{ font: 600 13px {FONT_SANS}; fill: {lp["fg"]}; font-variant-numeric: tabular-nums; }}
+    .sub {{ font: 400 10.5px {FONT_SANS}; fill: {lp["muted"]}; }}
+    .sub-accent {{ font: 500 10.5px {FONT_MONO}; fill: {lp["accent"]}; }}
     @media (prefers-color-scheme: dark) {{
-      .card {{ fill: {dp["bg"]}; stroke: {dp["border"]}; }}
       .rule {{ stroke: {dp["border"]}; }}
       .eyebrow, .idx, .sub-accent {{ fill: {dp["accent"]}; }}
       .name, .role, .metric {{ fill: {dp["fg"]}; }}
@@ -303,121 +298,23 @@ def render_compact_hero(upstream_merged: int) -> str:
       .bio, .sub {{ fill: {dp["muted"]}; }}
     }}
   </style>
-  <rect class="card" x="0.5" y="0.5" width="419" height="201" rx="12" />
-  <text x="22" y="32" class="eyebrow">SZTU ’28 · BACKEND INTERN AT TENCENT</text>
-  <text x="22" y="67" class="name">Jianjun Wang<tspan class="name-dot">.</tspan><tspan dx="10" class="name-zh">王健俊</tspan></text>
-  <text x="22" y="92" class="role">Backend systems &amp; AI agent evaluation</text>
-  <text x="22" y="112" class="bio">Code here · interactive demos &amp; write-ups on wangjianjun.xyz</text>
-  <line class="rule" x1="22" y1="130" x2="398" y2="130" />
-  <g transform="translate(22, 148)">
+  <text x="2" y="16" class="eyebrow">SZTU ’28 · BACKEND INTERN AT TENCENT</text>
+  <text x="2" y="53" class="name">Jianjun Wang<tspan class="name-dot">.</tspan><tspan dx="10" class="name-zh">王健俊</tspan></text>
+  <text x="2" y="78" class="role">Backend systems &amp; AI agent evaluation</text>
+  <text x="2" y="99" class="bio">Code here · interactive demos &amp; write-ups on wangjianjun.xyz</text>
+  <line class="rule" x1="2" y1="116" x2="418" y2="116" />
+  <g transform="translate(2, 134)">
     <text x="0" y="0" class="idx">01</text>
-    <text x="0" y="17" class="metric">3 Internships</text>
-    <text x="0" y="32" class="sub">Tencent · Kuaishou · Bananain</text>
+    <text x="0" y="18" class="metric">3 Internships</text>
+    <text x="0" y="34" class="sub">Tencent · Kuaishou · Bananain</text>
   </g>
-  <line class="rule" x1="210" y1="140" x2="210" y2="184" />
-  <g transform="translate(226, 148)">
+  <line class="rule" x1="208" y1="126" x2="208" y2="171" />
+  <g transform="translate(226, 134)">
     <text x="0" y="0" class="idx">02</text>
-    <text x="0" y="17" class="metric">{upstream_merged} Merged PRs</text>
-    <text x="0" y="32" class="sub-accent">wangjianjun.xyz ↗</text>
+    <text x="0" y="18" class="metric">{upstream_merged} Merged PRs</text>
+    <text x="0" y="34" class="sub-accent">wangjianjun.xyz ↗</text>
   </g>
-</svg>
-'''
-
-
-def render_stats_svg(user: dict, upstream_merged: int, theme: str) -> str:
-    p = PALETTES[theme]
-    cc = user["contributionsCollection"]
-    commits = int(cc["totalCommitContributions"])
-    total_prs = int(user["pullRequests"]["totalCount"])
-    total_issues = int(user["issues"]["totalCount"])
-    contributed_to = int(user["repositoriesContributedTo"]["totalCount"])
-
-    rows = (
-        ("Commits (1y)", format_num(commits)),
-        ("Pull Requests", format_num(total_prs)),
-        ("Issues", format_num(total_issues)),
-        ("Contributed Repos", format_num(contributed_to)),
-    )
-
-    row_svg = []
-    for idx, (label, val) in enumerate(rows):
-        y = 60 + idx * 26
-        if idx > 0:
-            row_svg.append(
-                f'  <line x1="22" y1="{y - 17}" x2="258" y2="{y - 17}" stroke="{p["border"]}" stroke-opacity="0.65" />'
-            )
-        row_svg.append(
-            f'  <circle cx="26" cy="{y - 4}" r="2.1" fill="{p["clay"]}" />\n'
-            f'  <text x="38" y="{y}" class="label">{html.escape(label)}</text>\n'
-            f'  <text x="256" y="{y}" text-anchor="end" class="value">{html.escape(val)}</text>'
-        )
-
-    cx, cy = 338, 99
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" viewBox="0 0 420 160" role="img" aria-label="GitHub Activity for {html.escape(USERNAME)}">
-  <title>GitHub Activity for {html.escape(USERNAME)}</title>
-  <style>
-    .eyebrow {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.09em; fill: {p["accent"]}; }}
-    .handle {{ font: 400 9.5px {FONT_MONO}; fill: {p["faint"]}; }}
-    .label {{ font: 500 12px {FONT_SANS}; fill: {p["muted"]}; }}
-    .value {{ font: 600 12px {FONT_MONO}; fill: {p["fg"]}; font-variant-numeric: tabular-nums; }}
-    .ring-num {{ font: 600 25px {FONT_SERIF}; fill: {p["fg"]}; font-variant-numeric: tabular-nums; }}
-    .ring-sub {{ font: 500 7.8px {FONT_MONO}; letter-spacing: 0.06em; fill: {p["accent"]}; }}
-  </style>
-  <rect x="0.5" y="0.5" width="419" height="159" rx="10" fill="{p["bg"]}" stroke="{p["border"]}" />
-  <text x="22" y="23" class="eyebrow">GITHUB ACTIVITY · LEDGER</text>
-  <text x="398" y="23" text-anchor="end" class="handle">@{html.escape(USERNAME)}</text>
-  <line x1="22" y1="35" x2="398" y2="35" stroke="{p["border"]}" />
-{chr(10).join(row_svg)}
-  <line x1="274" y1="48" x2="274" y2="144" stroke="{p["border"]}" />
-  <g>
-    <circle cx="{cx}" cy="{cy}" r="45" fill="none" stroke="{p["border_strong"]}" stroke-dasharray="2 4" stroke-width="1" />
-    <circle cx="{cx}" cy="{cy}" r="38" fill="none" stroke="{p["clay"]}" stroke-width="2.4" />
-    <text x="{cx}" y="{cy + 1}" text-anchor="middle" class="ring-num">{upstream_merged}</text>
-    <text x="{cx}" y="{cy + 15}" text-anchor="middle" class="ring-sub">MERGED PRS</text>
-  </g>
-</svg>
-'''
-
-
-def render_compact_stats(user: dict, upstream_merged: int) -> str:
-    lp, dp = PALETTES["light"], PALETTES["dark"]
-    cc = user["contributionsCollection"]
-    commits = format_num(int(cc["totalCommitContributions"]))
-    total_prs = format_num(int(user["pullRequests"]["totalCount"]))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="200" height="176" viewBox="0 0 200 176" role="img" aria-label="{upstream_merged} merged upstream pull requests">
-  <title>{upstream_merged} merged upstream pull requests</title>
-  <style>
-    .card {{ fill: {lp["bg"]}; stroke: {lp["border"]}; }}
-    .rule {{ stroke: {lp["border"]}; }}
-    .orbit {{ stroke: {lp["border_strong"]}; }}
-    .ring {{ stroke: {lp["clay"]}; }}
-    .eyebrow {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.09em; fill: {lp["accent"]}; }}
-    .ring-num {{ font: 600 24px {FONT_SERIF}; fill: {lp["fg"]}; font-variant-numeric: tabular-nums; }}
-    .ring-sub {{ font: 500 7.2px {FONT_MONO}; letter-spacing: 0.05em; fill: {lp["accent"]}; }}
-    .label {{ font: 500 10.5px {FONT_SANS}; fill: {lp["muted"]}; }}
-    .value {{ font: 600 10.5px {FONT_MONO}; fill: {lp["fg"]}; font-variant-numeric: tabular-nums; }}
-    @media (prefers-color-scheme: dark) {{
-      .card {{ fill: {dp["bg"]}; stroke: {dp["border"]}; }}
-      .rule {{ stroke: {dp["border"]}; }}
-      .orbit {{ stroke: {dp["border_strong"]}; }}
-      .ring {{ stroke: {dp["clay"]}; }}
-      .eyebrow, .ring-sub {{ fill: {dp["accent"]}; }}
-      .ring-num, .value {{ fill: {dp["fg"]}; }}
-      .label {{ fill: {dp["muted"]}; }}
-    }}
-  </style>
-  <rect class="card" x="0.5" y="0.5" width="199" height="175" rx="10" />
-  <text x="16" y="23" class="eyebrow">ACTIVITY</text>
-  <line class="rule" x1="16" y1="33" x2="184" y2="33" />
-  <circle class="orbit" cx="100" cy="84" r="41" fill="none" stroke-dasharray="2 4" stroke-width="1" />
-  <circle class="ring" cx="100" cy="84" r="35" fill="none" stroke-width="2.4" />
-  <text x="100" y="85" text-anchor="middle" class="ring-num">{upstream_merged}</text>
-  <text x="100" y="98" text-anchor="middle" class="ring-sub">MERGED PRS</text>
-  <line class="rule" x1="16" y1="133" x2="184" y2="133" />
-  <text x="16" y="149" class="label">Commits (1y)</text>
-  <text x="184" y="149" text-anchor="end" class="value">{html.escape(commits)}</text>
-  <text x="16" y="165" class="label">Pull Requests</text>
-  <text x="184" y="165" text-anchor="end" class="value">{html.escape(total_prs)}</text>
+  <line class="rule" x1="0" y1="185" x2="420" y2="185" />
 </svg>
 '''
 
@@ -439,10 +336,35 @@ def aggregate_languages(user: dict) -> list[tuple[str, str, float]]:
     return [(name, colors[name], (size / grand_total) * 100.0) for name, size in ranked]
 
 
-def render_langs_svg(langs: list[tuple[str, str, float]], theme: str) -> str:
+def render_activity_svg(
+    user: dict,
+    langs: list[tuple[str, str, float]],
+    upstream_merged: int,
+    theme: str,
+) -> str:
     p = PALETTES[theme]
-    bar_x, bar_y, bar_w, bar_h = 22, 49, 376, 6.5
+    cc = user["contributionsCollection"]
+    rows = (
+        ("Commits (1y)", format_num(int(cc["totalCommitContributions"]))),
+        ("Pull Requests", format_num(int(user["pullRequests"]["totalCount"]))),
+        ("Issues", format_num(int(user["issues"]["totalCount"]))),
+        ("Contributed Repos", format_num(int(user["repositoriesContributedTo"]["totalCount"]))),
+    )
 
+    row_svg = []
+    for idx, (label, val) in enumerate(rows):
+        y = 54 + idx * 25
+        if idx > 0:
+            row_svg.append(
+                f'  <line x1="2" y1="{y - 16}" x2="256" y2="{y - 16}" stroke="{p["border_soft"]}" />'
+            )
+        row_svg.append(
+            f'  <circle cx="6" cy="{y - 4}" r="2" fill="{p["clay"]}" />\n'
+            f'  <text x="18" y="{y}" class="label">{html.escape(label)}</text>\n'
+            f'  <text x="256" y="{y}" text-anchor="end" class="value">{html.escape(val)}</text>'
+        )
+
+    bar_x, bar_y, bar_w, bar_h = 460, 42, 398, 6
     bar_segments = []
     cur_x = float(bar_x)
     for idx, (_name, color, pct) in enumerate(langs):
@@ -456,12 +378,12 @@ def render_langs_svg(langs: list[tuple[str, str, float]], theme: str) -> str:
     for idx, (name, color, pct) in enumerate(langs):
         col = idx % 2
         row = idx // 2
-        lx = 22 + col * 196
-        rx = lx + 180
-        ly = 82 + row * 26
+        lx = 460 + col * 210
+        rx = lx + 188
+        ly = 74 + row * 26
         if col == 0 and row > 0:
             legend_items.append(
-                f'  <line x1="22" y1="{ly - 17}" x2="398" y2="{ly - 17}" stroke="{p["border"]}" stroke-opacity="0.6" />'
+                f'  <line x1="460" y1="{ly - 17}" x2="858" y2="{ly - 17}" stroke="{p["border_soft"]}" />'
             )
         legend_items.append(
             f'  <circle cx="{lx + 4}" cy="{ly - 4}" r="3.6" fill="{color}" />\n'
@@ -469,34 +391,74 @@ def render_langs_svg(langs: list[tuple[str, str, float]], theme: str) -> str:
             f'  <text x="{rx}" y="{ly}" text-anchor="end" class="pct">{pct:.1f}%</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" viewBox="0 0 420 160" role="img" aria-label="Most Used Languages for {html.escape(USERNAME)}">
-  <title>Most Used Languages</title>
+    cx, cy = 342, 88
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="150" viewBox="0 0 860 150" fill="none" role="img" aria-label="GitHub Activity and Most Used Languages for {html.escape(USERNAME)}">
+  <title>GitHub Activity &amp; Languages for {html.escape(USERNAME)}</title>
   <style>
     .eyebrow {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.09em; fill: {p["accent"]}; }}
     .meta {{ font: 400 9.5px {FONT_MONO}; fill: {p["faint"]}; }}
+    .label {{ font: 500 12px {FONT_SANS}; fill: {p["muted"]}; }}
+    .value {{ font: 600 12px {FONT_MONO}; fill: {p["fg"]}; font-variant-numeric: tabular-nums; }}
+    .ring-num {{ font: 600 24px {FONT_SERIF}; fill: {p["fg"]}; font-variant-numeric: tabular-nums; }}
+    .ring-sub {{ font: 500 7.6px {FONT_MONO}; letter-spacing: 0.06em; fill: {p["accent"]}; }}
     .lang {{ font: 600 12px {FONT_SANS}; fill: {p["fg"]}; }}
-    .pct {{ font: 500 11px {FONT_MONO}; fill: {p["muted"]}; font-variant-numeric: tabular-nums; }}
+    .pct {{ font: 500 11.5px {FONT_MONO}; fill: {p["muted"]}; font-variant-numeric: tabular-nums; }}
   </style>
   <defs>
-    <clipPath id="bar-clip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3.2" />
+    <clipPath id="lang-bar-clip">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3" />
     </clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="419" height="159" rx="10" fill="{p["bg"]}" stroke="{p["border"]}" />
-  <text x="22" y="23" class="eyebrow">LANGUAGES · PUBLIC REPOS</text>
-  <text x="398" y="23" text-anchor="end" class="meta">TOP {len(langs)}</text>
-  <line x1="22" y1="35" x2="398" y2="35" stroke="{p["border"]}" />
-  <g clip-path="url(#bar-clip)">
+  <line x1="0" y1="0.5" x2="860" y2="0.5" stroke="{p["border"]}" />
+  <text x="2" y="24" class="eyebrow">01 / GITHUB ACTIVITY</text>
+  <text x="414" y="24" text-anchor="end" class="meta">@{html.escape(USERNAME)}</text>
+{chr(10).join(row_svg)}
+  <g>
+    <circle cx="{cx}" cy="{cy}" r="43" fill="none" stroke="{p["border"]}" stroke-dasharray="2 4" stroke-width="1" />
+    <circle cx="{cx}" cy="{cy}" r="36" fill="none" stroke="{p["clay"]}" stroke-width="2.2" />
+    <text x="{cx}" y="{cy + 1}" text-anchor="middle" class="ring-num">{upstream_merged}</text>
+    <text x="{cx}" y="{cy + 14}" text-anchor="middle" class="ring-sub">MERGED PRS</text>
+  </g>
+
+  <line x1="438" y1="14" x2="438" y2="136" stroke="{p["border"]}" />
+
+  <text x="460" y="24" class="eyebrow">02 / LANGUAGES</text>
+  <text x="858" y="24" text-anchor="end" class="meta">PUBLIC REPOS</text>
+  <g clip-path="url(#lang-bar-clip)">
 {chr(10).join(bar_segments)}
   </g>
 {chr(10).join(legend_items)}
+  <line x1="0" y1="149.5" x2="860" y2="149.5" stroke="{p["border"]}" />
 </svg>
 '''
 
 
-def render_compact_languages(langs: list[tuple[str, str, float]]) -> str:
+def render_compact_activity(
+    user: dict,
+    langs: list[tuple[str, str, float]],
+    upstream_merged: int,
+) -> str:
     lp, dp = PALETTES["light"], PALETTES["dark"]
-    bar_x, bar_y, bar_w, bar_h = 16, 43, 168, 5
+    cc = user["contributionsCollection"]
+    rows = (
+        ("Commits (1y)", format_num(int(cc["totalCommitContributions"]))),
+        ("Pull Requests", format_num(int(user["pullRequests"]["totalCount"]))),
+        ("Issues", format_num(int(user["issues"]["totalCount"]))),
+        ("Contributed Repos", format_num(int(user["repositoriesContributedTo"]["totalCount"]))),
+    )
+
+    row_svg = []
+    for idx, (label, val) in enumerate(rows):
+        y = 52 + idx * 23
+        if idx > 0:
+            row_svg.append(f'  <line class="rule-soft" x1="2" y1="{y - 15}" x2="256" y2="{y - 15}" />')
+        row_svg.append(
+            f'  <circle class="dot" cx="6" cy="{y - 4}" r="2" />\n'
+            f'  <text x="17" y="{y}" class="label">{html.escape(label)}</text>\n'
+            f'  <text x="256" y="{y}" text-anchor="end" class="value">{html.escape(val)}</text>'
+        )
+
+    bar_x, bar_y, bar_w, bar_h = 2, 178, 416, 6
     bar_segments = []
     cur_x = float(bar_x)
     for idx, (_name, color, pct) in enumerate(langs):
@@ -506,149 +468,73 @@ def render_compact_languages(langs: list[tuple[str, str, float]]) -> str:
         )
         cur_x += seg_w
 
-    items = []
-    for row, (name, color, pct) in enumerate(langs):
-        y = 68 + row * 19
-        items.append(
-            f'  <circle cx="20" cy="{y - 4}" r="3.2" fill="{color}" />\n'
-            f'  <text x="29" y="{y}" class="lang">{html.escape(name)}</text>\n'
-            f'  <text x="184" y="{y}" text-anchor="end" class="pct">{pct:.1f}%</text>'
+    legend_items = []
+    for idx, (name, color, pct) in enumerate(langs):
+        col = idx % 2
+        row = idx // 2
+        lx = 2 + col * 218
+        rx = lx + 198
+        ly = 208 + row * 24
+        if col == 0 and row > 0:
+            legend_items.append(f'  <line class="rule-soft" x1="2" y1="{ly - 16}" x2="418" y2="{ly - 16}" />')
+        legend_items.append(
+            f'  <circle cx="{lx + 4}" cy="{ly - 4}" r="3.4" fill="{color}" />\n'
+            f'  <text x="{lx + 14}" y="{ly}" class="lang">{html.escape(name)}</text>\n'
+            f'  <text x="{rx}" y="{ly}" text-anchor="end" class="pct">{pct:.1f}%</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="200" height="176" viewBox="0 0 200 176" role="img" aria-label="Most used languages">
-  <title>Most used languages</title>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="272" viewBox="0 0 420 272" fill="none" role="img" aria-label="GitHub Activity and Most Used Languages for {html.escape(USERNAME)}">
+  <title>GitHub Activity &amp; Languages</title>
   <style>
-    .card {{ fill: {lp["bg"]}; stroke: {lp["border"]}; }}
     .rule {{ stroke: {lp["border"]}; }}
+    .rule-soft {{ stroke: {lp["border_soft"]}; }}
+    .orbit {{ stroke: {lp["border"]}; }}
+    .ring {{ stroke: {lp["clay"]}; }}
+    .dot {{ fill: {lp["clay"]}; }}
     .eyebrow {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.09em; fill: {lp["accent"]}; }}
-    .lang {{ font: 600 11px {FONT_SANS}; fill: {lp["fg"]}; }}
-    .pct {{ font: 500 10.5px {FONT_MONO}; fill: {lp["muted"]}; font-variant-numeric: tabular-nums; }}
+    .meta {{ font: 400 9.5px {FONT_MONO}; fill: {lp["faint"]}; }}
+    .label {{ font: 500 12px {FONT_SANS}; fill: {lp["muted"]}; }}
+    .value {{ font: 600 12px {FONT_MONO}; fill: {lp["fg"]}; font-variant-numeric: tabular-nums; }}
+    .ring-num {{ font: 600 23px {FONT_SERIF}; fill: {lp["fg"]}; font-variant-numeric: tabular-nums; }}
+    .ring-sub {{ font: 500 7.2px {FONT_MONO}; letter-spacing: 0.06em; fill: {lp["accent"]}; }}
+    .lang {{ font: 600 12px {FONT_SANS}; fill: {lp["fg"]}; }}
+    .pct {{ font: 500 11px {FONT_MONO}; fill: {lp["muted"]}; font-variant-numeric: tabular-nums; }}
     @media (prefers-color-scheme: dark) {{
-      .card {{ fill: {dp["bg"]}; stroke: {dp["border"]}; }}
       .rule {{ stroke: {dp["border"]}; }}
-      .eyebrow {{ fill: {dp["accent"]}; }}
-      .lang {{ fill: {dp["fg"]}; }}
-      .pct {{ fill: {dp["muted"]}; }}
+      .rule-soft {{ stroke: {dp["border_soft"]}; }}
+      .orbit {{ stroke: {dp["border"]}; }}
+      .ring {{ stroke: {dp["clay"]}; }}
+      .dot {{ fill: {dp["clay"]}; }}
+      .eyebrow, .ring-sub {{ fill: {dp["accent"]}; }}
+      .meta {{ fill: {dp["faint"]}; }}
+      .label, .pct {{ fill: {dp["muted"]}; }}
+      .value, .ring-num, .lang {{ fill: {dp["fg"]}; }}
     }}
   </style>
   <defs>
-    <clipPath id="compact-bar-clip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="2.5" />
+    <clipPath id="compact-lang-bar-clip">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3" />
     </clipPath>
   </defs>
-  <rect class="card" x="0.5" y="0.5" width="199" height="175" rx="10" />
-  <text x="16" y="23" class="eyebrow">LANGUAGES</text>
-  <line class="rule" x1="16" y1="33" x2="184" y2="33" />
-  <g clip-path="url(#compact-bar-clip)">
+  <line class="rule" x1="0" y1="0.5" x2="420" y2="0.5" />
+  <text x="2" y="23" class="eyebrow">01 / GITHUB ACTIVITY</text>
+  <text x="418" y="23" text-anchor="end" class="meta">@{html.escape(USERNAME)}</text>
+{chr(10).join(row_svg)}
+  <g>
+    <circle class="orbit" cx="348" cy="84" r="41" fill="none" stroke-dasharray="2 4" stroke-width="1" />
+    <circle class="ring" cx="348" cy="84" r="34" fill="none" stroke-width="2.2" />
+    <text x="348" y="85" text-anchor="middle" class="ring-num">{upstream_merged}</text>
+    <text x="348" y="98" text-anchor="middle" class="ring-sub">MERGED PRS</text>
+  </g>
+
+  <line class="rule" x1="0" y1="140" x2="420" y2="140" />
+  <text x="2" y="162" class="eyebrow">02 / LANGUAGES</text>
+  <text x="418" y="162" text-anchor="end" class="meta">PUBLIC REPOS</text>
+  <g clip-path="url(#compact-lang-bar-clip)">
 {chr(10).join(bar_segments)}
   </g>
-{chr(10).join(items)}
-</svg>
-'''
-
-
-def pill_width(label: str, char_w: float = 6.8, pad: int = 20) -> int:
-    return max(38, int(round(len(label) * char_w + pad)))
-
-
-def render_pill_rows(
-    items: tuple[str, ...],
-    start_x: int,
-    start_y: int,
-    max_width: int,
-    row_gap: int = 30,
-    char_w: float = 6.8,
-    pad: int = 20,
-    gap: int = 7,
-) -> tuple[list[str], int]:
-    out = []
-    cur_x = start_x
-    cur_y = start_y
-    rows = 1
-    for label in items:
-        w = pill_width(label, char_w=char_w, pad=pad)
-        if cur_x > start_x and (cur_x - start_x) + w > max_width:
-            cur_x = start_x
-            cur_y += row_gap
-            rows += 1
-        out.append(
-            f'  <rect class="pill" x="{cur_x}" y="{cur_y}" width="{w}" height="23" rx="5" />\n'
-            f'  <text x="{cur_x + w / 2:.1f}" y="{cur_y + 15}" text-anchor="middle" class="pill-text">{html.escape(label)}</text>'
-        )
-        cur_x += w + gap
-    return out, rows
-
-
-def render_stack_svg(theme: str) -> str:
-    p = PALETTES[theme]
-    cols = (
-        (28, 240, STACK_GROUPS[0]),
-        (296, 240, STACK_GROUPS[1]),
-        (564, 268, STACK_GROUPS[2]),
-    )
-    body = []
-    for idx, (col_x, col_w, (heading, items)) in enumerate(cols):
-        if idx > 0:
-            body.append(f'  <line x1="{col_x - 16}" y1="46" x2="{col_x - 16}" y2="114" stroke="{p["border"]}" />')
-        body.append(f'  <text x="{col_x}" y="57" class="group">{html.escape(heading)}</text>')
-        pills, _ = render_pill_rows(items, col_x, 66, col_w, row_gap=28)
-        body.extend(pills)
-
-    all_labels = ", ".join(item for _, items in STACK_GROUPS for item in items)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="860" height="128" viewBox="0 0 860 128" role="img" aria-label="Technical stack: {html.escape(all_labels)}">
-  <title>Technical Stack</title>
-  <style>
-    .eyebrow {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.09em; fill: {p["accent"]}; }}
-    .meta {{ font: 400 9.5px {FONT_MONO}; fill: {p["faint"]}; }}
-    .group {{ font: 500 9px {FONT_MONO}; letter-spacing: 0.08em; fill: {p["muted"]}; }}
-    .pill {{ fill: {p["surface"]}; stroke: {p["border"]}; }}
-    .pill-text {{ font: 500 10.8px {FONT_MONO}; fill: {p["fg"]}; }}
-  </style>
-  <rect x="0.5" y="0.5" width="859" height="127" rx="10" fill="{p["bg"]}" stroke="{p["border"]}" />
-  <text x="28" y="23" class="eyebrow">TECHNICAL STACK · DAILY TOOLING</text>
-  <text x="832" y="23" text-anchor="end" class="meta">SYSTEMS · BACKEND · AI</text>
-  <line x1="28" y1="35" x2="832" y2="35" stroke="{p["border"]}" />
-{chr(10).join(body)}
-</svg>
-'''
-
-
-def render_compact_stack() -> str:
-    lp, dp = PALETTES["light"], PALETTES["dark"]
-    body = []
-    cur_y = 54
-    for idx, (heading, items) in enumerate(STACK_GROUPS):
-        if idx > 0:
-            body.append(f'  <line class="rule" x1="20" y1="{cur_y - 16}" x2="400" y2="{cur_y - 16}" />')
-        body.append(f'  <text x="20" y="{cur_y}" class="group">{html.escape(heading)}</text>')
-        pills, rows_used = render_pill_rows(items, 20, cur_y + 10, 384, row_gap=28, char_w=5.9, pad=12, gap=5)
-        body.extend(pills)
-        cur_y += 10 + rows_used * 28 + 24
-
-    height = cur_y - 10
-    all_labels = ", ".join(item for _, items in STACK_GROUPS for item in items)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="{height}" viewBox="0 0 420 {height}" role="img" aria-label="Technical stack: {html.escape(all_labels)}">
-  <title>Technical Stack</title>
-  <style>
-    .card {{ fill: {lp["bg"]}; stroke: {lp["border"]}; }}
-    .rule {{ stroke: {lp["border"]}; }}
-    .eyebrow {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.09em; fill: {lp["accent"]}; }}
-    .group {{ font: 500 9.5px {FONT_MONO}; letter-spacing: 0.08em; fill: {lp["muted"]}; }}
-    .pill {{ fill: {lp["surface"]}; stroke: {lp["border"]}; }}
-    .pill-text {{ font: 500 10.2px {FONT_MONO}; fill: {lp["fg"]}; }}
-    @media (prefers-color-scheme: dark) {{
-      .card {{ fill: {dp["bg"]}; stroke: {dp["border"]}; }}
-      .rule {{ stroke: {dp["border"]}; }}
-      .eyebrow {{ fill: {dp["accent"]}; }}
-      .group {{ fill: {dp["muted"]}; }}
-      .pill {{ fill: {dp["surface"]}; stroke: {dp["border"]}; }}
-      .pill-text {{ fill: {dp["fg"]}; }}
-    }}
-  </style>
-  <rect class="card" x="0.5" y="0.5" width="419" height="{height - 1}" rx="10" />
-  <text x="20" y="23" class="eyebrow">TECHNICAL STACK · DAILY TOOLING</text>
-  <line class="rule" x1="20" y1="34" x2="400" y2="34" />
-{chr(10).join(body)}
+{chr(10).join(legend_items)}
+  <line class="rule" x1="0" y1="271.5" x2="420" y2="271.5" />
 </svg>
 '''
 
@@ -666,20 +552,14 @@ def main() -> None:
         (OUT_DIR / f"hero-{theme}.svg").write_text(
             render_hero_svg(upstream_merged, theme), encoding="utf-8"
         )
-        (OUT_DIR / f"stats-{theme}.svg").write_text(
-            render_stats_svg(user, upstream_merged, theme), encoding="utf-8"
-        )
-        (OUT_DIR / f"top-langs-{theme}.svg").write_text(
-            render_langs_svg(langs, theme), encoding="utf-8"
-        )
-        (OUT_DIR / f"stack-{theme}.svg").write_text(
-            render_stack_svg(theme), encoding="utf-8"
+        (OUT_DIR / f"activity-{theme}.svg").write_text(
+            render_activity_svg(user, langs, upstream_merged, theme), encoding="utf-8"
         )
     (OUT_DIR / "hero-compact.svg").write_text(render_compact_hero(upstream_merged), encoding="utf-8")
-    (OUT_DIR / "stats-compact.svg").write_text(render_compact_stats(user, upstream_merged), encoding="utf-8")
-    (OUT_DIR / "top-langs-compact.svg").write_text(render_compact_languages(langs), encoding="utf-8")
-    (OUT_DIR / "stack-compact.svg").write_text(render_compact_stack(), encoding="utf-8")
-    print(f"Generated 12 SVGs in {OUT_DIR} (upstream_merged={upstream_merged})")
+    (OUT_DIR / "activity-compact.svg").write_text(
+        render_compact_activity(user, langs, upstream_merged), encoding="utf-8"
+    )
+    print(f"Generated 6 transparent SVGs in {OUT_DIR} (upstream_merged={upstream_merged})")
 
 
 if __name__ == "__main__":

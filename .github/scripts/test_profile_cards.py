@@ -22,24 +22,21 @@ class ProfileCardsTest(unittest.TestCase):
         merged, _repos = cards.selected_counts(self.index, self.profile)
         self.assertGreater(merged, 0)
         self.assertNotIn("100+ stars", self.profile)
-        self.assertNotIn("skillicons.dev", self.profile)
         for kind in ("light", "dark", "compact"):
             hero = ElementTree.parse(cards.OUT_DIR / f"hero-{kind}.svg")
-            hero_text = "".join(hero.getroot().itertext())
+            hero_root = hero.getroot()
+            self.assertEqual(hero_root.attrib.get("fill"), "none")
+            hero_text = "".join(hero_root.itertext())
             self.assertIn(f"{merged} Merged PRs", hero_text)
             self.assertIn(f"hero-{kind}.svg", self.profile)
 
-            stats = ElementTree.parse(cards.OUT_DIR / f"stats-{kind}.svg")
-            values = [e.text for e in stats.iter() if e.tag.endswith("}text")]
+            activity = ElementTree.parse(cards.OUT_DIR / f"activity-{kind}.svg")
+            act_root = activity.getroot()
+            self.assertEqual(act_root.attrib.get("fill"), "none")
+            values = [e.text for e in act_root.iter() if e.tag.endswith("}text")]
             self.assertIn(str(merged), values)
             self.assertIn("MERGED PRS", values)
-            self.assertIn(f"stats-{kind}.svg", self.profile)
-
-            stack = ElementTree.parse(cards.OUT_DIR / f"stack-{kind}.svg")
-            stack_text = "".join(stack.getroot().itertext())
-            self.assertIn("Rust", stack_text)
-            self.assertIn("Agent Eval", stack_text)
-            self.assertIn(f"stack-{kind}.svg", self.profile)
+            self.assertIn(f"activity-{kind}.svg", self.profile)
 
     def test_rejects_low_stars_missing_or_duplicate_records_and_stale_totals(self):
         link = re.search(r'<li><a href="https://github\.com/.+?</li>', self.index)[0]
@@ -57,16 +54,27 @@ class ProfileCardsTest(unittest.TestCase):
             cards.selected_counts(self.index, self.profile + " with 100+ stars")
 
     def test_small_layout_keeps_the_same_languages_and_escapes_text(self):
-        sample = [("A&B", "#112233", 72.5), ("C++", "#333333", 27.5)]
-        for text in (cards.render_compact_languages(sample), cards.render_langs_svg(sample, "dark")):
+        sample_user = {
+            "contributionsCollection": {"totalCommitContributions": 120},
+            "pullRequests": {"totalCount": 30},
+            "issues": {"totalCount": 10},
+            "repositoriesContributedTo": {"totalCount": 5},
+        }
+        sample_langs = [("A&B", "#112233", 72.5), ("C++", "#333333", 27.5)]
+        for text in (
+            cards.render_compact_activity(sample_user, sample_langs, 12),
+            cards.render_activity_svg(sample_user, sample_langs, 12, "dark"),
+        ):
             svg = ElementTree.fromstring(text)
             legend = "".join(svg.itertext())
-            for name, _, pct in sample:
+            for name, _, pct in sample_langs:
                 self.assertIn(name, legend)
                 self.assertIn(f"{pct}%", legend)
-        for theme in ("dark", "light", "compact"):
-            self.assertIn(f"top-langs-{theme}.svg", self.profile)
-            ElementTree.parse(cards.OUT_DIR / f"top-langs-{theme}.svg")
+        for variant in ("light", "dark", "compact-light", "compact-dark"):
+            name = f"stack-{variant}.svg"
+            self.assertIn(f"assets/logos/{name}", self.profile)
+            root = ElementTree.parse(cards.ROOT / "assets" / "logos" / name).getroot()
+            self.assertEqual(root.attrib.get("fill"), "none")
 
 
 def change(repo="org/main", number=1, stars=100, fork=False):
