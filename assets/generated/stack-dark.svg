@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="128" viewBox="0 0 860 128" role="img" aria-label="Technical stack: Rust, Go, Python, TypeScript, SQL, Shell, FastAPI, Node.js, Redis, MySQL, Docker, Linux, MCP, Agent Eval, React, Next.js, GitHub Actions, Figma">
+  <title>Technical Stack</title>
+  <style>
+    .eyebrow { font: 500 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.09em; fill: #e28765; }
+    .meta { font: 400 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #938f84; }
+    .group { font: 500 9px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; fill: #b5b1a6; }
+    .pill { fill: #242320; stroke: #2b2925; }
+    .pill-text { font: 500 10.8px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f4f2ec; }
+  </style>
+  <rect x="0.5" y="0.5" width="859" height="127" rx="10" fill="#1c1b19" stroke="#2b2925" />
+  <text x="28" y="23" class="eyebrow">TECHNICAL STACK · DAILY TOOLING</text>
+  <text x="832" y="23" text-anchor="end" class="meta">SYSTEMS · BACKEND · AI</text>
+  <line x1="28" y1="35" x2="832" y2="35" stroke="#2b2925" />
+  <text x="28" y="57" class="group">01 · LANGUAGES</text>
+  <rect class="pill" x="28" y="66" width="47" height="23" rx="5" />
+  <text x="51.5" y="81" text-anchor="middle" class="pill-text">Rust</text>
+  <rect class="pill" x="82" y="66" width="38" height="23" rx="5" />
+  <text x="101.0" y="81" text-anchor="middle" class="pill-text">Go</text>
+  <rect class="pill" x="127" y="66" width="61" height="23" rx="5" />
+  <text x="157.5" y="81" text-anchor="middle" class="pill-text">Python</text>
+  <rect class="pill" x="28" y="94" width="88" height="23" rx="5" />
+  <text x="72.0" y="109" text-anchor="middle" class="pill-text">TypeScript</text>
+  <rect class="pill" x="123" y="94" width="40" height="23" rx="5" />
+  <text x="143.0" y="109" text-anchor="middle" class="pill-text">SQL</text>
+  <rect class="pill" x="170" y="94" width="54" height="23" rx="5" />
+  <text x="197.0" y="109" text-anchor="middle" class="pill-text">Shell</text>
+  <line x1="280" y1="46" x2="280" y2="114" stroke="#2b2925" />
+  <text x="296" y="57" class="group">02 · BACKEND &amp; INFRA</text>
+  <rect class="pill" x="296" y="66" width="68" height="23" rx="5" />
+  <text x="330.0" y="81" text-anchor="middle" class="pill-text">FastAPI</text>
+  <rect class="pill" x="371" y="66" width="68" height="23" rx="5" />
+  <text x="405.0" y="81" text-anchor="middle" class="pill-text">Node.js</text>
+  <rect class="pill" x="446" y="66" width="54" height="23" rx="5" />
+  <text x="473.0" y="81" text-anchor="middle" class="pill-text">Redis</text>
+  <rect class="pill" x="296" y="94" width="54" height="23" rx="5" />
+  <text x="323.0" y="109" text-anchor="middle" class="pill-text">MySQL</text>
+  <rect class="pill" x="357" y="94" width="61" height="23" rx="5" />
+  <text x="387.5" y="109" text-anchor="middle" class="pill-text">Docker</text>
+  <rect class="pill" x="425" y="94" width="54" height="23" rx="5" />
+  <text x="452.0" y="109" text-anchor="middle" class="pill-text">Linux</text>
+  <line x1="548" y1="46" x2="548" y2="114" stroke="#2b2925" />
+  <text x="564" y="57" class="group">03 · AI &amp; WORKFLOWS</text>
+  <rect class="pill" x="564" y="66" width="40" height="23" rx="5" />
+  <text x="584.0" y="81" text-anchor="middle" class="pill-text">MCP</text>
+  <rect class="pill" x="611" y="66" width="88" height="23" rx="5" />
+  <text x="655.0" y="81" text-anchor="middle" class="pill-text">Agent Eval</text>
+  <rect class="pill" x="706" y="66" width="54" height="23" rx="5" />
+  <text x="733.0" y="81" text-anchor="middle" class="pill-text">React</text>
+  <rect class="pill" x="564" y="94" width="68" height="23" rx="5" />
+  <text x="598.0" y="109" text-anchor="middle" class="pill-text">Next.js</text>
+  <rect class="pill" x="639" y="94" width="115" height="23" rx="5" />
+  <text x="696.5" y="109" text-anchor="middle" class="pill-text">GitHub Actions</text>
+  <rect class="pill" x="761" y="94" width="54" height="23" rx="5" />
+  <text x="788.0" y="109" text-anchor="middle" class="pill-text">Figma</text>
+</svg>

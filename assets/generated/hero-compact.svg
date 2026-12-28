@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="202" viewBox="0 0 420 202" role="img" aria-label="Jianjun Wang · 王健俊 — Backend systems and AI agent evaluation">
+  <title>Jianjun Wang · 王健俊 — Backend systems &amp; AI agent evaluation</title>
+  <style>
+    .card { fill: #faf9f5; stroke: #e5e1d5; }
+    .rule { stroke: #e5e1d5; }
+    .eyebrow { font: 500 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; fill: #b24d2e; }
+    .name { font: 600 28px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; letter-spacing: -0.025em; fill: #141413; }
+    .name-dot { font: 600 28px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #d97757; }
+    .name-zh { font: 400 13.5px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; fill: #6e6b62; }
+    .role { font: 500 14.5px 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', 'STSong', serif; fill: #141413; }
+    .bio { font: 400 11px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #57554e; }
+    .idx { font: 500 9px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.1em; fill: #b24d2e; }
+    .metric { font: 600 12.5px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #141413; font-variant-numeric: tabular-nums; }
+    .sub { font: 400 10px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #57554e; }
+    .sub-accent { font: 500 10px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #b24d2e; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #1c1b19; stroke: #2b2925; }
+      .rule { stroke: #2b2925; }
+      .eyebrow, .idx, .sub-accent { fill: #e28765; }
+      .name, .role, .metric { fill: #f4f2ec; }
+      .name-dot { fill: #e0805e; }
+      .name-zh { fill: #938f84; }
+      .bio, .sub { fill: #b5b1a6; }
+    }
+  </style>
+  <rect class="card" x="0.5" y="0.5" width="419" height="201" rx="12" />
+  <text x="22" y="32" class="eyebrow">SZTU ’28 · BACKEND INTERN AT TENCENT</text>
+  <text x="22" y="67" class="name">Jianjun Wang<tspan class="name-dot">.</tspan><tspan dx="10" class="name-zh">王健俊</tspan></text>
+  <text x="22" y="92" class="role">Backend systems &amp; AI agent evaluation</text>
+  <text x="22" y="112" class="bio">Code here · interactive demos &amp; write-ups on wangjianjun.xyz</text>
+  <line class="rule" x1="22" y1="130" x2="398" y2="130" />
+  <g transform="translate(22, 148)">
+    <text x="0" y="0" class="idx">01</text>
+    <text x="0" y="17" class="metric">3 Internships</text>
+    <text x="0" y="32" class="sub">Tencent · Kuaishou · Bananain</text>
+  </g>
+  <line class="rule" x1="210" y1="140" x2="210" y2="184" />
+  <g transform="translate(226, 148)">
+    <text x="0" y="0" class="idx">02</text>
+    <text x="0" y="17" class="metric">170 Merged PRs</text>
+    <text x="0" y="32" class="sub-accent">wangjianjun.xyz ↗</text>
+  </g>
+</svg>

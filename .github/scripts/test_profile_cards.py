@@ -19,15 +19,27 @@ class ProfileCardsTest(unittest.TestCase):
         cls.profile = (cards.ROOT / "README.md").read_text(encoding="utf-8")
 
     def test_all_rendered_totals_match_the_reviewed_archive(self):
-        merged, repos = cards.selected_counts(self.index, self.profile)
+        merged, _repos = cards.selected_counts(self.index, self.profile)
         self.assertGreater(merged, 0)
+        self.assertNotIn("100+ stars", self.profile)
+        self.assertNotIn("skillicons.dev", self.profile)
         for kind in ("light", "dark", "compact"):
+            hero = ElementTree.parse(cards.OUT_DIR / f"hero-{kind}.svg")
+            hero_text = "".join(hero.getroot().itertext())
+            self.assertIn(f"{merged} Merged PRs", hero_text)
+            self.assertIn(f"hero-{kind}.svg", self.profile)
+
             stats = ElementTree.parse(cards.OUT_DIR / f"stats-{kind}.svg")
             values = [e.text for e in stats.iter() if e.tag.endswith("}text")]
-            self.assertEqual(values[-2:], [str(merged), "Upstream PRs"])
-            if kind != "compact":
-                self.assertEqual(values[values.index("Upstream repos:") + 1], str(repos))
+            self.assertIn(str(merged), values)
+            self.assertIn("MERGED PRS", values)
             self.assertIn(f"stats-{kind}.svg", self.profile)
+
+            stack = ElementTree.parse(cards.OUT_DIR / f"stack-{kind}.svg")
+            stack_text = "".join(stack.getroot().itertext())
+            self.assertIn("Rust", stack_text)
+            self.assertIn("Agent Eval", stack_text)
+            self.assertIn(f"stack-{kind}.svg", self.profile)
 
     def test_rejects_low_stars_missing_or_duplicate_records_and_stale_totals(self):
         link = re.search(r'<li><a href="https://github\.com/.+?</li>', self.index)[0]
@@ -41,6 +53,8 @@ class ProfileCardsTest(unittest.TestCase):
                 cards.selected_counts(invalid, self.profile)
         with self.assertRaises(ValueError):
             cards.selected_counts(self.index, self.profile.replace("merged upstream PRs", "drafts"))
+        with self.assertRaises(ValueError):
+            cards.selected_counts(self.index, self.profile + " with 100+ stars")
 
     def test_small_layout_keeps_the_same_languages_and_escapes_text(self):
         sample = [("A&B", "#112233", 72.5), ("C++", "#333333", 27.5)]
@@ -95,6 +109,9 @@ class UpstreamTest(unittest.TestCase):
         archive = (self.root / "index.html").read_text()
         self.assertIn("41,276 stars", archive)
         self.assertIn("Fix &lt;tag&gt;&amp;&quot;'", archive)
+        readme = (self.root / "README.md").read_text()
+        self.assertIn("**3 merged upstream PRs**", readme)
+        self.assertNotIn("100+ stars", readme)
 
     def test_failed_search_cannot_write(self):
         bad = change()

@@ -103,8 +103,7 @@ def block(source, content):
 
 def public_copies(rows, checked, readme, index):
     count = sum(len(row["pulls"]) for row in rows)
-    profile = block(readme, f"[**{count} merged upstream PRs**](https://wangjianjun.xyz/en/open-source)"
-                    f" across {len(rows)} repositories with {MIN_STARS}+ stars")
+    profile = block(readme, f"[**{count} merged upstream PRs**](https://wangjianjun.xyz/en/open-source?from=github-profile)")
     lines = [f'  <p class="summary">{count} merged PRs across {len(rows)} repositories · '
              f'<time datetime="{checked}">{checked}</time></p>']
     links = set()

@@ -1,38 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="108" height="216" viewBox="0 0 108 216"
-  role="img" aria-label="Most used languages">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="176" viewBox="0 0 200 176" role="img" aria-label="Most used languages">
   <title>Most used languages</title>
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #24292f }
-    @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } }
+    .card { fill: #faf9f5; stroke: #e5e1d5; }
+    .rule { stroke: #e5e1d5; }
+    .eyebrow { font: 500 9.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.09em; fill: #b24d2e; }
+    .lang { font: 600 11px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif; fill: #141413; }
+    .pct { font: 500 10.5px 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #57554e; font-variant-numeric: tabular-nums; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #1c1b19; stroke: #2b2925; }
+      .rule { stroke: #2b2925; }
+      .eyebrow { fill: #e28765; }
+      .lang { fill: #f4f2ec; }
+      .pct { fill: #b5b1a6; }
+    }
   </style>
-  <g transform="translate(0 14)">
-    <circle cx="5" cy="-4" r="4" fill="#3178c6" />
-    <text x="15" font-size="14" font-weight="600">TypeScript</text>
-    <text x="15" y="15" font-size="12">41.3%</text>
+  <defs>
+    <clipPath id="compact-bar-clip">
+      <rect x="16" y="43" width="168" height="5" rx="2.5" />
+    </clipPath>
+  </defs>
+  <rect class="card" x="0.5" y="0.5" width="199" height="175" rx="10" />
+  <text x="16" y="23" class="eyebrow">LANGUAGES</text>
+  <line class="rule" x1="16" y1="33" x2="184" y2="33" />
+  <g clip-path="url(#compact-bar-clip)">
+    <rect x="16.00" y="43" width="69.80" height="5" fill="#3178c6" />
+    <rect x="85.80" y="43" width="45.11" height="5" fill="#3572A5" />
+    <rect x="130.91" y="43" width="28.15" height="5" fill="#F05138" />
+    <rect x="159.06" y="43" width="18.59" height="5" fill="#f1e05a" />
+    <rect x="177.65" y="43" width="3.34" height="5" fill="#dea584" />
+    <rect x="180.99" y="43" width="3.01" height="5" fill="#A97BFF" />
   </g>
-  <g transform="translate(0 50)">
-    <circle cx="5" cy="-4" r="4" fill="#3572A5" />
-    <text x="15" font-size="14" font-weight="600">Python</text>
-    <text x="15" y="15" font-size="12">27.2%</text>
-  </g>
-  <g transform="translate(0 86)">
-    <circle cx="5" cy="-4" r="4" fill="#F05138" />
-    <text x="15" font-size="14" font-weight="600">Swift</text>
-    <text x="15" y="15" font-size="12">17.0%</text>
-  </g>
-  <g transform="translate(0 122)">
-    <circle cx="5" cy="-4" r="4" fill="#f1e05a" />
-    <text x="15" font-size="14" font-weight="600">JavaScript</text>
-    <text x="15" y="15" font-size="12">10.8%</text>
-  </g>
-  <g transform="translate(0 158)">
-    <circle cx="5" cy="-4" r="4" fill="#dea584" />
-    <text x="15" font-size="14" font-weight="600">Rust</text>
-    <text x="15" y="15" font-size="12">2.0%</text>
-  </g>
-  <g transform="translate(0 194)">
-    <circle cx="5" cy="-4" r="4" fill="#A97BFF" />
-    <text x="15" font-size="14" font-weight="600">Kotlin</text>
-    <text x="15" y="15" font-size="12">1.8%</text>
-  </g>
+  <circle cx="20" cy="64" r="3.2" fill="#3178c6" />
+  <text x="29" y="68" class="lang">TypeScript</text>
+  <text x="184" y="68" text-anchor="end" class="pct">41.5%</text>
+  <circle cx="20" cy="83" r="3.2" fill="#3572A5" />
+  <text x="29" y="87" class="lang">Python</text>
+  <text x="184" y="87" text-anchor="end" class="pct">26.8%</text>
+  <circle cx="20" cy="102" r="3.2" fill="#F05138" />
+  <text x="29" y="106" class="lang">Swift</text>
+  <text x="184" y="106" text-anchor="end" class="pct">16.8%</text>
+  <circle cx="20" cy="121" r="3.2" fill="#f1e05a" />
+  <text x="29" y="125" class="lang">JavaScript</text>
+  <text x="184" y="125" text-anchor="end" class="pct">11.1%</text>
+  <circle cx="20" cy="140" r="3.2" fill="#dea584" />
+  <text x="29" y="144" class="lang">Rust</text>
+  <text x="184" y="144" text-anchor="end" class="pct">2.0%</text>
+  <circle cx="20" cy="159" r="3.2" fill="#A97BFF" />
+  <text x="29" y="163" class="lang">Kotlin</text>
+  <text x="184" y="163" text-anchor="end" class="pct">1.8%</text>
 </svg>

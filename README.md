@@ -1,60 +1,68 @@
-### Hi, I'm Jianjun Wang · 王健俊 👋
-
-<a href="https://github.com/passionworkeer">
+<a href="https://wangjianjun.xyz/?from=github-profile">
   <picture>
-    <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-compact.svg" />
-    <source media="(prefers-color-scheme: dark)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-light.svg" />
-    <img align="right" width="42%" alt="Jianjun Wang's GitHub Stats" src="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-light.svg" />
+    <source media="(max-width: 600px)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/hero-compact.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/hero-light.svg" />
+    <img width="100%" alt="Jianjun Wang · 王健俊 — Backend systems and AI agent evaluation" src="https://passionworkeer.github.io/passionworkeer/assets/generated/hero-light.svg" />
   </picture>
 </a>
 
-I enjoy building AI agents and backend systems, exploring developer tools, and making software more reliable.
+<p align="center">
+  <a href="https://wangjianjun.xyz/?from=github-profile"><strong>wangjianjun.xyz</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://wangjianjun.xyz/agent-eval/?from=github-profile">Agent Eval Workbench</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://wangjianjun.xyz/en/experience?from=github-profile">Experience</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://wangjianjun.xyz/en/open-source?from=github-profile">PR Archive</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://passionworkeer.github.io/passionworkeer/">Notes</a>
+  &nbsp;&middot;&nbsp;
+  <a href="mailto:17820577270@163.com">17820577270@163.com</a>
+</p>
 
-- 💼 **Backend Development Intern** at **Tencent** *(Current)*
-- 🌱 <!-- merged:start -->[**170 merged upstream PRs**](https://wangjianjun.xyz/en/open-source) across 16 repositories with 100+ stars<!-- merged:end --> ([LightRAG](https://github.com/HKUDS/LightRAG), [Nushell](https://github.com/nushell/nushell/pull/19853), [QwenPaw](https://github.com/agentscope-ai/QwenPaw), [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk), [OpenDAL](https://github.com/apache/opendal/pull/9796))
-- 🌐 Explore [**wangjianjun.xyz**](https://wangjianjun.xyz/?from=github-profile) · [Domain Deep Dives & Agent Eval](https://wangjianjun.xyz/en/research?from=github-profile) · [Writing](https://passionworkeer.github.io/passionworkeer/#writing)
-- 📫 Reach me at [17820577270@163.com](mailto:17820577270@163.com)
+<p align="center">
+  <a href="https://wangjianjun.xyz/en/experience?from=github-profile#tencent"><img src="https://passionworkeer.github.io/passionworkeer/assets/logos/tencent.svg" alt="Tencent" width="68" align="absmiddle" /></a>
+  &nbsp;
+  <a href="https://wangjianjun.xyz/en/experience?from=github-profile#kuaishou"><img src="https://passionworkeer.github.io/passionworkeer/assets/logos/kuaishou.svg" alt="Kuaishou" width="68" align="absmiddle" /></a>
+  &nbsp;
+  <a href="https://wangjianjun.xyz/en/experience?from=github-profile#bananain"><img src="https://passionworkeer.github.io/passionworkeer/assets/logos/bananain.svg" alt="Bananain" width="68" align="absmiddle" /></a>
+  &nbsp;&nbsp;
+  <sub>Backend intern at <strong>Tencent</strong> &middot; previously <strong>Kuaishou</strong> &amp; <strong>Bananain</strong> &middot; <a href="https://wangjianjun.xyz/en/experience?from=github-profile">Full timeline &nearr;</a></sub>
+</p>
 
-<br clear="both" />
+> Building monitoring data services and agent evaluation tooling — <!-- merged:start -->[**170 merged upstream PRs**](https://wangjianjun.xyz/en/open-source?from=github-profile)<!-- merged:end --> in [Nushell](https://github.com/nushell/nushell/pull/19853), [rumdl](https://github.com/rvben/rumdl/pull/1094), [Apache OpenDAL](https://github.com/apache/opendal/pull/9796), [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk/pull/1586), and [LightRAG](https://github.com/HKUDS/LightRAG/pull/4241). For interactive agent-eval demos, architecture write-ups, and full internship stories, visit [**wangjianjun.xyz &nearr;**](https://wangjianjun.xyz/?from=github-profile).
 
 <table>
   <tr>
-    <td valign="top" width="54%">
-      <h4>Experience</h4>
-      <p>
-        <img src="https://passionworkeer.github.io/passionworkeer/assets/logos/tencent.svg" alt="Tencent" width="70" align="absmiddle" />
-        &nbsp; <strong>Backend Development Intern</strong> · <em>Current</em><br />
-        <sub>Monitoring &amp; observability data services</sub>
-      </p>
-      <p>
-        <img src="https://passionworkeer.github.io/passionworkeer/assets/logos/kuaishou.svg" alt="Kuaishou" width="70" align="absmiddle" />
-        &nbsp; <strong>Agent Development Intern</strong><br />
-        <sub>Jul 2026 – Oct 2026 · Design agents, MCP &amp; evaluation</sub>
-      </p>
-      <p>
-        <img src="https://passionworkeer.github.io/passionworkeer/assets/logos/bananain.svg" alt="Bananain" width="70" align="absmiddle" />
-        &nbsp; <strong>AI Application Engineer</strong><br />
-        <sub>Feb 2026 – Jun 2026 · AIGC workflows, Photoshop plugins &amp; agents</sub>
-      </p>
+    <td width="50%" valign="top">
+      <a href="https://github.com/passionworkeer">
+        <picture>
+          <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-compact.svg" />
+          <source media="(prefers-color-scheme: dark)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-light.svg" />
+          <img width="100%" alt="Jianjun Wang's GitHub Activity" src="https://passionworkeer.github.io/passionworkeer/assets/generated/stats-light.svg" />
+        </picture>
+      </a>
     </td>
-    <td valign="top" width="46%">
-      <h4>Most Used Languages</h4>
+    <td width="50%" valign="top">
       <a href="https://github.com/passionworkeer?tab=repositories">
         <picture>
           <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-compact.svg" />
           <source media="(prefers-color-scheme: dark)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-light.svg" />
-          <img alt="Most Used Languages" src="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-light.svg" width="100%" />
+          <img width="100%" alt="Most Used Languages" src="https://passionworkeer.github.io/passionworkeer/assets/generated/top-langs-light.svg" />
         </picture>
       </a>
-      <h4>Tech Stack</h4>
-      <picture>
-        <source media="(max-width: 600px), (min-width: 768px) and (max-width: 1023px)" srcset="https://skillicons.dev/icons?i=python%2Cts%2Crust%2Cgo%2Cfastapi%2Cnodejs%2Creact%2Cnextjs%2Credis%2Cmysql%2Cdocker%2Cgit%2Cgithubactions%2Clinux%2Cfigma%2Cps&amp;perline=4" />
-        <img src="https://skillicons.dev/icons?i=python,ts,rust,go,fastapi,nodejs,react,nextjs,redis,mysql,docker,git,githubactions,linux,figma,ps&amp;perline=8" alt="Python, TypeScript, Rust, Go, FastAPI, Node.js, React, Next.js, Redis, MySQL, Docker, Git, GitHub Actions, Linux, Figma, Photoshop" width="100%" />
-      </picture>
     </td>
   </tr>
 </table>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stack-compact.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://passionworkeer.github.io/passionworkeer/assets/generated/stack-light.svg" />
+  <img width="100%" alt="Technical Stack: Rust, Go, Python, TypeScript, SQL, Shell, FastAPI, Node.js, Redis, MySQL, Docker, Linux, MCP, Agent Eval, React, Next.js, GitHub Actions, Figma" src="https://passionworkeer.github.io/passionworkeer/assets/generated/stack-light.svg" />
+</picture>
 
 <img src="https://wangjianjun.xyz/_gh/profile.svg?style=pixel" width="1" height="1" alt="" />

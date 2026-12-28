@@ -10,67 +10,80 @@
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <style>
     :root {
-      --bg: #fafafa; --fg: #18181b; --muted: #535865; --line: #dfe3eb;
-      --accent: #1d4ed8; --merge: #7741c9; --tint: #eff4ff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      line-height: 1.6; color: var(--fg); background: var(--bg);
+      --bg: #faf9f5; --surface: #f0eee6; --fg: #141413; --muted: #57554e; --faint: #6e6b62;
+      --line: #e5e1d5; --line-strong: #cdc7b6; --accent: #b24d2e; --clay: #d97757;
+      --font-editorial: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "STSong", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--font-sans);
+      line-height: 1.7; color: var(--fg); background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111113; --fg: #f4f4f5; --muted: #aeb5c3; --line: #343843;
-        --accent: #86b8ff; --merge: #bd9bff; --tint: #17223a;
+        --bg: #141413; --surface: #1c1b19; --fg: #f4f2ec; --muted: #b5b1a6; --faint: #938f84;
+        --line: #2b2925; --line-strong: #413e37; --accent: #e28765; --clay: #e0805e;
       }
     }
     * { box-sizing: border-box; }
-    body { max-width: 52rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); overflow-wrap: anywhere; }
+    body { max-width: 54rem; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2rem); overflow-wrap: anywhere; }
     a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
     a:hover { text-decoration-thickness: 2px; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
     .skip { position: absolute; top: -5rem; background: var(--bg); padding: .6rem; }
     .skip:focus { top: .5rem; }
-    header, nav, .brand, footer { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+    header, nav, .brand, footer { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.1rem; }
     header, footer { justify-content: space-between; padding: 1rem 0; }
     header { border-bottom: 1px solid var(--line); }
-    .brand { color: var(--fg); font-weight: 700; gap: .6rem; }
+    .brand { font-family: var(--font-editorial); font-size: 1.08rem; letter-spacing: -.015em; color: var(--fg); font-weight: 600; gap: 0; }
+    .brand-dot { font-family: var(--font-sans); color: var(--clay); }
     header a, footer a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
-    nav, footer { font-size: .9rem; }
+    nav, footer { font-size: .88rem; }
     nav a { color: var(--muted); }
     nav a:hover, footer a:hover { color: var(--accent); text-decoration: underline; }
-    main { padding: clamp(2rem, 6vw, 4rem) 0; }
+    main { padding: clamp(2.2rem, 6vw, 4.2rem) 0; }
     h1, h2, h3, p { margin: 0; }
-    h1 { font-size: clamp(2.1rem, 7vw, 3.65rem); letter-spacing: -.05em; line-height: 1.13; }
-    h1 span, .pr b { color: var(--accent); }
-    .lede { font-size: 1.04rem; max-width: 40rem; margin: 1rem 0 0; color: var(--muted); }
-    section { margin-top: clamp(2.1rem, 5vw, 3.4rem); scroll-margin-top: 1.5rem; }
-    h2 { font-size: 1.38rem; letter-spacing: -.025em; line-height: 1.4; margin-bottom: .6rem; }
-    .summary, .note, time, footer { color: var(--muted); font-size: .875rem; }
-    .note { margin-top: .85rem; }
-    .pr, .story { display: block; padding: 1rem 0; color: var(--fg); text-decoration: none; }
-    .pr + .pr, .story + .story { border-top: 1px solid var(--line); }
+    .kicker { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .75rem; }
+    h1 { font-family: var(--font-editorial); font-size: clamp(2.25rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+    h1 span { font-family: var(--font-sans); color: var(--clay); }
+    .lede { font-size: 1rem; max-width: 40rem; margin: 1rem 0 0; color: var(--muted); line-height: 1.8; }
+    section { margin-top: clamp(2.5rem, 5.5vw, 3.8rem); scroll-margin-top: 1.5rem; }
+    .section-bar { display: flex; align-items: center; gap: .85rem; border-top: 1px solid var(--line-strong); padding-top: .75rem; margin-bottom: 1rem; }
+    .section-bar span:first-child { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+    .section-bar i { height: 1px; flex: 1; background: var(--line); display: block; }
+    h2 { font-family: var(--font-editorial); font-size: clamp(1.35rem, 2.5vw, 1.7rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin-bottom: .75rem; }
+    .summary, .note, time, footer { color: var(--faint); font-size: .84rem; }
+    .summary { font-family: var(--font-mono); margin-bottom: .75rem; }
+    .note { margin-top: .95rem; color: var(--muted); }
+    .pr, .story { display: block; padding: 1.05rem .15rem; color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .16s ease; }
+    section > .pr:first-of-type, section > .story:first-of-type { border-top: 1px solid var(--line); }
     .pr { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr) 1rem; gap: .9rem; align-items: baseline; }
-    .pr b { font-size: .94rem; font-weight: 650; }
-    .pr > span:not(.arrow), .story p { font-size: .95rem; color: var(--muted); }
-    .pr:hover b, .story:hover strong, .repo li a:hover { text-decoration: underline; }
-    .arrow { font-size: 1rem; color: var(--accent); }
-    .story strong { display: block; color: var(--accent); margin-bottom: .25rem; text-wrap: balance; }
-    .writing { background: var(--tint); padding: 1.3rem; border-radius: .8rem; }
-    .writing strong { font-size: 1.04rem; }
+    .pr b { font-size: .94rem; font-weight: 600; color: var(--fg); }
+    .pr > span:not(.arrow), .story p { font-size: .92rem; color: var(--muted); line-height: 1.7; }
+    .pr:hover b, .story:hover strong, .repo li a:hover { color: var(--accent); }
+    .pr:hover .arrow { color: var(--accent); transform: translate(1px, -1px); }
+    .arrow { font-size: .95rem; color: var(--faint); transition: color .16s ease, transform .16s ease; }
+    .story strong { display: block; font-family: var(--font-editorial); font-size: 1.08rem; font-weight: 600; color: var(--fg); margin-bottom: .25rem; text-wrap: balance; transition: color .16s ease; }
+    .writing { background: var(--surface); border: 1px solid var(--line); padding: 1.25rem 1.35rem; border-radius: .65rem; margin-bottom: .35rem; }
+    .writing strong { color: var(--accent); }
     details { border-bottom: 1px solid var(--line); }
-    summary { cursor: pointer; padding: 1rem 0; min-height: 48px; color: var(--fg); }
+    details:first-of-type { border-top: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 1rem .15rem; min-height: 48px; color: var(--fg); }
     summary:hover strong { color: var(--accent); }
     .repo summary { display: grid; grid-template-columns: 1rem minmax(0, 1fr) 7.3rem 5.8rem; gap: .3rem .65rem; align-items: baseline; list-style: none; }
     .repo summary::-webkit-details-marker { display: none; }
-    .repo summary::before { content: "+"; color: var(--accent); font: 600 1.05rem monospace; }
+    .repo summary::before { content: "+"; color: var(--accent); font: 600 1rem var(--font-mono); }
     .repo[open] summary::before { content: "−"; }
-    .repo summary span, .repo summary b { text-align: right; font-variant-numeric: tabular-nums; font-size: .84rem; }
-    .repo summary span { color: var(--muted); }
-    .repo summary b { color: var(--merge); }
-    ul { list-style: none; padding: 0; margin: 0 0 1rem; }
-    .repo li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1.2rem; align-items: baseline; }
-    .repo li a { padding: .75rem 0; color: var(--fg); font-size: .9rem; text-decoration: none; }
-    .repo li b { color: var(--accent); margin-right: .25rem; }
-    .repo time { font-variant-numeric: tabular-nums; font-size: .8rem; }
-    footer { border-top: 1px solid var(--line); padding-bottom: 2rem; }
+    .repo summary span, .repo summary b { text-align: right; font-variant-numeric: tabular-nums; font-size: .82rem; }
+    .repo summary span { font-family: var(--font-mono); color: var(--faint); }
+    .repo summary b { color: var(--accent); font-weight: 600; }
+    ul { list-style: none; padding: 0; margin: 0 0 .85rem; border-top: 1px solid var(--line); }
+    .repo li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1.2rem; align-items: baseline; border-bottom: 1px solid var(--line); }
+    .repo li:last-child { border-bottom: 0; }
+    .repo li a { padding: .72rem .15rem; color: var(--fg); font-size: .88rem; text-decoration: none; }
+    .repo li b { font-family: var(--font-mono); font-size: .8rem; color: var(--accent); margin-right: .35rem; }
+    .repo time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: .78rem; color: var(--faint); }
+    footer { border-top: 1px solid var(--line-strong); padding: 1.4rem 0 2.4rem; margin-top: 1rem; }
     @media (max-width: 620px) {
       header { gap: 0; padding-block: .45rem; }
       nav { width: 100%; justify-content: space-between; gap: .25rem .6rem; font-size: .84rem; }
@@ -89,17 +102,19 @@
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header>
-  <a class="brand" href="https://wangjianjun.xyz/en?from=github-pages">Jianjun Wang</a>
+  <a class="brand" href="https://wangjianjun.xyz/en?from=github-pages">Jianjun Wang<span class="brand-dot">.</span></a>
   <nav aria-label="Main">
     <a href="#writing">Writing</a><a href="#contributions">Pull requests</a>
     <a href="https://wangjianjun.xyz/en?from=github-pages">Portfolio ↗</a><a href="https://github.com/passionworkeer">GitHub ↗</a>
   </nav>
 </header>
 <main id="main">
+  <p class="kicker">SZTU ’28 · Backend Intern at Tencent</p>
   <h1>Code &amp; notes<span>.</span></h1>
   <p class="lede">I’m Jianjun, a backend development intern at Tencent and a Data Science student at Shenzhen Technology University. I work on monitoring data, AI agent evaluation and developer tools. <a href="mailto:17820577270@163.com">Email me</a>.</p>
 
   <section aria-labelledby="selected">
+    <div class="section-bar"><span>01 / Selected Changes</span><i aria-hidden="true"></i></div>
     <h2 id="selected">Selected changes</h2>
     <a class="pr" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1586">
       <b>MCP Rust SDK #1586</b><span>Preserved the original server configuration so OAuth retries still reach the right server.</span><span class="arrow" aria-hidden="true">↗</span>
@@ -116,6 +131,7 @@
   </section>
 
   <section id="writing" aria-labelledby="notes-title">
+    <div class="section-bar"><span>02 / Writing</span><i aria-hidden="true"></i></div>
     <h2 id="notes-title">Writing &amp; deep dives</h2>
     <a class="story writing" href="https://wangjianjun.xyz/agent-eval/?from=github-pages">
       <strong>Long-Horizon Agent Evaluation Workbench &amp; Architecture Atlas&nbsp;<span aria-hidden="true">↗</span></strong>
@@ -132,6 +148,7 @@
   </section>
 
   <section id="contributions" aria-labelledby="archive-title">
+    <div class="section-bar"><span>03 / Archive</span><i aria-hidden="true"></i></div>
     <h2 id="archive-title">Merged pull requests</h2>
 <!-- merged:start -->
   <p class="summary">170 merged PRs across 16 repositories · <time datetime="2026-12-28">2026-12-28</time></p>
@@ -386,10 +403,11 @@
     </ul>
   </details>
 <!-- merged:end -->
-    <p class="note">My code and documentation merged into public upstream repositories with at least 100 stars. Counts and stars reflect the date above.</p>
+    <p class="note">Public upstream code and documentation pull requests. Counts reflect the date above.</p>
   </section>
 
   <section id="projects" aria-labelledby="projects-title">
+    <div class="section-bar"><span>04 / Projects</span><i aria-hidden="true"></i></div>
     <h2 id="projects-title">Projects &amp; results</h2>
     <a class="story" href="https://github.com/passionworkeer/obsidian-shared-memory-bus"><strong>Shared Memory Bus&nbsp;↗</strong><p>I built a local MCP service to share decisions across coding agents and record where they came from.</p></a>
     <a class="story" href="https://wangjianjun.xyz/en/projects/complipilot?from=github-pages"><strong>CompliPilot · National runner-up, Xinghan Cup&nbsp;↗</strong><p>I contributed to retrieval and citation checks for a team project that links compliance claims to their sources.</p></a>
