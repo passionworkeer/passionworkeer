@@ -1,11 +1,21 @@
 {
-  "checkedAt": "2026-12-27",
+  "checkedAt": "2026-12-28",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41434,
+      "stars": 41458,
       "pulls": [
+        {
+          "number": 20304,
+          "merged": "2026-12-27",
+          "title": "fix(nu-dap): use UTF-16 columns, handle raw byte streams in print, and guard reversed breakpoint ranges"
+        },
+        {
+          "number": 19802,
+          "merged": "2026-12-27",
+          "title": "fix(nu-glob): collapse repeated separators in glob patterns"
+        },
         {
           "number": 20084,
           "merged": "2026-12-24",
@@ -481,8 +491,18 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5588,
+      "stars": 5590,
       "pulls": [
+        {
+          "number": 10379,
+          "merged": "2026-12-27",
+          "title": "refactor(core/types): iterate Buffer::to_vec parts directly"
+        },
+        {
+          "number": 10358,
+          "merged": "2026-12-27",
+          "title": "refactor(services)!: remove no-op deprecated config options for s3 and oss (Part 1/4 of #10183)"
+        },
         {
           "number": 9893,
           "merged": "2026-12-21",
@@ -613,7 +633,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41334,
+      "stars": 41345,
       "pulls": [
         {
           "number": 4685,
@@ -674,7 +694,7 @@
     },
     {
       "repo": "o2sh/onefetch",
-      "stars": 12126,
+      "stars": 12128,
       "pulls": [
         {
           "number": 1974,
@@ -715,7 +735,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4624,
+      "stars": 4630,
       "pulls": [
         {
           "number": 3031,
@@ -787,7 +807,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4281,
+      "stars": 4287,
       "pulls": [
         {
           "number": 1599,
@@ -818,7 +838,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38765,
+      "stars": 38786,
       "pulls": [
         {
           "number": 8982,
@@ -844,7 +864,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61913,
+      "stars": 61936,
       "pulls": [
         {
           "number": 4229,
@@ -864,8 +884,24 @@
       ]
     },
     {
+      "repo": "yamadashy/repomix",
+      "stars": 30185,
+      "pulls": [
+        {
+          "number": 2220,
+          "merged": "2026-12-28",
+          "title": "fix(file): Do not start a shell heredoc from a commented-out opener"
+        },
+        {
+          "number": 2219,
+          "merged": "2026-12-28",
+          "title": "fix(core): Ignore contents of wildcard folders with a trailing slash"
+        }
+      ]
+    },
+    {
       "repo": "hatoo/oha",
-      "stars": 10836,
+      "stars": 10838,
       "pulls": [
         {
           "number": 933,
@@ -881,7 +917,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7602,
+      "stars": 7605,
       "pulls": [
         {
           "number": 4878,
@@ -892,7 +928,7 @@
     },
     {
       "repo": "tokio-rs/tracing",
-      "stars": 7107,
+      "stars": 7108,
       "pulls": [
         {
           "number": 3691,

@@ -13,26 +13,26 @@
   <g transform="translate(0 50)">
     <circle cx="5" cy="-4" r="4" fill="#3572A5" />
     <text x="15" font-size="14" font-weight="600">Python</text>
-    <text x="15" y="15" font-size="12">28.3%</text>
+    <text x="15" y="15" font-size="12">27.2%</text>
   </g>
   <g transform="translate(0 86)">
     <circle cx="5" cy="-4" r="4" fill="#F05138" />
     <text x="15" font-size="14" font-weight="600">Swift</text>
-    <text x="15" y="15" font-size="12">17.3%</text>
+    <text x="15" y="15" font-size="12">17.0%</text>
   </g>
   <g transform="translate(0 122)">
     <circle cx="5" cy="-4" r="4" fill="#f1e05a" />
     <text x="15" font-size="14" font-weight="600">JavaScript</text>
-    <text x="15" y="15" font-size="12">11.0%</text>
+    <text x="15" y="15" font-size="12">10.8%</text>
   </g>
   <g transform="translate(0 158)">
+    <circle cx="5" cy="-4" r="4" fill="#dea584" />
+    <text x="15" font-size="14" font-weight="600">Rust</text>
+    <text x="15" y="15" font-size="12">2.0%</text>
+  </g>
+  <g transform="translate(0 194)">
     <circle cx="5" cy="-4" r="4" fill="#A97BFF" />
     <text x="15" font-size="14" font-weight="600">Kotlin</text>
     <text x="15" y="15" font-size="12">1.8%</text>
-  </g>
-  <g transform="translate(0 194)">
-    <circle cx="5" cy="-4" r="4" fill="#89e051" />
-    <text x="15" font-size="14" font-weight="600">Shell</text>
-    <text x="15" y="15" font-size="12">0.4%</text>
   </g>
 </svg>
