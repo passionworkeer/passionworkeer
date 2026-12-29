@@ -1,11 +1,21 @@
 {
-  "checkedAt": "2026-12-28",
+  "checkedAt": "2026-12-29",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41464,
+      "stars": 41474,
       "pulls": [
+        {
+          "number": 20350,
+          "merged": "2026-12-29",
+          "title": "fix(nu-protocol): isolate binary slices and quote record pattern keys in view ir"
+        },
+        {
+          "number": 20341,
+          "merged": "2026-12-28",
+          "title": "fix(nu-tui): guard NaN progress, canonicalize record binds, reserve Ctrl page chords, and dedupe multi-select click"
+        },
         {
           "number": 20304,
           "merged": "2026-12-27",
@@ -350,7 +360,7 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1786,
+      "stars": 1787,
       "pulls": [
         {
           "number": 1156,
@@ -505,8 +515,94 @@
       ]
     },
     {
+      "repo": "traccia-ai/traccia-py",
+      "stars": 572,
+      "pulls": [
+        {
+          "number": 150,
+          "merged": "2026-12-28",
+          "title": "fix(propagators): preserve trace flags and keep state injection independent of traceparent"
+        },
+        {
+          "number": 149,
+          "merged": "2026-12-28",
+          "title": "fix(metrics): honor metrics settings and normalize trace URLs during startup"
+        },
+        {
+          "number": 147,
+          "merged": "2026-12-28",
+          "title": "fix(guardrails): coerce string triggered flags and normalize span.type case"
+        },
+        {
+          "number": 145,
+          "merged": "2026-12-28",
+          "title": "fix(eval): percent-encode name-or-id path segments in eval-runtime URLs"
+        },
+        {
+          "number": 129,
+          "merged": "2026-12-23",
+          "title": "fix(exporter): keep reset_on_start and JSONL output valid on edge cases"
+        },
+        {
+          "number": 126,
+          "merged": "2026-12-23",
+          "title": "fix(agent_enricher): don't overwrite an explicit span agent.id with the single catalog agent"
+        },
+        {
+          "number": 123,
+          "merged": "2026-12-23",
+          "title": "fix(eval): preserve zero inline ids and run async scorers in worker threads"
+        },
+        {
+          "number": 122,
+          "merged": "2026-12-23",
+          "title": "fix(instrumentation): settle Gemini cost and price reshaped Gemini and Anthropic models"
+        },
+        {
+          "number": 125,
+          "merged": "2026-12-22",
+          "title": "fix(guardrails): honor GuardrailCategory enum members in suppress_missing"
+        },
+        {
+          "number": 124,
+          "merged": "2026-12-22",
+          "title": "fix(requests): copy caller headers before injecting trace context"
+        },
+        {
+          "number": 121,
+          "merged": "2026-12-21",
+          "title": "fix(cli): escape literal braces so config init writes the template"
+        },
+        {
+          "number": 104,
+          "merged": "2026-12-20",
+          "title": "fix(cli): recognize --output=PATH in the failure summary"
+        },
+        {
+          "number": 107,
+          "merged": "2026-12-17",
+          "title": "fix(prompts): check template vars even when declared variables are supplied"
+        },
+        {
+          "number": 100,
+          "merged": "2026-12-13",
+          "title": "fix(prompts): do not warn about variables used in the template"
+        },
+        {
+          "number": 84,
+          "merged": "2026-12-09",
+          "title": "fix: accept flat metrics overrides in load_config_with_priority"
+        },
+        {
+          "number": 79,
+          "merged": "2026-12-09",
+          "title": "fix(governance): move async run status checks off the event loop"
+        }
+      ]
+    },
+    {
       "repo": "apache/opendal",
-      "stars": 5591,
+      "stars": 5593,
       "pulls": [
         {
           "number": 10410,
@@ -586,74 +682,8 @@
       ]
     },
     {
-      "repo": "traccia-ai/traccia-py",
-      "stars": 570,
-      "pulls": [
-        {
-          "number": 129,
-          "merged": "2026-12-23",
-          "title": "fix(exporter): keep reset_on_start and JSONL output valid on edge cases"
-        },
-        {
-          "number": 126,
-          "merged": "2026-12-23",
-          "title": "fix(agent_enricher): don't overwrite an explicit span agent.id with the single catalog agent"
-        },
-        {
-          "number": 123,
-          "merged": "2026-12-23",
-          "title": "fix(eval): preserve zero inline ids and run async scorers in worker threads"
-        },
-        {
-          "number": 122,
-          "merged": "2026-12-23",
-          "title": "fix(instrumentation): settle Gemini cost and price reshaped Gemini and Anthropic models"
-        },
-        {
-          "number": 125,
-          "merged": "2026-12-22",
-          "title": "fix(guardrails): honor GuardrailCategory enum members in suppress_missing"
-        },
-        {
-          "number": 124,
-          "merged": "2026-12-22",
-          "title": "fix(requests): copy caller headers before injecting trace context"
-        },
-        {
-          "number": 121,
-          "merged": "2026-12-21",
-          "title": "fix(cli): escape literal braces so config init writes the template"
-        },
-        {
-          "number": 104,
-          "merged": "2026-12-20",
-          "title": "fix(cli): recognize --output=PATH in the failure summary"
-        },
-        {
-          "number": 107,
-          "merged": "2026-12-17",
-          "title": "fix(prompts): check template vars even when declared variables are supplied"
-        },
-        {
-          "number": 100,
-          "merged": "2026-12-13",
-          "title": "fix(prompts): do not warn about variables used in the template"
-        },
-        {
-          "number": 84,
-          "merged": "2026-12-09",
-          "title": "fix: accept flat metrics overrides in load_config_with_priority"
-        },
-        {
-          "number": 79,
-          "merged": "2026-12-09",
-          "title": "fix(governance): move async run status checks off the event loop"
-        }
-      ]
-    },
-    {
       "repo": "HKUDS/LightRAG",
-      "stars": 41348,
+      "stars": 41359,
       "pulls": [
         {
           "number": 4685,
@@ -837,7 +867,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4288,
+      "stars": 4292,
       "pulls": [
         {
           "number": 1599,
@@ -868,7 +898,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38796,
+      "stars": 38814,
       "pulls": [
         {
           "number": 8982,
@@ -894,7 +924,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61948,
+      "stars": 61963,
       "pulls": [
         {
           "number": 4229,
@@ -915,7 +945,7 @@
     },
     {
       "repo": "yamadashy/repomix",
-      "stars": 30193,
+      "stars": 30203,
       "pulls": [
         {
           "number": 2231,
@@ -931,6 +961,27 @@
           "number": 2219,
           "merged": "2026-12-28",
           "title": "fix(core): Ignore contents of wildcard folders with a trailing slash"
+        }
+      ]
+    },
+    {
+      "repo": "hatoo/oha",
+      "stars": 10838,
+      "pulls": [
+        {
+          "number": 949,
+          "merged": "2026-12-29",
+          "title": "fix(cli): propagate URL file read errors instead of silently truncating the URL list"
+        },
+        {
+          "number": 933,
+          "merged": "2026-12-25",
+          "title": "fix(client): strip URL userinfo from absolute-form proxy request targets"
+        },
+        {
+          "number": 932,
+          "merged": "2026-12-24",
+          "title": "fix(schema): align stats-success-breakdown percentiles with JSON output"
         }
       ]
     },
@@ -956,24 +1007,8 @@
       ]
     },
     {
-      "repo": "hatoo/oha",
-      "stars": 10838,
-      "pulls": [
-        {
-          "number": 933,
-          "merged": "2026-12-25",
-          "title": "fix(client): strip URL userinfo from absolute-form proxy request targets"
-        },
-        {
-          "number": 932,
-          "merged": "2026-12-24",
-          "title": "fix(schema): align stats-success-breakdown percentiles with JSON output"
-        }
-      ]
-    },
-    {
       "repo": "traceloop/openllmetry",
-      "stars": 7605,
+      "stars": 7606,
       "pulls": [
         {
           "number": 4878,
