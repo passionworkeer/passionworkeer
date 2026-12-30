@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-29",
+  "checkedAt": "2026-12-30",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41474,
+      "stars": 41491,
       "pulls": [
         {
           "number": 20350,
@@ -363,6 +363,11 @@
       "stars": 1787,
       "pulls": [
         {
+          "number": 1162,
+          "merged": "2026-12-29",
+          "title": "fix(md040): report unusable preferred alias keys and conflicting spellings"
+        },
+        {
           "number": 1156,
           "merged": "2026-12-28",
           "title": "fix(md010): count characters instead of bytes when locating an indented code block's content column"
@@ -516,8 +521,28 @@
     },
     {
       "repo": "traccia-ai/traccia-py",
-      "stars": 572,
+      "stars": 573,
       "pulls": [
+        {
+          "number": 157,
+          "merged": "2026-12-29",
+          "title": "fix(governance): validate fail mode before applying configuration or wrapping a callable"
+        },
+        {
+          "number": 155,
+          "merged": "2026-12-29",
+          "title": "fix(metrics): apply sampling to custom instruments and honor a zero rate"
+        },
+        {
+          "number": 152,
+          "merged": "2026-12-29",
+          "title": "fix(governance): encode agent IDs in policy URLs and expire cached send times"
+        },
+        {
+          "number": 146,
+          "merged": "2026-12-29",
+          "title": "fix(tracer): preserve an explicit zero timestamp in add_event"
+        },
         {
           "number": 150,
           "merged": "2026-12-28",
@@ -602,7 +627,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5593,
+      "stars": 5597,
       "pulls": [
         {
           "number": 10410,
@@ -683,7 +708,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41359,
+      "stars": 41373,
       "pulls": [
         {
           "number": 4685,
@@ -744,7 +769,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4630,
+      "stars": 4631,
       "pulls": [
         {
           "number": 3102,
@@ -867,7 +892,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4292,
+      "stars": 4296,
       "pulls": [
         {
           "number": 1599,
@@ -898,7 +923,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38814,
+      "stars": 38833,
       "pulls": [
         {
           "number": 8982,
@@ -924,7 +949,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61963,
+      "stars": 61981,
       "pulls": [
         {
           "number": 4229,
@@ -945,7 +970,7 @@
     },
     {
       "repo": "yamadashy/repomix",
-      "stars": 30203,
+      "stars": 30218,
       "pulls": [
         {
           "number": 2231,
@@ -987,7 +1012,7 @@
     },
     {
       "repo": "nushell/reedline",
-      "stars": 843,
+      "stars": 844,
       "pulls": [
         {
           "number": 1408,
@@ -1019,7 +1044,7 @@
     },
     {
       "repo": "tokio-rs/tracing",
-      "stars": 7108,
+      "stars": 7107,
       "pulls": [
         {
           "number": 3691,
