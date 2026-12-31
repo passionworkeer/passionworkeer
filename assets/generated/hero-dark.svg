@@ -27,7 +27,7 @@
   <line x1="184" y1="142" x2="184" y2="187" stroke="#30363d" />
   <g transform="translate(202, 150)">
     <text x="0" y="0" class="idx">02</text>
-    <text x="0" y="18" class="metric">192 Merged PRs</text>
+    <text x="0" y="18" class="metric">205 Merged PRs</text>
     <text x="0" y="34" class="sub">Upstream infrastructure</text>
   </g>
   <line x1="380" y1="142" x2="380" y2="187" stroke="#30363d" />

@@ -1,11 +1,31 @@
 {
-  "checkedAt": "2026-12-30",
+  "checkedAt": "2026-12-31",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41491,
+      "stars": 41500,
       "pulls": [
+        {
+          "number": 20406,
+          "merged": "2026-12-30",
+          "title": "fix(table): restore color swatches for `to html --list` by fixing inverted column check"
+        },
+        {
+          "number": 20402,
+          "merged": "2026-12-30",
+          "title": "fix(cli): honor --error-style for script and REPL runs"
+        },
+        {
+          "number": 20400,
+          "merged": "2026-12-30",
+          "title": "fix(plugin-engine): propagate the real spawn error when the stdio fallback is not applicable"
+        },
+        {
+          "number": 20399,
+          "merged": "2026-12-30",
+          "title": "fix(describe): return a detailed record for empty pipeline input with --detailed"
+        },
         {
           "number": 20350,
           "merged": "2026-12-29",
@@ -360,8 +380,18 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1787,
+      "stars": 1791,
       "pulls": [
+        {
+          "number": 1176,
+          "merged": "2026-12-30",
+          "title": "fix(md012): detect a single trailing blank line in CRLF documents"
+        },
+        {
+          "number": 1174,
+          "merged": "2026-12-30",
+          "title": "fix(md009): accept the snake_case hard_break_style config key"
+        },
         {
           "number": 1162,
           "merged": "2026-12-29",
@@ -524,6 +554,21 @@
       "stars": 573,
       "pulls": [
         {
+          "number": 161,
+          "merged": "2026-12-30",
+          "title": "fix(pricing): treat timezone-naive generated_at timestamps as UTC"
+        },
+        {
+          "number": 160,
+          "merged": "2026-12-30",
+          "title": "fix(cost): check live override flags and avoid stale override keys"
+        },
+        {
+          "number": 151,
+          "merged": "2026-12-30",
+          "title": "fix(pricing): trim pinned snapshot refs and report added or removed rates"
+        },
+        {
           "number": 157,
           "merged": "2026-12-29",
           "title": "fix(governance): validate fail mode before applying configuration or wrapping a callable"
@@ -627,8 +672,13 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5597,
+      "stars": 5600,
       "pulls": [
+        {
+          "number": 10579,
+          "merged": "2026-12-30",
+          "title": "fix(services/azure-common): censor case-insensitive SAS sig params and drop empty query"
+        },
         {
           "number": 10410,
           "merged": "2026-12-28",
@@ -708,7 +758,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41373,
+      "stars": 41397,
       "pulls": [
         {
           "number": 4685,
@@ -769,7 +819,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4631,
+      "stars": 4633,
       "pulls": [
         {
           "number": 3102,
@@ -815,7 +865,7 @@
     },
     {
       "repo": "o2sh/onefetch",
-      "stars": 12128,
+      "stars": 12132,
       "pulls": [
         {
           "number": 1974,
@@ -892,7 +942,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4296,
+      "stars": 4301,
       "pulls": [
         {
           "number": 1599,
@@ -922,8 +972,39 @@
       ]
     },
     {
+      "repo": "nushell/reedline",
+      "stars": 846,
+      "pulls": [
+        {
+          "number": 1426,
+          "merged": "2026-12-30",
+          "title": "fix(history): make sqlite end_id exclusive like start_id and the file backend"
+        },
+        {
+          "number": 1424,
+          "merged": "2026-12-30",
+          "title": "fix(hinter): keep a leading CLI flag intact in the first hint token"
+        },
+        {
+          "number": 1408,
+          "merged": "2026-12-28",
+          "title": "fix(vi): clamp the count product so an oversized multiplier cannot freeze the REPL"
+        },
+        {
+          "number": 1405,
+          "merged": "2026-12-28",
+          "title": "fix(painting): snap the insertion point to a char boundary before splitting a styled run"
+        },
+        {
+          "number": 1403,
+          "merged": "2026-12-28",
+          "title": "fix(history): make sqlite count() honor the query limit"
+        }
+      ]
+    },
+    {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38833,
+      "stars": 38842,
       "pulls": [
         {
           "number": 8982,
@@ -949,7 +1030,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 61981,
+      "stars": 62001,
       "pulls": [
         {
           "number": 4229,
@@ -970,7 +1051,7 @@
     },
     {
       "repo": "yamadashy/repomix",
-      "stars": 30218,
+      "stars": 30234,
       "pulls": [
         {
           "number": 2231,
@@ -991,7 +1072,7 @@
     },
     {
       "repo": "hatoo/oha",
-      "stars": 10838,
+      "stars": 10840,
       "pulls": [
         {
           "number": 949,
@@ -1011,23 +1092,13 @@
       ]
     },
     {
-      "repo": "nushell/reedline",
-      "stars": 844,
+      "repo": "atuinsh/atuin",
+      "stars": 33152,
       "pulls": [
         {
-          "number": 1408,
-          "merged": "2026-12-28",
-          "title": "fix(vi): clamp the count product so an oversized multiplier cannot freeze the REPL"
-        },
-        {
-          "number": 1405,
-          "merged": "2026-12-28",
-          "title": "fix(painting): snap the insertion point to a char boundary before splitting a styled run"
-        },
-        {
-          "number": 1403,
-          "merged": "2026-12-28",
-          "title": "fix(history): make sqlite count() honor the query limit"
+          "number": 5115,
+          "merged": "2026-12-31",
+          "title": "fix(hub): truncate the auth short code on a UTF-8 char boundary"
         }
       ]
     },
