@@ -1,11 +1,31 @@
 {
-  "checkedAt": "2026-12-31",
+  "checkedAt": "2027-01-01",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41500,
+      "stars": 41510,
       "pulls": [
+        {
+          "number": 20438,
+          "merged": "2027-01-01",
+          "title": "fix(nu-tui): use display width for menu bar hit-testing and dropdown placement"
+        },
+        {
+          "number": 20427,
+          "merged": "2026-12-31",
+          "title": "fix(plugin rm/stop): resolve filename args against $env.NU_PLUGIN_DIRS"
+        },
+        {
+          "number": 20423,
+          "merged": "2026-12-31",
+          "title": "docs(deansi): document intentional TAB preservation in strip_ansi_string_unlikely"
+        },
+        {
+          "number": 20408,
+          "merged": "2026-12-31",
+          "title": "fix(split_read): keep the reader on Interrupted so split output is not truncated"
+        },
         {
           "number": 20406,
           "merged": "2026-12-30",
@@ -380,7 +400,7 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1791,
+      "stars": 1799,
       "pulls": [
         {
           "number": 1176,
@@ -551,8 +571,13 @@
     },
     {
       "repo": "traccia-ai/traccia-py",
-      "stars": 573,
+      "stars": 575,
       "pulls": [
+        {
+          "number": 168,
+          "merged": "2026-12-31",
+          "title": "fix(guardrails): stop truncating llm.safety_ratings into invalid JSON"
+        },
         {
           "number": 161,
           "merged": "2026-12-30",
@@ -672,7 +697,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5600,
+      "stars": 5603,
       "pulls": [
         {
           "number": 10579,
@@ -758,7 +783,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41397,
+      "stars": 41407,
       "pulls": [
         {
           "number": 4685,
@@ -819,7 +844,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4633,
+      "stars": 4634,
       "pulls": [
         {
           "number": 3102,
@@ -905,6 +930,47 @@
       ]
     },
     {
+      "repo": "nushell/reedline",
+      "stars": 846,
+      "pulls": [
+        {
+          "number": 1433,
+          "merged": "2026-12-31",
+          "title": "fix(highlighter): do not treat backslash as an escape inside single quotes"
+        },
+        {
+          "number": 1431,
+          "merged": "2026-12-31",
+          "title": "fix(prompt): only read USERPROFILE on Windows so HOME is not shadowed on Unix"
+        },
+        {
+          "number": 1426,
+          "merged": "2026-12-30",
+          "title": "fix(history): make sqlite end_id exclusive like start_id and the file backend"
+        },
+        {
+          "number": 1424,
+          "merged": "2026-12-30",
+          "title": "fix(hinter): keep a leading CLI flag intact in the first hint token"
+        },
+        {
+          "number": 1408,
+          "merged": "2026-12-28",
+          "title": "fix(vi): clamp the count product so an oversized multiplier cannot freeze the REPL"
+        },
+        {
+          "number": 1405,
+          "merged": "2026-12-28",
+          "title": "fix(painting): snap the insertion point to a char boundary before splitting a styled run"
+        },
+        {
+          "number": 1403,
+          "merged": "2026-12-28",
+          "title": "fix(history): make sqlite count() honor the query limit"
+        }
+      ]
+    },
+    {
       "repo": "nushell/nushell.github.io",
       "stars": 269,
       "pulls": [
@@ -972,39 +1038,8 @@
       ]
     },
     {
-      "repo": "nushell/reedline",
-      "stars": 846,
-      "pulls": [
-        {
-          "number": 1426,
-          "merged": "2026-12-30",
-          "title": "fix(history): make sqlite end_id exclusive like start_id and the file backend"
-        },
-        {
-          "number": 1424,
-          "merged": "2026-12-30",
-          "title": "fix(hinter): keep a leading CLI flag intact in the first hint token"
-        },
-        {
-          "number": 1408,
-          "merged": "2026-12-28",
-          "title": "fix(vi): clamp the count product so an oversized multiplier cannot freeze the REPL"
-        },
-        {
-          "number": 1405,
-          "merged": "2026-12-28",
-          "title": "fix(painting): snap the insertion point to a char boundary before splitting a styled run"
-        },
-        {
-          "number": 1403,
-          "merged": "2026-12-28",
-          "title": "fix(history): make sqlite count() honor the query limit"
-        }
-      ]
-    },
-    {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38842,
+      "stars": 38857,
       "pulls": [
         {
           "number": 8982,
@@ -1030,7 +1065,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 62001,
+      "stars": 62053,
       "pulls": [
         {
           "number": 4229,
@@ -1051,7 +1086,7 @@
     },
     {
       "repo": "yamadashy/repomix",
-      "stars": 30234,
+      "stars": 30254,
       "pulls": [
         {
           "number": 2231,
@@ -1072,7 +1107,7 @@
     },
     {
       "repo": "hatoo/oha",
-      "stars": 10840,
+      "stars": 10842,
       "pulls": [
         {
           "number": 949,
@@ -1093,7 +1128,7 @@
     },
     {
       "repo": "atuinsh/atuin",
-      "stars": 33152,
+      "stars": 33162,
       "pulls": [
         {
           "number": 5115,
@@ -1104,7 +1139,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7606,
+      "stars": 7610,
       "pulls": [
         {
           "number": 4878,
@@ -1115,7 +1150,7 @@
     },
     {
       "repo": "tokio-rs/tracing",
-      "stars": 7107,
+      "stars": 7108,
       "pulls": [
         {
           "number": 3691,
