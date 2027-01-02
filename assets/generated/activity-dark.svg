@@ -20,23 +20,23 @@
   <text x="414" y="24" text-anchor="end" class="meta">@passionworkeer</text>
   <circle cx="6" cy="50" r="2" fill="#e0805e" />
   <text x="18" y="54" class="label">Commits (1y)</text>
-  <text x="256" y="54" text-anchor="end" class="value">5,539</text>
+  <text x="256" y="54" text-anchor="end" class="value">5,546</text>
   <line x1="2" y1="63" x2="256" y2="63" stroke="#21262d" />
   <circle cx="6" cy="75" r="2" fill="#e0805e" />
   <text x="18" y="79" class="label">Pull Requests</text>
-  <text x="256" y="79" text-anchor="end" class="value">503</text>
+  <text x="256" y="79" text-anchor="end" class="value">525</text>
   <line x1="2" y1="88" x2="256" y2="88" stroke="#21262d" />
   <circle cx="6" cy="100" r="2" fill="#e0805e" />
   <text x="18" y="104" class="label">Issues</text>
-  <text x="256" y="104" text-anchor="end" class="value">105</text>
+  <text x="256" y="104" text-anchor="end" class="value">106</text>
   <line x1="2" y1="113" x2="256" y2="113" stroke="#21262d" />
   <circle cx="6" cy="125" r="2" fill="#e0805e" />
   <text x="18" y="129" class="label">Contributed Repos</text>
-  <text x="256" y="129" text-anchor="end" class="value">45</text>
+  <text x="256" y="129" text-anchor="end" class="value">46</text>
   <g>
     <circle cx="342" cy="88" r="43" fill="none" stroke="#30363d" stroke-dasharray="2 4" stroke-width="1" />
     <circle cx="342" cy="88" r="36" fill="none" stroke="#e0805e" stroke-width="2.2" />
-    <text x="342" y="89" text-anchor="middle" class="ring-num">212</text>
+    <text x="342" y="89" text-anchor="middle" class="ring-num">217</text>
     <text x="342" y="102" text-anchor="middle" class="ring-sub">MERGED PRS</text>
   </g>
 
@@ -45,10 +45,10 @@
   <text x="460" y="24" class="eyebrow">02 / LANGUAGES</text>
   <text x="858" y="24" text-anchor="end" class="meta">PUBLIC REPOS</text>
   <g clip-path="url(#lang-bar-clip)">
-    <rect x="460.00" y="42" width="165.37" height="6" fill="#3178c6" />
-    <rect x="625.37" y="42" width="106.86" height="6" fill="#3572A5" />
-    <rect x="732.23" y="42" width="66.70" height="6" fill="#F05138" />
-    <rect x="798.93" y="42" width="44.04" height="6" fill="#f1e05a" />
+    <rect x="460.00" y="42" width="165.36" height="6" fill="#3178c6" />
+    <rect x="625.36" y="42" width="106.85" height="6" fill="#3572A5" />
+    <rect x="732.21" y="42" width="66.70" height="6" fill="#F05138" />
+    <rect x="798.91" y="42" width="44.06" height="6" fill="#f1e05a" />
     <rect x="842.97" y="42" width="7.91" height="6" fill="#dea584" />
     <rect x="850.88" y="42" width="7.12" height="6" fill="#A97BFF" />
   </g>

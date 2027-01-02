@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2027-01-01",
+  "checkedAt": "2027-01-02",
   "minStars": 100,
   "repositories": [
     {
       "repo": "nushell/nushell",
-      "stars": 41510,
+      "stars": 41522,
       "pulls": [
         {
           "number": 20438,
@@ -400,8 +400,28 @@
     },
     {
       "repo": "rvben/rumdl",
-      "stars": 1799,
+      "stars": 1801,
       "pulls": [
+        {
+          "number": 1193,
+          "merged": "2027-01-01",
+          "title": "feat(MD044): support joined spelling variants for spaced proper names"
+        },
+        {
+          "number": 1177,
+          "merged": "2027-01-01",
+          "title": "fix(md033): don't treat a colon after ? or # as a URL scheme separator"
+        },
+        {
+          "number": 1173,
+          "merged": "2027-01-01",
+          "title": "fix(md013): end a single-line HTML comment block where it closes"
+        },
+        {
+          "number": 1172,
+          "merged": "2027-01-01",
+          "title": "fix(MD093): report formatting on every text line of a multiline setext heading"
+        },
         {
           "number": 1176,
           "merged": "2026-12-30",
@@ -571,8 +591,13 @@
     },
     {
       "repo": "traccia-ai/traccia-py",
-      "stars": 575,
+      "stars": 577,
       "pulls": [
+        {
+          "number": 169,
+          "merged": "2027-01-01",
+          "title": "fix(prompts): release the SWR refresh guard when the background thread cannot start"
+        },
         {
           "number": 168,
           "merged": "2026-12-31",
@@ -697,7 +722,7 @@
     },
     {
       "repo": "apache/opendal",
-      "stars": 5603,
+      "stars": 5605,
       "pulls": [
         {
           "number": 10579,
@@ -783,7 +808,7 @@
     },
     {
       "repo": "HKUDS/LightRAG",
-      "stars": 41407,
+      "stars": 41424,
       "pulls": [
         {
           "number": 4685,
@@ -844,7 +869,7 @@
     },
     {
       "repo": "pydantic/logfire",
-      "stars": 4634,
+      "stars": 4633,
       "pulls": [
         {
           "number": 3102,
@@ -890,7 +915,7 @@
     },
     {
       "repo": "o2sh/onefetch",
-      "stars": 12132,
+      "stars": 12133,
       "pulls": [
         {
           "number": 1974,
@@ -931,7 +956,7 @@
     },
     {
       "repo": "nushell/reedline",
-      "stars": 846,
+      "stars": 848,
       "pulls": [
         {
           "number": 1433,
@@ -1008,7 +1033,7 @@
     },
     {
       "repo": "modelcontextprotocol/rust-sdk",
-      "stars": 4301,
+      "stars": 4304,
       "pulls": [
         {
           "number": 1599,
@@ -1039,7 +1064,7 @@
     },
     {
       "repo": "agentscope-ai/QwenPaw",
-      "stars": 38857,
+      "stars": 38869,
       "pulls": [
         {
           "number": 8982,
@@ -1065,7 +1090,7 @@
     },
     {
       "repo": "sharkdp/bat",
-      "stars": 62053,
+      "stars": 62061,
       "pulls": [
         {
           "number": 4229,
@@ -1086,7 +1111,7 @@
     },
     {
       "repo": "yamadashy/repomix",
-      "stars": 30254,
+      "stars": 30277,
       "pulls": [
         {
           "number": 2231,
@@ -1107,7 +1132,7 @@
     },
     {
       "repo": "hatoo/oha",
-      "stars": 10842,
+      "stars": 10844,
       "pulls": [
         {
           "number": 949,
@@ -1128,7 +1153,7 @@
     },
     {
       "repo": "atuinsh/atuin",
-      "stars": 33162,
+      "stars": 33173,
       "pulls": [
         {
           "number": 5115,
@@ -1139,7 +1164,7 @@
     },
     {
       "repo": "traceloop/openllmetry",
-      "stars": 7610,
+      "stars": 7612,
       "pulls": [
         {
           "number": 4878,
@@ -1150,7 +1175,7 @@
     },
     {
       "repo": "tokio-rs/tracing",
-      "stars": 7108,
+      "stars": 7109,
       "pulls": [
         {
           "number": 3691,
